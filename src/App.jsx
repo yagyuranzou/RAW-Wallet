@@ -49,9 +49,13 @@ function coverCandidates(meta = {}) {
 function coverOf(meta) { return gatewayUrls(coverCandidates(meta)[0] || "")[0] || ""; }
 function isSound(meta) { return Boolean(mediaCandidates(meta).length) || /audio|sound|music/i.test([meta?.name, meta?.description, meta?.mimeType, meta?.mime_type, meta?.symbol].join(" ").toLowerCase()); }
 let soundDiscoveryCache = { at: 0, tracks: [] };
+const failedSoundKeys = new Set();
+const soundTrackKey = track => String(track?.id || (track?.contract || "") + ":" + (track?.tokenId ?? track?.token?.tokenId ?? ""));
 async function fetchRandomMainnetSound() {
-  if (soundDiscoveryCache.tracks.length && Date.now() - soundDiscoveryCache.at < 5 * 60 * 1000)
-    return soundDiscoveryCache.tracks[Math.floor(Math.random() * soundDiscoveryCache.tracks.length)];
+  if (soundDiscoveryCache.tracks.length && Date.now() - soundDiscoveryCache.at < 5 * 60 * 1000) {
+    const available = soundDiscoveryCache.tracks.filter(t => !failedSoundKeys.has(soundTrackKey(t)));
+    if (available.length) return available[Math.floor(Math.random() * available.length)];
+  }
   const latestResponse = await fetch(TZKT + "/tokens?sort.desc=id&limit=1", { cache: "no-store" });
   if (!latestResponse.ok) throw new Error("Tezos Mainnet NFT index is temporarily unavailable.");
   const latest = await latestResponse.json(), maxId = Number(latest?.[0]?.id || 0);
@@ -79,9 +83,10 @@ async function fetchRandomMainnetSound() {
   };
   await scan("id.ge=" + startId, "asc");
   if (discovered.length < 8 && startId > 0) await scan("id.lt=" + startId, "desc");
-  if (!discovered.length) throw new Error("No playable Sound NFT was found in the indexed Mainnet sample. Try again later.");
+  const available = discovered.filter(t => !failedSoundKeys.has(soundTrackKey(t)));
+  if (!available.length) throw new Error("No additional playable Sound NFT was found in the current Mainnet scan. Try RANDOM SOUND again later.");
   soundDiscoveryCache = { at: Date.now(), tracks: discovered };
-  return discovered[Math.floor(Math.random() * discovered.length)];
+  return available[Math.floor(Math.random() * available.length)];
 }
 export default function App() {
   const [account, setAccount] = useState(null);
@@ -281,7 +286,11 @@ export default function App() {
         onError={()=>{
           const sources=currentTrack?.sources?.length?currentTrack.sources:gatewayUrls(currentTrack?.src||"");
           if(sourceIndex+1<sources.length){setPlayerStatus("RETRYING");setSourceIndex(i=>i+1);}
-          else {setPlaying(false);setPlayerStatus("ERROR");setError("All gateways for this Sound NFT failed. Use RANDOM SOUND to discover another work.");}
+          else {
+            if (currentTrack) failedSoundKeys.add(soundTrackKey(currentTrack));
+            setPlaying(false); setPlayerStatus("RETRYING");
+            chooseRandomTrack();
+          }
         }} /></section>
       <footer className="data-credit">DATA PROVIDED BY <a href="https://tzkt.io/" target="_blank" rel="noreferrer">TZKT API</a> · TEZOS MAINNET</footer>
       <section className="play-section">
