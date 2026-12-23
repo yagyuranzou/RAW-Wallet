@@ -13,14 +13,30 @@ const ipfs = (uri = "") => uri.startsWith("ipfs://") ? "https://ipfs.io/ipfs/" +
 function metadataOf(token) { return token?.metadata || token?.token?.metadata || {}; }
 function mediaOf(meta) {
   const formats = Array.isArray(meta?.formats) ? meta.formats : [];
-  const audioMime = /audio/i.test(meta?.mimeType || meta?.mime_type || "");
-  const candidates = [meta?.audio, meta?.audio_url, ...formats.filter(x => /audio/i.test(x?.mimeType || x?.mime_type || "") || /\.(mp3|wav|ogg|flac|m4a|aac)(\?|$)/i.test(x?.uri || "")).map(x => x.uri), ...(audioMime ? [meta?.artifactUri, meta?.animation_url] : []), meta?.artifactUri, meta?.animation_url];
-  return candidates.find(x => typeof x === "string" && /^(ipfs:|https?:|ar:)/i.test(x) && (/\.(mp3|wav|ogg|flac|m4a|aac)(\?|$)/i.test(x) || x === meta?.audio || x === meta?.audio_url || (audioMime && (x === meta?.artifactUri || x === meta?.animation_url)) || formats.some(f => f.uri === x && /audio/i.test(f.mimeType || f.mime_type || "")))) || "";
+  const audioPattern = /\\.(mp3|wav|ogg|flac|m4a|aac|aiff|opus)(\\?.*)?(#.*)?$/i;
+  const mimeOf = x => String(x?.mimeType || x?.mime_type || x?.type || "");
+  const candidates = [
+    meta?.audioUri, meta?.audio_uri, meta?.audio, meta?.audio_url,
+    ...formats.filter(x => /audio/i.test(mimeOf(x)) || audioPattern.test(String(x?.uri || x?.url || ""))).map(x => x?.uri || x?.url),
+    ...(/audio/i.test(mimeOf(meta)) ? [meta?.artifactUri, meta?.artifact_uri, meta?.animation_url, meta?.animationUrl] : []),
+    meta?.artifactUri, meta?.artifact_uri, meta?.animation_url, meta?.animationUrl
+  ];
+  return candidates.find(x => typeof x === "string" && /^(ipfs:|https?:|ar:)/i.test(x) &&
+    (audioPattern.test(x) || [meta?.audioUri,meta?.audio_uri,meta?.audio,meta?.audio_url].includes(x) ||
+     (/audio/i.test(mimeOf(meta)) && [meta?.artifactUri,meta?.artifact_uri,meta?.animation_url,meta?.animationUrl].includes(x)) ||
+     formats.some(f => (f?.uri === x || f?.url === x) && /audio/i.test(mimeOf(f))))) || "";
 }
 function coverOf(meta) {
   const formats = Array.isArray(meta?.formats) ? meta.formats : [];
-  const candidates = [meta?.displayUri, meta?.thumbnailUri, meta?.thumbnail_uri, meta?.image, meta?.image_url, ...( /image/i.test(meta?.mimeType || meta?.mime_type || "") ? [meta?.artifactUri] : []), ...formats.filter(x => /image/i.test(x?.mimeType || x?.mime_type || "")).map(x => x.uri)];
-  return ipfs(candidates.find(x => typeof x === "string" && /^(ipfs:|https?:|ar:)/i.test(x)) || "");
+  const mimeOf = x => String(x?.mimeType || x?.mime_type || x?.type || "");
+  const candidates = [
+    meta?.displayUri, meta?.display_uri, meta?.thumbnailUri, meta?.thumbnail_uri,
+    meta?.imageUri, meta?.image_uri, meta?.image, meta?.image_url, meta?.poster,
+    ...(/image/i.test(mimeOf(meta)) ? [meta?.artifactUri,meta?.artifact_uri] : []),
+    ...formats.filter(x => /image/i.test(mimeOf(x))).map(x => x?.uri || x?.url)
+  ];
+  const found = candidates.find(x => typeof x === "string" && /^(ipfs:|https?:|ar:)/i.test(x));
+  return ipfs(found || "");
 }
 function isSound(meta) { return Boolean(mediaOf(meta)) || /audio|sound|music/i.test([meta?.name, meta?.description, meta?.mimeType, meta?.mime_type].join(" ").toLowerCase()); }
 async function fetchRandomMainnetSound() {
