@@ -104,3 +104,4 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 @media(max-width:620px){.powered-by{gap:9px;padding:12px 8px}.powered-logos{gap:14px 18px}.powered-logo{font-size:10px}.powered-logo.objkt{font-size:13px}}
 
 .demo-lab-link{display:inline-block;margin:18px auto 0;color:#91b83f;text-decoration:none;font:8px 'Press Start 2P';line-height:2}.demo-lab-link:hover{color:#c1d68e;text-decoration:underline}
+\n.library-select option{background:#171819;color:#d5d5d0}.player-library-heading small{display:block}.player-state.status-empty{color:#92948b}\n
