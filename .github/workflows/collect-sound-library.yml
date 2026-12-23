@@ -1,0 +1,42 @@
+name: Collect Tezos Sound NFT Candidates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/collect-sound-library.mjs"
+      - "public/sound-libraries/source-pools.json"
+      - ".github/workflows/collect-sound-library.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sound-library-catalogue
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Discover and probe candidate Sound NFTs
+        run: node scripts/collect-sound-library.mjs
+      - name: Save candidate catalogue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/sound-libraries/candidate-tracks.json
+          if git diff --cached --quiet; then
+            echo "No catalogue changes."
+          else
+            git commit -m "Update Tezos Sound NFT candidate catalogue"
+            git push
+          fi
