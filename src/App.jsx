@@ -53,7 +53,7 @@ export default function App() {
       const [accountRes, tokenRes, opRes] = await Promise.all([
         fetch(`${TZKT}/accounts/${address}`),
         fetch(`${TZKT}/tokens/balances?account=${address}&balance.gt=0&sort.desc=lastTime&limit=100`),
-        fetch(`${TZKT}/operations/transactions? any=1`.replace(" any=1", `?any=1&sender=${address}&limit=8&sort.desc=id`))
+        fetch(`${TZKT}/accounts/${address}/operations?limit=8&sort.desc=id`)
       ]);
       if (!accountRes.ok) throw new Error("Unable to read account balance from TzKT.");
       const a = await accountRes.json();
