@@ -58,6 +58,7 @@ export default function App() {
   const [radioOpen, setRadioOpen] = useState(false);
   const [expandedWindow, setExpandedWindow] = useState(null);
   const [sendOpen, setSendOpen] = useState(false);
+  const [qrOpen, setQrOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [destination, setDestination] = useState("");
   const [amount, setAmount] = useState("");
@@ -198,7 +199,7 @@ export default function App() {
       <div className="brand"><img src={`${import.meta.env.BASE_URL}raw-wallet-logo.svg`} alt="RAW Wallet" /></div>
       <nav className="toolbar">
         <button title="Copy address" onClick={copyAddress}><Copy/></button>
-        <button title="Wallet address" onClick={() => setNotice(account.address)}><QrCode/></button>
+        <button title="Generate address QR Code" onClick={() => setQrOpen(true)}><QrCode/></button>
         <i/>
         <button title="Settings" onClick={() => setSettingsOpen(true)}><Settings/></button>
         <button title="Disconnect" onClick={disconnect}><LogOut/></button>
@@ -208,7 +209,7 @@ export default function App() {
     <main className="dashboard">
       <section className="left-grid">
         <div className={`section window-box ${expandedWindow === "balances" ? "window-expanded" : ""}`} onClick={e => { if (!e.target.closest("button,a,select,input")) setExpandedWindow("balances"); }}><h2>BALANCES</h2><div className="balance-card">
-          <div className="balance-main"><div className="coin">ꜩ</div><div className="coin-label">Tezos <small>{short(account.address)}</small></div><div className="balance-number">{balance == null ? "—" : Number(tez(balance)).toFixed(6)}<small>{money(totalUsd, quote)}</small></div><button className="round-action" title="Send XTZ" onClick={() => setSendOpen(true)}><Plus/></button><a className="round-action filled" href={`https://tzkt.io/${account.address}`} target="_blank" rel="noreferrer" title="View on TzKT"><ArrowUpRight/></a></div>
+          <div className="balance-main"><div className="coin">ꜩ</div><div className="coin-label">Tezos <small>{short(account.address)}</small></div><div className="balance-number">{balance == null ? "—" : Number(tez(balance)).toFixed(6)}<small>{money(totalUsd, quote)}</small></div><a className="round-action" title="Buy Tezos (XTZ)" href="https://www.coinbase.com/how-to-buy/tezos" target="_blank" rel="noreferrer"><Plus/></a><button className="round-action filled" title="Transfer XTZ" onClick={() => setSendOpen(true)}><ArrowUpRight/></button></div>
           <div className="balance-foot"><b>TOTAL VALUE:</b><strong>{totalUsd == null ? "—" : money(totalUsd, quote)}</strong><div className="quote"><select value={quote} onChange={e => setQuote(e.target.value)}><option value="usdt">usdt</option><option value="sol">sol</option><option value="eth">eth</option><option value="btc">btc</option></select><span>1 XTZ = {price == null ? "—" : price.toLocaleString("en-US",{maximumFractionDigits:8})} {quote}{priceStale ? " · STALE" : ""}</span></div></div>
         </div></div>
         <div className={`section window-box ${expandedWindow === "sounds" ? "window-expanded" : ""}`} onClick={e => { if (!e.target.closest("button,a,select,input")) setExpandedWindow("sounds"); }}><h2>SOUNDS NFT <span>{soundTokens.length}</span></h2><div className="nft-panel sound-panel">{soundTokens.length ? soundTokens.map((t,i) => { const meta=metadataOf(t); const cover=coverOf(meta); return <button className="nft-chip sound-chip" key={t.id || i} onClick={() => {const src=ipfs(mediaOf(meta));if(src){setCurrentTrack({...t,meta,cover,src});setPlaying(true)} }}><span className="nft-thumb">{cover && <img src={cover} alt="" loading="lazy" onError={e => {e.currentTarget.remove();e.currentTarget.parentElement.classList.add("thumb-missing");}}/>}<Music2/></span><span>{meta.name || `Sound #${t.token?.tokenId ?? t.tokenId ?? i+1}`}</span></button>}) : <span className="placeholder">{loading ? "LOADING SOUND NFT…" : "NO SOUND NFT DETECTED"}</span>}</div></div>
@@ -233,7 +234,7 @@ export default function App() {
     </main>
     {error && <div className="toast error-toast"><AlertCircle size={16}/>{error}<button onClick={()=>setError("")}><X size={14}/></button></div>}
     {notice && <div className="toast"><CheckCircle2 size={16}/>{notice}<button onClick={()=>setNotice("")}><X size={14}/></button></div>}
-    {radioOpen && <Modal title="RADIO" close={()=>setRadioOpen(false)}><div className="coming"><CassetteTape size={38}/><h2>COMING SOON</h2><p>UNFILTERED RADIO</p></div></Modal>}
+    {qrOpen && <Modal title="WALLET ADDRESS QR CODE" close={()=>setQrOpen(false)}><div className="address-qr"><img src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(account.address)}`} alt={`QR Code for Tezos address ${account.address}`}/><p>{account.address}</p><button className="secondary" onClick={copyAddress}><Copy size={15}/> COPY ADDRESS</button></div></Modal>}\n    {radioOpen && <Modal title="RADIO" close={()=>setRadioOpen(false)}><div className="coming"><CassetteTape size={38}/><h2>COMING SOON</h2><p>UNFILTERED RADIO</p></div></Modal>}
     {settingsOpen && <Modal title="SETTINGS" close={()=>setSettingsOpen(false)}><p className="muted">RAW Wallet is connected to Tezos Mainnet.</p><div className="setting-row"><span>NETWORK</span><b>TEZOS MAINNET</b></div><div className="setting-row"><span>WALLET</span><b>{short(account.address)}</b></div><button className="secondary" onClick={disconnect}>DISCONNECT WALLET</button></Modal>}
     {sendOpen && <Modal title="SEND XTZ" close={()=>setSendOpen(false)}><form className="send-form" onSubmit={sendTransaction}><label>DESTINATION ADDRESS</label><input value={destination} onChange={e=>setDestination(e.target.value)} placeholder="tz1…" required/><label>AMOUNT (XTZ)</label><input value={amount} onChange={e=>setAmount(e.target.value)} placeholder="0.00" inputMode="decimal" required/><p className="fine">Your connected wallet will display the operation and ask you to approve or reject it. RAW never signs or broadcasts without wallet authorization.</p><button className="primary" disabled={sending}>{sending ? "WAITING FOR WALLET…" : <><Send size={15}/> REVIEW IN WALLET</>}</button></form></Modal>}
   </div>;
