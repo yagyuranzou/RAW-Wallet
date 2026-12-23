@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/collect-sound-library.mjs"
+      - "scripts/verify-sound-library.mjs"
       - "public/sound-libraries/source-pools.json"
       - ".github/workflows/collect-sound-library.yml"
   workflow_dispatch:
@@ -21,7 +22,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,11 +30,17 @@ jobs:
           node-version: 20
       - name: Discover and probe candidate Sound NFTs
         run: node scripts/collect-sound-library.mjs
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Verify mainnet provenance and browser playback
+        run: node scripts/verify-sound-library.mjs
       - name: Save candidate catalogue
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/sound-libraries/candidate-tracks.json public/sound-libraries/phantom-array-candidate-index.csv
+          git add public/sound-libraries/candidate-tracks.json public/sound-libraries/phantom-array-candidate-index.csv public/sound-libraries/sound_lib_001.json public/sound-libraries/index.json
           if git diff --cached --quiet; then
             echo "No catalogue changes."
           else
