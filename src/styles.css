@@ -106,3 +106,21 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 .demo-lab-link{display:inline-block;margin:18px auto 0;color:#91b83f;text-decoration:none;font:8px 'Press Start 2P';line-height:2}.demo-lab-link:hover{color:#c1d68e;text-decoration:underline}
 
 .library-select option{background:#171819;color:#d5d5d0}.player-library-heading small{display:block}.player-state.status-empty{color:#92948b}
+
+
+/* Real brand marks and virtual Sound Library test UI */
+.powered-logos{gap:clamp(16px,2.6vw,28px)}
+.powered-logo{display:flex;flex-direction:column;gap:6px;font-size:8px;letter-spacing:1px;opacity:.88;filter:none}
+.powered-mark{height:27px;min-width:28px;display:flex;align-items:center;justify-content:center}
+.powered-mark svg,.powered-mark img{display:block;width:26px;height:26px;object-fit:contain}
+.powered-logo.kukai .powered-mark img{width:25px;height:25px}
+.powered-logo.temple .powered-mark img{width:25px;height:25px}
+.logo-tezos-symbol{font-family:"Noto Sans","DejaVu Sans","Arial Unicode MS",serif;font-size:34px;font-weight:700;line-height:1;color:#b8df65}
+.powered-logo.objkt .powered-mark svg{width:25px;height:25px}
+.powered-logo.tezcity .powered-mark svg{width:28px;height:28px}
+.powered-logo:hover{opacity:1}
+.wallet-supported{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px auto 0;color:#a3a49e}
+.wallet-supported>span{width:100%;font:8px "Press Start 2P";color:#92948b}
+.wallet-supported img{width:23px;height:23px;object-fit:contain}
+.wallet-supported small{font:10px "Roboto Condensed",Arial,sans-serif;letter-spacing:.5px}
+.coin{font-family:"Noto Sans","DejaVu Sans","Arial Unicode MS",serif!important;font-weight:700;line-height:1}
