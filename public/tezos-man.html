@@ -29,7 +29,7 @@ button.primary{background:var(--tezos);color:white;border-color:#5d9cff}
 <header><div><small>UNFILTERED / TEZOS ARCADE</small><h1>TEZOS MAN</h1></div><small>RAW WALLET · MAINNET THEME</small></header>
 <main><section class="panel">
 <div class="topline"><div class="eyebrow">MAZE PROTOCOL / 001</div><div class="stats"><span>SCORE <b id="score">0000</b></span><span>LIVES <b id="lives">3</b></span><span>LEVEL <b id="level">1</b></span></div></div>
-<canvas id="game" width="560" height="440" aria-label="Tezos Man maze game"></canvas>
+<canvas id="game" width="560" height="480" aria-label="Tezos Man maze game"></canvas>
 <div class="controls"><button class="primary" id="start">START / RESTART</button><button id="pause">PAUSE</button></div>
 <div class="pad"><button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="down" data-dir="down">▼</button><button class="right" data-dir="right">▶</button></div>
 <div class="legend"><span><i class="dot"></i> TEZ COLLECTIBLE</span><span><i class="power"></i> TEZOS LOGO / POWER</span><span>◆ VALIDATOR ENEMY</span></div>
@@ -60,9 +60,9 @@ const raw=[
 ];
 const map=raw.map(r=>r.replaceAll(' ','#').split(''));
 const tile=24,cols=19,rows=19,offsetX=52,offsetY=10;
-let player={x:9,y:9,dir:'left',next:'left'},enemies=[],score=0,lives=3,level=1,powerUntil=0,running=false,paused=false,timer=null;
+let player={x:7,y:5,dir:'left',next:'left'},enemies=[],score=0,lives=3,level=1,powerUntil=0,running=false,paused=false,timer=null;
 const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
-function resetActors(){player={x:9,y:9,dir:'left',next:'left'};enemies=[{x:8,y:9,c:'#5f8cff'},{x:10,y:9,c:'#e58bff'},{x:9,y:8,c:'#ff7d75'},{x:9,y:10,c:'#ffbf57'}]}
+function resetActors(){player={x:7,y:5,dir:'left',next:'left'};enemies=[{x:5,y:3,c:'#5f8cff'},{x:6,y:3,c:'#e58bff'},{x:7,y:3,c:'#ff7d75'},{x:8,y:3,c:'#ffbf57'}]}
 function wall(x,y){return y<0||y>=rows||x<0||x>=cols||map[y][x]==='#'}
 function draw(){
  ctx.fillStyle='#080a18';ctx.fillRect(0,0,cvs.width,cvs.height);
@@ -86,7 +86,7 @@ function tick(){
  const cell=map[player.y][player.x];
  if(cell==='.'||cell==='o'){map[player.y][player.x]=' ';score+=cell==='o'?50:10;if(cell==='o')powerUntil=Date.now()+7000;scoreEl.textContent=String(score).padStart(4,'0')}
  enemies.forEach(e=>{let opts=Object.keys(dirs).filter(d=>!wall(e.x+dirs[d][0],e.y+dirs[d][1]));if(!opts.length)return;const powered=Date.now()<powerUntil;opts.sort((a,b)=>{const da=Math.abs(e.x+dirs[a][0]-player.x)+Math.abs(e.y+dirs[a][1]-player.y),db=Math.abs(e.x+dirs[b][0]-player.x)+Math.abs(e.y+dirs[b][1]-player.y);return powered?db-da:da-db});moveEntity(e,opts[0])});
- enemies.forEach(e=>{if(e.x===player.x&&e.y===player.y){if(Date.now()<powerUntil){score+=200;e.x=9;e.y=9;scoreEl.textContent=String(score).padStart(4,'0')}else{lives--;livesEl.textContent=lives;if(lives<=0){running=false;clearInterval(timer)}resetActors()}}});
+ enemies.forEach(e=>{if(e.x===player.x&&e.y===player.y){if(Date.now()<powerUntil){score+=200;e.x=7;e.y=3;scoreEl.textContent=String(score).padStart(4,'0')}else{lives--;livesEl.textContent=lives;if(lives<=0){running=false;clearInterval(timer)}resetActors()}}});
  const remaining=map.flat().filter(c=>c==='.'||c==='o').length;if(!remaining){level++;levelEl.textContent=level;map.forEach((row,y)=>row.forEach((v,x)=>{if(raw[y][x]==='.'||raw[y][x]==='o')map[y][x]=raw[y][x]}));resetActors()}
  draw();
 }
