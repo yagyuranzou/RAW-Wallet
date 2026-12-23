@@ -296,7 +296,7 @@ export default function App() {
   if (!account) return <main className="entry">
     <header className="topbar"><div className="brand"><img src={`${import.meta.env.BASE_URL}raw-wallet-logo.svg`} alt="RAW Wallet" /></div><div className="entry-tag">UNFILTERED / TEZOS MAINNET</div></header>
     <section className="entry-panel"><div className="entry-mark"><img src={`${import.meta.env.BASE_URL}raw-wallet-logo.svg`} alt="RAW Wallet" /></div><p className="eyebrow">WALLET INTERFACE LAYER</p><h1>ENTER RAW.</h1><p className="muted">Connect an existing Tezos wallet to access your assets, sound NFTs and on-chain activity.</p><button className="primary connect-large" onClick={connect}><Wallet size={18}/> CONNECT WALLET <ArrowUpRight size={16}/></button><p className="fine">Kukai · Temple · other compatible Tezos wallets<br/>RAW never asks for your seed phrase or private key.</p><p className="entry-copyright">unfiltered © world · tallinn, estonia</p>{error && <p className="error">{error}</p>}</section>
-    <footer className="entry-footer">UNFILTERED © RAW WALLET / 001</footer>
+    <footer className="entry-footer">UNFILTERED © RAW WALLET / 001<PoweredByFooter /></footer>
   </main>;
 
   return <div className="app-shell">
@@ -357,12 +357,27 @@ export default function App() {
         </div>
       </section>
     </main>
+    <PoweredByFooter />
     {error && <div className="toast error-toast"><AlertCircle size={16}/>{error}<button onClick={()=>setError("")}><X size={14}/></button></div>}
     {notice && <div className="toast"><CheckCircle2 size={16}/>{notice}<button onClick={()=>setNotice("")}><X size={14}/></button></div>}
     {qrOpen && <Modal title="WALLET ADDRESS QR CODE" close={()=>setQrOpen(false)}><div className="address-qr"><img src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(account.address)}`} alt={`QR Code for Tezos address ${account.address}`}/><p>{account.address}</p><button className="secondary" onClick={copyAddress}><Copy size={15}/> COPY ADDRESS</button></div></Modal>}
     {radioOpen && <Modal title="RADIO" close={()=>setRadioOpen(false)}><div className="coming"><CassetteTape size={38}/><h2>COMING SOON</h2><p>UNFILTERED RADIO</p></div></Modal>}
     {settingsOpen && <Modal title="SETTINGS" close={()=>setSettingsOpen(false)}><p className="muted">RAW Wallet is connected to Tezos Mainnet.</p><div className="setting-row"><span>NETWORK</span><b>TEZOS MAINNET</b></div><div className="setting-row"><span>WALLET</span><b>{short(account.address)}</b></div><button className="secondary" onClick={disconnect}>DISCONNECT WALLET</button></Modal>}
     {sendOpen && <Modal title="SEND XTZ" close={()=>setSendOpen(false)}><form className="send-form" onSubmit={sendTransaction}><label>DESTINATION ADDRESS</label><input value={destination} onChange={e=>setDestination(e.target.value)} placeholder="tz1…" required/><label>AMOUNT (XTZ)</label><input value={amount} onChange={e=>setAmount(e.target.value)} placeholder="0.00" inputMode="decimal" required/><p className="fine">Your connected wallet will display the operation and ask you to approve or reject it. RAW never signs or broadcasts without wallet authorization.</p><button className="primary" disabled={sending}>{sending ? "WAITING FOR WALLET…" : <><Send size={15}/> REVIEW IN WALLET</>}</button></form></Modal>}
+  </div>;
+}
+
+function PoweredByFooter() {
+  const partners = [
+    { name: "TEZOS", href: "https://tezos.com/", cls: "tezos" },
+    { name: "objkt", href: "https://objkt.com/", cls: "objkt" },
+    { name: "TEZCITY", href: "https://tezcity.com/", cls: "tezcity" },
+    { name: "KUKAI", href: "https://wallet.kukai.app/", cls: "kukai" },
+    { name: "TEMPLE", href: "https://templewallet.com/", cls: "temple" }
+  ];
+  return <div className="powered-by" aria-label="Powered by">
+    <span className="powered-label">POWERED BY</span>
+    <div className="powered-logos">{partners.map(item => <a key={item.name} className={`powered-logo ${item.cls}`} href={item.href} target="_blank" rel="noreferrer" aria-label={item.name} title={item.name}>{item.name}</a>)}</div>
   </div>;
 }
 
