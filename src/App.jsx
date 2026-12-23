@@ -71,10 +71,14 @@ export default function App() {
   const loadPrice = useCallback(async (currency = quote) => {
     try {
       const vs = currency.toLowerCase();
-      const r = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=tezos&vs_currencies=${vs}`);
+      const r = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=tezos,tether&vs_currencies=usd,eur,btc,eth,sol");
       if (!r.ok) throw new Error("Price API unavailable");
-      const j = await r.json(); setPrice(j?.tezos?.[vs] ?? null);
-    } catch { setPrice(null); }
+      const j = await r.json();
+      const usd = j?.tezos?.usd;
+      const next = vs === "usdt" ? usd / (j?.tether?.usd || 1) : vs === "usd" ? usd : vs === "eur" ? j?.tezos?.eur : vs === "btc" ? j?.tezos?.btc : vs === "eth" ? j?.tezos?.eth : j?.tezos?.sol;
+      if (!Number.isFinite(next)) throw new Error("Quote unavailable");
+      setPrice(next); setPriceStale(false);
+    } catch { setPriceStale(true); }
   }, [quote]);
 
   useEffect(() => {
