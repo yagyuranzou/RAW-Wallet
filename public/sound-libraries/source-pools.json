@@ -77,6 +77,33 @@
       "sourceUrl": "https://objkt.com/collections/KT1XoCDQ6G4s9H75puKDKamCUkGRq5i2kMpq",
       "status": "candidate_pool",
       "verificationStatus": "not_tested"
+    },
+    {
+      "id": "fxhash_gentk_v1",
+      "name": "fx(hash) GENTK v1 historical tokens",
+      "platform": "tzkt_contract",
+      "contract": "KT1KEa8z6vWXDJrVqtMrAeDVzsvxat3kHaCE",
+      "description": "Historical fx(hash) generative-token contract; scan on Tezos mainnet for audio metadata.",
+      "status": "candidate_pool",
+      "verificationStatus": "not_tested"
+    },
+    {
+      "id": "fxhash_gentk_v2",
+      "name": "fx(hash) GENTK v2 historical tokens",
+      "platform": "tzkt_contract",
+      "contract": "KT1U6EHmNxJTkvaWJ4ThczG4FSDaHC21ssvi",
+      "description": "Historical fx(hash) generative-token contract; scan on Tezos mainnet for audio metadata.",
+      "status": "candidate_pool",
+      "verificationStatus": "not_tested"
+    },
+    {
+      "id": "fxhash_gentk_v3",
+      "name": "fx(hash) GENTK v3 historical tokens",
+      "platform": "tzkt_contract",
+      "contract": "KT1EfsNuqwLAWDd3o4pvfUx1CAh5GMdTrRvr",
+      "description": "Historical fx(hash) generative-token contract; scan on Tezos mainnet for audio metadata.",
+      "status": "candidate_pool",
+      "verificationStatus": "not_tested"
     }
   ]
 }
