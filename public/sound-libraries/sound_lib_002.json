@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "libraryId": "sound_lib_002",
+  "name": "NULL FREQUENCY",
+  "status": "reserved",
+  "verificationPolicy": {
+    "requireMainnet": true,
+    "requireMetadata": true,
+    "requireCover": true,
+    "requireAudioUri": true,
+    "requireSuccessfulAudioLoad": true,
+    "requireSuccessfulPlayback": true,
+    "verifiedOnly": true
+  },
+  "tracks": []
+}
