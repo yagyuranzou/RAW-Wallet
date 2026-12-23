@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "kind": "raw-sound-library-source-pools",
+  "policy": "candidate-only; no entry is playable until cover, audio loading, and actual playback are verified in the RAW player",
+  "sources": [
+    {
+      "id": "mcc_music_clones",
+      "name": "MCC (Music-Clones Collectibles)",
+      "platform": "objkt",
+      "contract": "KT1NUAF6pUUWv4MnW6cF7oiPgxBvH5BBkQUt",
+      "reportedItemCount": 75,
+      "creator": "0xtx",
+      "description": "Generative Tezos music NFTs; short unique combinations of bass, chord, beats, and vocals.",
+      "license": "CC BY-SA",
+      "sourceUrl": "https://objkt.com/collections/KT1NUAF6pUUWv4MnW6cF7oiPgxBvH5BBkQUt",
+      "status": "candidate_pool",
+      "verificationStatus": "not_tested"
+    },
+    {
+      "id": "first_prototype_black",
+      "name": "First Prototype (Black)",
+      "platform": "objkt",
+      "contract": "KT1KQ9C7w84ciTx38J48Xjt9RkbgouJu9NDi",
+      "reportedItemCount": 100,
+      "creator": "NFTARTISTJAPAN",
+      "description": "Audio + visual NFT collection; sound-logo oriented works.",
+      "license": "No License / All Rights Reserved",
+      "sourceUrl": "https://objkt.com/tokens/KT1KQ9C7w84ciTx38J48Xjt9RkbgouJu9NDi/59",
+      "status": "candidate_pool",
+      "verificationStatus": "not_tested"
+    },
+    {
+      "id": "ziggurats",
+      "name": "ZIGGURATS",
+      "platform": "objkt",
+      "contract": null,
+      "reportedItemCount": 5000,
+      "creator": "Mike Shinoda",
+      "description": "Generative audio + visual NFT mixtape.",
+      "license": "All rights reserved",
+      "sourceUrl": "https://objkt.com/tokens/ziggurats/40",
+      "status": "candidate_pool",
+      "verificationStatus": "not_tested"
+    },
+    {
+      "id": "trash_album",
+      "name": "Trash Album",
+      "platform": "objkt",
+      "contract": "KT1FziJQNFv5LZ8b21zxPFuicR6utmu4vwuk",
+      "reportedItemCount": 7,
+      "creator": "Ernesto Cisneros",
+      "description": "Album of NFT music made from unused film-score material.",
+      "sourceUrl": "https://objkt.com/collections/KT1FziJQNFv5LZ8b21zxPFuicR6utmu4vwuk",
+      "status": "candidate_pool",
+      "verificationStatus": "not_tested"
+    },
+    {
+      "id": "tezos_anthems",
+      "name": "Tezos Anthems",
+      "platform": "objkt",
+      "contract": "KT1K47mUWWCJJUTNjnPktvwn3Qpj88VC4bhg",
+      "reportedItemCount": 4,
+      "creator": "Jovi and Kustom",
+      "description": "Two original Tezos songs and related editions.",
+      "sourceUrl": "https://objkt.com/collections/KT1K47mUWWCJJUTNjnPktvwn3Qpj88VC4bhg",
+      "status": "candidate_pool",
+      "verificationStatus": "not_tested"
+    },
+    {
+      "id": "sound_chamber",
+      "name": "Sound Chamber",
+      "platform": "objkt",
+      "contract": "KT1XoCDQ6G4s9H75puKDKamCUkGRq5i2kMpq",
+      "reportedItemCount": 1,
+      "creator": "rangga_purnama_aji",
+      "description": "A series of arbitrary music and sound works intended to exist on Tezos.",
+      "sourceUrl": "https://objkt.com/collections/KT1XoCDQ6G4s9H75puKDKamCUkGRq5i2kMpq",
+      "status": "candidate_pool",
+      "verificationStatus": "not_tested"
+    }
+  ]
+}
