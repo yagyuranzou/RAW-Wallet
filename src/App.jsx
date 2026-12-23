@@ -12,12 +12,29 @@ const ipfs = (uri = "") => uri.startsWith("ipfs://") ? "https://ipfs.io/ipfs/" +
 
 function metadataOf(token) { return token?.metadata || token?.token?.metadata || {}; }
 function mediaOf(meta) {
-  const candidates = [meta?.artifactUri, meta?.animation_url, meta?.audio, meta?.audio_url, meta?.displayUri, ...(meta?.formats || []).map(x => x.uri)];
-  return candidates.find(x => typeof x === "string" && /^(ipfs:|https?:|ar:)/i.test(x)) || "";
+  const formats = Array.isArray(meta?.formats) ? meta.formats : [];
+  const candidates = [meta?.audio, meta?.audio_url, ...formats.filter(x => /audio/i.test(x?.mimeType || x?.mime_type || "") || /\.(mp3|wav|ogg|flac|m4a|aac)(\?|$)/i.test(x?.uri || "")).map(x => x.uri), meta?.artifactUri, meta?.animation_url];
+  return candidates.find(x => typeof x === "string" && /^(ipfs:|https?:|ar:)/i.test(x) && (/\.(mp3|wav|ogg|flac|m4a|aac)(\?|$)/i.test(x) || x === meta?.audio || x === meta?.audio_url || formats.some(f => f.uri === x && /audio/i.test(f.mimeType || f.mime_type || "")))) || "";
 }
-function isSound(meta) {
-  const text = [meta?.name, meta?.description, meta?.mimeType, meta?.mime_type, meta?.artifactUri, meta?.animation_url, ...(meta?.formats || []).map(x => x.mimeType || x.uri)].join(" ").toLowerCase();
-  return /audio|sound|music|\.mp3|\.wav|\.ogg|\.flac|\.m4a/.test(text);
+function coverOf(meta) {
+  const formats = Array.isArray(meta?.formats) ? meta.formats : [];
+  const candidates = [meta?.displayUri, meta?.thumbnailUri, meta?.thumbnail_uri, meta?.image, meta?.image_url, ...formats.filter(x => /image/i.test(x?.mimeType || x?.mime_type || "")).map(x => x.uri)];
+  return ipfs(candidates.find(x => typeof x === "string" && /^(ipfs:|https?:|ar:)/i.test(x)) || "");
+}
+function isSound(meta) { return Boolean(mediaOf(meta)) || /audio|sound|music/i.test([meta?.name, meta?.description, meta?.mimeType, meta?.mime_type].join(" ").toLowerCase()); }
+async function fetchRandomMainnetSound() {
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const offset = Math.floor(Math.random() * 9000);
+    const response = await fetch(`${TZKT}/tokens?sort.desc=lastTime&limit=100&offset=${offset}`, { cache: "no-store" });
+    if (!response.ok) throw new Error("Tezos Mainnet NFT index is temporarily unavailable.");
+    const items = await response.json();
+    const playable = items.filter(item => { const meta = metadataOf(item); return isSound(meta) && mediaOf(meta); });
+    if (playable.length) {
+      const item = playable[Math.floor(Math.random() * playable.length)], meta = metadataOf(item);
+      return { ...item, meta, src: ipfs(mediaOf(meta)), cover: coverOf(meta), contract: item.contract?.address || item.token?.contract?.address || "" };
+    }
+  }
+  throw new Error("No playable Sound NFT was found in the sampled Tezos Mainnet token index. Try again.");
 }
 
 export default function App() {
@@ -124,16 +141,14 @@ export default function App() {
   const copyAddress = async () => {
     if (account?.address) { await navigator.clipboard.writeText(account.address); setNotice("Address copied."); }
   };
-  const chooseRandomTrack = useCallback((list = soundTokens) => {
-    if (!list.length) { setError("No playable Sound NFT has been found in this wallet yet."); return; }
-    const start = Math.floor(Math.random() * list.length);
-    for (let i = 0; i < list.length; i++) {
-      const item = list[(start + i) % list.length];
-      const meta = metadataOf(item); const src = ipfs(mediaOf(meta));
-      if (src) { setCurrentTrack({ ...item, meta, src }); setTrackIndex((start + i) % list.length); setPlaying(true); return; }
-    }
-    setError("Sound NFTs were found, but no playable audio URI was available in their metadata.");
-  }, [soundTokens]);
+  const chooseRandomTrack = useCallback(async () => {
+    setError(""); setNotice("Searching Tezos Mainnet for a playable Sound NFT…"); setPlaying(false);
+    try {
+      const track = await fetchRandomMainnetSound();
+      setCurrentTrack(track); setPlaying(true);
+      setNotice("Random Sound NFT selected from the Tezos Mainnet index.");
+    } catch (e) { setError(e.message || "A Mainnet Sound NFT could not be loaded."); }
+  }, []);
   useEffect(() => {
     if (!currentTrack?.src || !audioRef.current) return;
     const audio = audioRef.current;
@@ -141,14 +156,7 @@ export default function App() {
     if (playing) audio.play().catch(() => { setPlaying(false); setError("The audio source could not be played by this browser."); });
     else audio.pause();
   }, [currentTrack, playing, audioRef]);
-  const nextTrack = () => {
-    if (!soundTokens.length) return;
-    const next = (trackIndex + 1) % soundTokens.length;
-    const item = soundTokens[next]; const meta = metadataOf(item); const src = ipfs(mediaOf(meta));
-    setTrackIndex(next);
-    if (src) { setCurrentTrack({...item, meta, src}); setPlaying(true); }
-    else chooseRandomTrack(soundTokens.filter(x => x !== item));
-  };
+  const nextTrack = () => { chooseRandomTrack(); };
   const sendTransaction = async (e) => {
     e.preventDefault(); setError(""); setNotice("");
     if (!account) return setError("Connect a wallet first.");
@@ -198,16 +206,21 @@ export default function App() {
       </section>
       <aside className="visual-column"><div className="visual-screen"><div className="currency-rain">¥ ¥ ¥ ¥ ¥ ¥ ¥ ¥<br/>£ £ £ £ £ £ £ £<br/>€ € € € € € € €<br/>$ $ $ $ $ $ $ $</div><div className="pixel-assets"><span>ꜩ</span><span>ꜩ</span><span>ꜩ</span><span>ꜩ</span></div><small>TEZOS / MAINNET</small></div><div className="account-strip"><span>CONNECTED</span><b>{short(account.address)}</b><button onClick={() => refreshWallet(account.address)} title="Refresh"><RefreshCw size={14}/></button></div><div className="delegation"><label>DELEGATION</label><b>{delegation ? short(delegation.address || delegation) : "NOT DELEGATED"}</b></div></aside>
       <section className="player-section"><div className="player-head"><h2>ON-CHAIN PLAYER</h2><button className="text-button" onClick={() => chooseRandomTrack()}><Shuffle size={14}/> RANDOM SOUND</button></div><div className="player">
-        <div className="track-icon"><Music2/></div><div className="track-info"><b>{currentTrack?.meta?.name || "NO TRACK SELECTED"}</b><small>{currentTrack ? short(currentTrack.token?.contract?.address || currentTrack.contract?.address || "") : "Choose a Sound NFT or start random playback"}</small></div>
+        <div className="track-cover">{currentTrack?.cover ? <img src={currentTrack.cover} alt="" loading="lazy"/> : <Music2/>}</div><div className="track-info"><b>{currentTrack?.meta?.name || "NO TRACK SELECTED"}</b><small>{currentTrack ? `${(currentTrack.meta?.creators || currentTrack.meta?.artist || currentTrack.meta?.author || ["UNKNOWN ARTIST"]).toString().replaceAll(",", " / ")} · ${short(currentTrack.contract)} · TOKEN ${currentTrack.tokenId ?? currentTrack.token?.tokenId ?? "—"}` : "Random Sound NFT from Tezos Mainnet"}</small></div>
         <div className="player-controls"><button onClick={nextTrack} title="Previous"><SkipBack/></button><button className="play-button" onClick={() => currentTrack ? setPlaying(!playing) : chooseRandomTrack()} title={playing ? "Pause" : "Play"}>{playing ? <Pause/> : <Play/>}</button><button onClick={nextTrack} title="Next"><SkipForward/></button></div><span className="player-state">{playing ? "PLAYING" : "READY"}</span>
-      </div><audio ref={el => { audioRef.current = el; }} onEnded={nextTrack} /></section>
+      </div><audio ref={el => { audioRef.current = el; }} onEnded={nextTrack} onError={() => { if (currentTrack) { setPlaying(false); setError("This NFT audio URI could not be played. Select another Mainnet Sound NFT."); } }} /></section>
       <section className="play-section">
-        <div className="play-heading"><div><p className="eyebrow">TEZRAWOS / INTERACTIVE LAYER</p><h2>PLAY / EXPERIMENTS</h2></div><span>ONE EXPERIMENTAL INSTRUMENT</span></div>
-        <a className="play-card play-card-single" href="/RAW-Wallet/blokes-eater.html">
-          <span className="play-index">01 / TEZOS MAINNET · LIVE DATA</span><b>TEZOS BAKER :</b><strong>BLOKES EATER</strong>
-          <small>Experimental browser instrument. Tezos block intake, pixel digestion, probability sequencer and Web Audio synthesis.</small>
-          <em>ENTER BLOKES EATER ↗</em>
-        </a>
+        <div className="play-heading"><div><p className="eyebrow">UNFILTERED / ARCADE & EXPERIMENTS</p><h2>PLAY</h2></div><span>INDEPENDENT INTERACTIVE PROJECTS</span></div>
+        <div className="play-grid">
+          <a className="play-card" href={`${import.meta.env.BASE_URL}blokes-eater.html`}>
+            <span className="play-index">01 / TEZOS MAINNET · LIVE DATA</span><strong>BLOKES EATER</strong>
+            <small>Experimental browser instrument. Tezos block intake, pixel digestion, probability sequencer and Web Audio synthesis.</small><em>ENTER BLOKES EATER ↗</em>
+          </a>
+          <a className="play-card" href={`${import.meta.env.BASE_URL}tezos-man.html`}>
+            <span className="play-index">02 / TEZOS ARCADE</span><strong>TEZOS MAN</strong>
+            <small>Tezos-themed maze chase. Collect tez, evade validator ghosts and power up with the Tezos mark.</small><em>PLAY TEZOS MAN ↗</em>
+          </a>
+        </div>
       </section>
     </main>
     {error && <div className="toast error-toast"><AlertCircle size={16}/>{error}<button onClick={()=>setError("")}><X size={14}/></button></div>}
