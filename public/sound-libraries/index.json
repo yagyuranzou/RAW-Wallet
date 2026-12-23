@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "raw-sound-library-index",
+  "defaultLibraryId": "sound_lib_001",
+  "playbackPolicy": "verified-only",
+  "libraries": [
+    {
+      "id": "sound_lib_001",
+      "name": "PHANTOM ARRAY",
+      "subtitle": "A transient catalogue of on-chain sound objects.",
+      "status": "collecting",
+      "target": {
+        "minimum": 40,
+        "maximum": 90
+      },
+      "trackCount": 0,
+      "playlist": "sound-libraries/sound_lib_001.json",
+      "playbackMode": "shuffle",
+      "lastVerifiedAt": null
+    },
+    {
+      "id": "sound_lib_002",
+      "name": "NULL FREQUENCY",
+      "subtitle": "A second signal pool, reserved for the next curation cycle.",
+      "status": "reserved",
+      "target": {
+        "minimum": 40,
+        "maximum": 90
+      },
+      "trackCount": 0,
+      "playlist": "sound-libraries/sound_lib_002.json",
+      "playbackMode": "shuffle",
+      "lastVerifiedAt": null
+    }
+  ]
+}
