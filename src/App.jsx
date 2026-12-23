@@ -13,8 +13,9 @@ const ipfs = (uri = "") => uri.startsWith("ipfs://") ? "https://ipfs.io/ipfs/" +
 function metadataOf(token) { return token?.metadata || token?.token?.metadata || {}; }
 function mediaOf(meta) {
   const formats = Array.isArray(meta?.formats) ? meta.formats : [];
-  const candidates = [meta?.audio, meta?.audio_url, ...formats.filter(x => /audio/i.test(x?.mimeType || x?.mime_type || "") || /\.(mp3|wav|ogg|flac|m4a|aac)(\?|$)/i.test(x?.uri || "")).map(x => x.uri), meta?.artifactUri, meta?.animation_url];
-  return candidates.find(x => typeof x === "string" && /^(ipfs:|https?:|ar:)/i.test(x) && (/\.(mp3|wav|ogg|flac|m4a|aac)(\?|$)/i.test(x) || x === meta?.audio || x === meta?.audio_url || formats.some(f => f.uri === x && /audio/i.test(f.mimeType || f.mime_type || "")))) || "";
+  const audioMime = /audio/i.test(meta?.mimeType || meta?.mime_type || "");
+  const candidates = [meta?.audio, meta?.audio_url, ...formats.filter(x => /audio/i.test(x?.mimeType || x?.mime_type || "") || /\.(mp3|wav|ogg|flac|m4a|aac)(\?|$)/i.test(x?.uri || "")).map(x => x.uri), ...(audioMime ? [meta?.artifactUri, meta?.animation_url] : []), meta?.artifactUri, meta?.animation_url];
+  return candidates.find(x => typeof x === "string" && /^(ipfs:|https?:|ar:)/i.test(x) && (/\.(mp3|wav|ogg|flac|m4a|aac)(\?|$)/i.test(x) || x === meta?.audio || x === meta?.audio_url || (audioMime && (x === meta?.artifactUri || x === meta?.animation_url)) || formats.some(f => f.uri === x && /audio/i.test(f.mimeType || f.mime_type || "")))) || "";
 }
 function coverOf(meta) {
   const formats = Array.isArray(meta?.formats) ? meta.formats : [];
@@ -58,6 +59,7 @@ export default function App() {
   const [playing, setPlaying] = useState(false);
   const [currentTrack, setCurrentTrack] = useState(null);
   const [trackIndex, setTrackIndex] = useState(0);
+  const [skipAttempts, setSkipAttempts] = useState(0);
   const [audioRef] = useState(() => ({ current: null }));
 
   const soundTokens = useMemo(() => tokens.filter(t => isSound(metadataOf(t))), [tokens]);
@@ -141,7 +143,8 @@ export default function App() {
   const copyAddress = async () => {
     if (account?.address) { await navigator.clipboard.writeText(account.address); setNotice("Address copied."); }
   };
-  const chooseRandomTrack = useCallback(async () => {
+  const chooseRandomTrack = useCallback(async (automaticSkip = false) => {
+    if (!automaticSkip) setSkipAttempts(0);
     setError(""); setNotice("Searching Tezos Mainnet for a playable Sound NFT…"); setPlaying(false);
     try {
       const track = await fetchRandomMainnetSound();
@@ -209,7 +212,7 @@ export default function App() {
       <section className="player-section"><div className="player-head"><h2>ON-CHAIN PLAYER</h2><button className="text-button" onClick={() => chooseRandomTrack()}><Shuffle size={14}/> RANDOM SOUND</button></div><div className="player">
         <div className="track-cover">{currentTrack?.cover ? <img src={currentTrack.cover} alt="" loading="lazy"/> : <Music2/>}</div><div className="track-info"><b>{currentTrack?.meta?.name || "NO TRACK SELECTED"}</b><small>{currentTrack ? `${(currentTrack.meta?.creators || currentTrack.meta?.artist || currentTrack.meta?.author || ["UNKNOWN ARTIST"]).toString().replaceAll(",", " / ")} · ${short(currentTrack.contract)} · TOKEN ${currentTrack.tokenId ?? currentTrack.token?.tokenId ?? "—"}` : "Random Sound NFT from Tezos Mainnet"}</small></div>
         <div className="player-controls"><button onClick={nextTrack} title="Previous"><SkipBack/></button><button className="play-button" onClick={() => currentTrack ? setPlaying(!playing) : chooseRandomTrack()} title={playing ? "Pause" : "Play"}>{playing ? <Pause/> : <Play/>}</button><button onClick={nextTrack} title="Next"><SkipForward/></button></div><span className="player-state">{playing ? "PLAYING" : "READY"}</span>
-      </div><audio ref={el => { audioRef.current = el; }} onEnded={nextTrack} onError={() => { if (currentTrack) { setPlaying(false); setError("This NFT audio URI could not be played. Select another Mainnet Sound NFT."); } }} /></section>
+      </div><audio ref={el => { audioRef.current = el; }} onEnded={nextTrack} onPlay={() => setSkipAttempts(0)} onError={() => { if (currentTrack) { if (skipAttempts < 4) { setSkipAttempts(v => v + 1); chooseRandomTrack(true); } else { setPlaying(false); setError("Several Sound NFT audio sources were unavailable. Press RANDOM SOUND to try again."); } } }} /></section>
       <section className="play-section">
         <div className="play-heading"><div><p className="eyebrow">UNFILTERED / ARCADE & EXPERIMENTS</p><h2>PLAY</h2></div><span>INDEPENDENT INTERACTIVE PROJECTS</span></div>
         <div className="play-grid">
