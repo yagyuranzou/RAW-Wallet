@@ -202,17 +202,17 @@ async function main() {
   const artistCounts = new Map();
   const tracks = [];
   for (const track of rankedTracks) {
-    const artist = String(track.artist || "Unknown creator").split(",")[0].trim();
-    if (!artist || artist === "Unknown creator" || (artistCounts.get(artist) || 0) >= 3) continue;
+    const artists = [...new Set(String(track.artist || "Unknown creator").split(",").map(value => value.trim()).filter(value => value && value !== "Unknown creator"))];
+    if (!artists.length || artists.some(artist => (artistCounts.get(artist) || 0) >= 3)) continue;
     tracks.push(track);
-    artistCounts.set(artist, (artistCounts.get(artist) || 0) + 1);
+    for (const artist of artists) artistCounts.set(artist, (artistCounts.get(artist) || 0) + 1);
   }
   const output = {
     schemaVersion: 1,
     kind: "raw-sound-library-candidate-tracks",
     generatedAt: new Date().toISOString(),
     policy: "Candidates only. Never copy into PHANTOM ARRAY until a browser audio element successfully loads and plays the work.",
-    sourceCount: sources.length - 1,\n    discoveryMode: "named-collections-plus-global-audio-metadata",\n    maxTracksPerArtist: 3,\n    artistCount: artistCounts.size,
+    sourceCount: sources.length - 1,\n    discoveryMode: "named-collections-plus-global-audio-metadata",\n    maxTracksPerArtist: 3,\n    artistCount: artistCounts.size,\n    artistCount: artistCounts.size,
     scannedTokenCount: scanned,
     candidateCount: tracks.length,
     newlyFoundCount: newlyFound,
