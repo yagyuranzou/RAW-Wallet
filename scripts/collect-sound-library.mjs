@@ -91,22 +91,36 @@ async function probe(url, kind) {
 }
 
 async function queryCollection(contract, offset) {
-  const query = `query CollectionTokens($contract: String!, $limit: Int!, $offset: Int!) {
-    token(
-      where: { fa_contract: { _eq: $contract } }
-      limit: $limit
-      offset: $offset
-      order_by: { pk: asc }
-    ) {
-      pk token_id name metadata artifact_uri display_uri thumbnail_uri mime fa_contract
-      fa { name }
-      creators { creator_address holder { alias logo address } }
-    }
-  }`;
+  const global = contract === "__GLOBAL_AUDIO__";
+  const query = global
+    ? `query GlobalAudioTokens($limit: Int!, $offset: Int!) {
+        token(where: { _or: [
+          { mime: { _ilike: "%audio%" } },
+          { metadata: { _ilike: "%audio%" } },
+          { artifact_uri: { _ilike: "%.mp3%" } },
+          { artifact_uri: { _ilike: "%.wav%" } },
+          { artifact_uri: { _ilike: "%.ogg%" } },
+          { artifact_uri: { _ilike: "%.flac%" } },
+          { artifact_uri: { _ilike: "%.m4a%" } },
+          { artifact_uri: { _ilike: "%.aiff%" } }
+        ] }, limit: $limit, offset: $offset, order_by: { pk: asc }) {
+          pk token_id name metadata artifact_uri display_uri thumbnail_uri mime fa_contract
+          fa { name }
+          creators { creator_address holder { alias logo address } }
+        }
+      }`
+    : `query CollectionTokens($contract: String!, $limit: Int!, $offset: Int!) {
+        token(where: { fa_contract: { _eq: $contract } }, limit: $limit, offset: $offset, order_by: { pk: asc }) {
+          pk token_id name metadata artifact_uri display_uri thumbnail_uri mime fa_contract
+          fa { name }
+          creators { creator_address holder { alias logo address } }
+        }
+      }`;
+  const variables = global ? { limit: 500, offset } : { contract, limit: 500, offset };
   const response = await fetch(API, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ query, variables: { contract, limit: 500, offset } }),
+    body: JSON.stringify({ query, variables }),
     signal: AbortSignal.timeout(30000)
   });
   if (!response.ok) throw new Error(`objkt API HTTP ${response.status} for ${contract}`);
@@ -121,11 +135,13 @@ async function main() {
   let previous = { tracks: [] };
   try { previous = JSON.parse(await fs.readFile(previousPath, "utf8")); } catch {}
   const known = new Map((previous.tracks || []).map(track => [track.id, track]));
-  const sources = (sourceIndex.sources || []).filter(source => source.platform === "objkt" && source.contract);
+  const sources = [...(sourceIndex.sources || []).filter(source => source.platform === "objkt" && source.contract), { id: "objkt_global_audio_discovery", name: "Objkt global audio metadata", platform: "objkt", contract: "__GLOBAL_AUDIO__" }];
   let scanned = 0, newlyFound = 0;
 
   for (const source of sources) {
-    for (let offset = 0; offset < 5000; offset += 500) {
+    // The global pass is bounded to 10,000 indexed matches per run.
+    const maxOffset = source.contract === "__GLOBAL_AUDIO__" ? 10000 : 5000;
+    for (let offset = 0; offset < maxOffset; offset += 500) {
       const tokens = await queryCollection(source.contract, offset);
       if (!tokens.length) break;
       for (const token of tokens) {
@@ -174,17 +190,29 @@ async function main() {
         await sleep(100);
       }
       if (tokens.length < 500) break;
-      await sleep(550);
+      await sleep(650);
     }
   }
 
-  const tracks = [...known.values()].sort((a, b) => a.collection.localeCompare(b.collection) || a.title.localeCompare(b.title));
+  const rankedTracks = [...known.values()].sort((a, b) => {
+    const aGlobal = a.sourcePoolId === "objkt_global_audio_discovery" ? 0 : 1;
+    const bGlobal = b.sourcePoolId === "objkt_global_audio_discovery" ? 0 : 1;
+    return aGlobal - bGlobal || a.collection.localeCompare(b.collection) || a.title.localeCompare(b.title);
+  });
+  const artistCounts = new Map();
+  const tracks = [];
+  for (const track of rankedTracks) {
+    const artist = String(track.artist || "Unknown creator").split(",")[0].trim();
+    if (!artist || artist === "Unknown creator" || (artistCounts.get(artist) || 0) >= 3) continue;
+    tracks.push(track);
+    artistCounts.set(artist, (artistCounts.get(artist) || 0) + 1);
+  }
   const output = {
     schemaVersion: 1,
     kind: "raw-sound-library-candidate-tracks",
     generatedAt: new Date().toISOString(),
     policy: "Candidates only. Never copy into PHANTOM ARRAY until a browser audio element successfully loads and plays the work.",
-    sourceCount: sources.length,
+    sourceCount: sources.length - 1,\n    discoveryMode: "named-collections-plus-global-audio-metadata",\n    maxTracksPerArtist: 3,\n    artistCount: artistCounts.size,
     scannedTokenCount: scanned,
     candidateCount: tracks.length,
     newlyFoundCount: newlyFound,
