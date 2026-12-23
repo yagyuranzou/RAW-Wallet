@@ -8,110 +8,122 @@
     {
       "id": "demo-001",
       "title": "GHOST FREQUENCY",
-      "artist": "RAW TEST SIGNAL",
-      "duration": 32,
+      "artist": "AER STATIC",
+      "duration": 18,
       "root": 55,
       "interval": 7,
-      "texture": "sub-bass pulse"
+      "texture": "sub-bass pulse",
+      "demo": true
     },
     {
       "id": "demo-002",
       "title": "MEMPOOL BLOOM",
-      "artist": "RAW TEST SIGNAL",
-      "duration": 29,
+      "artist": "MOURN INDEX",
+      "duration": 18,
       "root": 110,
       "interval": 5,
-      "texture": "unstable harmonic"
+      "texture": "unstable harmonic",
+      "demo": true
     },
     {
       "id": "demo-003",
       "title": "CHROME AFTERIMAGE",
-      "artist": "RAW TEST SIGNAL",
-      "duration": 35,
+      "artist": "VANTA SLEEP",
+      "duration": 18,
       "root": 82,
       "interval": 9,
-      "texture": "metallic drift"
+      "texture": "metallic drift",
+      "demo": true
     },
     {
       "id": "demo-004",
       "title": "SOFT FORK",
-      "artist": "RAW TEST SIGNAL",
-      "duration": 27,
+      "artist": "KIRI SIGNAL",
+      "duration": 18,
       "root": 146,
       "interval": 4,
-      "texture": "phase split"
+      "texture": "phase split",
+      "demo": true
     },
     {
       "id": "demo-005",
       "title": "NULL GARDEN",
-      "artist": "RAW TEST SIGNAL",
-      "duration": 34,
+      "artist": "NOCTILUCA",
+      "duration": 18,
       "root": 65,
       "interval": 11,
-      "texture": "low frequency bloom"
+      "texture": "low frequency bloom",
+      "demo": true
     },
     {
       "id": "demo-006",
       "title": "STATIC RELIC",
-      "artist": "RAW TEST SIGNAL",
-      "duration": 31,
+      "artist": "SABLE CIRCUIT",
+      "duration": 18,
       "root": 98,
       "interval": 3,
-      "texture": "granular noise"
+      "texture": "granular noise",
+      "demo": true
     },
     {
       "id": "demo-007",
       "title": "ORPHANED WAVEFORM",
-      "artist": "RAW TEST SIGNAL",
-      "duration": 38,
+      "artist": "MUTE ORACLE",
+      "duration": 18,
       "root": 73,
       "interval": 8,
-      "texture": "slow modulation"
+      "texture": "slow modulation",
+      "demo": true
     },
     {
       "id": "demo-008",
       "title": "DARK MATTER INDEX",
-      "artist": "RAW TEST SIGNAL",
-      "duration": 30,
+      "artist": "AFTER NULL",
+      "duration": 18,
       "root": 123,
       "interval": 6,
-      "texture": "spectral pulse"
+      "texture": "spectral pulse",
+      "demo": true
     },
     {
       "id": "demo-009",
       "title": "OBSIDIAN CURRENT",
-      "artist": "RAW TEST SIGNAL",
-      "duration": 36,
+      "artist": "VESPER BYTE",
+      "duration": 18,
       "root": 49,
       "interval": 10,
-      "texture": "subharmonic tide"
+      "texture": "subharmonic tide",
+      "demo": true
     },
     {
       "id": "demo-010",
       "title": "ECHOES IN STORAGE",
-      "artist": "RAW TEST SIGNAL",
-      "duration": 28,
+      "artist": "GHOST TAXON",
+      "duration": 18,
       "root": 164,
       "interval": 2,
-      "texture": "digital resonance"
+      "texture": "digital resonance",
+      "demo": true
     },
     {
       "id": "demo-011",
       "title": "PHANTOM CARRIER",
-      "artist": "RAW TEST SIGNAL",
-      "duration": 33,
+      "artist": "LOW ORBIT",
+      "duration": 18,
       "root": 87,
       "interval": 12,
-      "texture": "detuned carrier"
+      "texture": "detuned carrier",
+      "demo": true
     },
     {
       "id": "demo-012",
       "title": "UNMINTED MEMORY",
-      "artist": "RAW TEST SIGNAL",
-      "duration": 37,
+      "artist": "MIRROR TIDE",
+      "duration": 18,
       "root": 58,
       "interval": 5,
-      "texture": "ambient decay"
+      "texture": "ambient decay",
+      "demo": true
     }
   ]
-}
+}\n
