@@ -86,3 +86,44 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 .play-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.bioslang-card{border-color:#00ff33!important;color:#00ff33!important;background:#030803!important}.bioslang-card strong{color:#00ff33!important}.bioslang-card .play-index,.bioslang-card small,.bioslang-card em{color:#9cff67!important}@media(max-width:620px){.play-grid{grid-template-columns:1fr}.audio-progress{min-width:0;width:100%}}
 
 .entry-copyright{margin:8px 0 0;text-align:center;color:#91ff00;font:8px "Roboto Condensed",Arial,sans-serif;letter-spacing:1.3px;line-height:1.5}
+
+
+/* RAW / BLOKES EATER shared visual system */
+:root{color-scheme:dark;--raw-bg:#050805;--raw-panel:#0a110a;--raw-panel-2:#070b07;--raw-line:#29452a;--raw-green:#a7ff4f;--raw-dim:#63845a;--raw-white:#d8e8ce;--raw-amber:#d6ad55}
+body,.app-shell,.entry{background:var(--raw-bg);color:var(--raw-white)}
+.topbar{background:var(--raw-bg);border-color:#020402;border-bottom-color:var(--raw-line)}
+.toolbar button{border-color:var(--raw-line);color:var(--raw-green)}
+.toolbar i{background:var(--raw-line)}
+.toolbar .radio-link{color:var(--raw-white)}
+.section h2,.player-head h2,.play-heading h2,.modal>header,.entry-panel h1{color:var(--raw-green)}
+.section h2 span,.coin-label small,.balance-number small,.balance-foot>b,.quote,.track-info small,.muted,.fine,.entry-tag,.entry-footer,.play-heading>span{color:var(--raw-dim)}
+.balance-card,.nft-panel,.player,.modal,.toast,.window-box.window-expanded{background:var(--raw-panel);border:1px solid var(--raw-line);box-shadow:none}
+.balance-main,.activity-row,.delegation,.play-section{border-color:var(--raw-line)}
+.coin{border-color:var(--raw-line);color:var(--raw-green)}
+.round-action{border-color:var(--raw-green);color:var(--raw-green)}
+.round-action.filled,.player-controls .play-button,.primary{background:var(--raw-green);color:var(--raw-bg)}
+.balance-foot strong,.text-button,.account-strip button,.delegation label,.coming,.setting-row span,.send-form label,.data-credit a{color:var(--raw-green)}
+.quote select,.send-form input{background:var(--raw-panel-2);color:var(--raw-white);border-color:var(--raw-line)}
+.quote option{background:var(--raw-panel)}
+.nft-chip,.collectible,.track-icon,.track-cover,.collectible-thumb,.nft-thumb{background:var(--raw-panel-2);border-color:var(--raw-line);color:var(--raw-green)}
+.nft-chip,.activity-row,.collectible,.track-info b,.player-controls button,.address-qr p{color:var(--raw-white)}
+.placeholder,.collectible small,.activity-row small,.play-card>small{color:var(--raw-dim)}
+.visual-column{border-color:var(--raw-line)}
+.account-strip,.delegation,.data-credit{color:var(--raw-dim)}
+.player-state,.play-index,.play-card>em{color:var(--raw-green)}
+.play-card,.play-card-single{background:var(--raw-panel);border-color:var(--raw-line);color:var(--raw-white)}
+.play-card strong{color:var(--raw-green)}
+.play-card:hover,a.play-card:hover{border-color:var(--raw-green)}
+.play-card.bioslang-card{background:var(--raw-panel)!important;border-color:var(--raw-line)!important;color:var(--raw-white)!important}
+.play-card.bioslang-card strong,.play-card.bioslang-card .play-index,.play-card.bioslang-card small,.play-card.bioslang-card em{color:var(--raw-green)!important}
+.track-cover{border-radius:0}
+.audio-progress input{accent-color:var(--raw-green)}
+.window-box{scrollbar-color:var(--raw-green) var(--raw-panel-2)}
+.window-box::-webkit-scrollbar-thumb{background:var(--raw-green)}
+.window-box::-webkit-scrollbar-track{background:var(--raw-panel-2)}
+.window-box.window-expanded{border-color:var(--raw-line)}
+.entry-copyright{color:var(--raw-amber)}
+.player-state.status-playing{color:var(--raw-green)}
+.player-state.status-error{color:#d67b70}
+.player-state.status-searching,.player-state.status-loading,.player-state.status-retrying{color:var(--raw-amber)}
+.cover-missing{color:var(--raw-dim)}
