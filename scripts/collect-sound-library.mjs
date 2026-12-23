@@ -178,24 +178,48 @@ async function main() {
 
   // Known collections are queried directly; a failing marketplace endpoint never aborts the full run.
   for (const source of sources) {
-    if (source.platform !== "objkt") continue;
-    for (let offset = 0; offset < 5000; offset += 250) {
-      try {
-        const tokens = await queryObjktCollection(source.contract, offset);
-        if (!tokens.length) break;
-        for (const token of tokens) {
-          scanned++;
-          const record = toRecord(token, source);
-          if (!record || known.has(record.id)) continue;
-          known.set(record.id, record);
-          newlyFound++;
+    if (source.platform === "objkt") {
+      for (let offset = 0; offset < 5000; offset += 250) {
+        try {
+          const tokens = await queryObjktCollection(source.contract, offset);
+          if (!tokens.length) break;
+          for (const token of tokens) {
+            scanned++;
+            const record = toRecord(token, source);
+            if (!record || known.has(record.id)) continue;
+            known.set(record.id, record);
+            newlyFound++;
+          }
+          if (tokens.length < 250) break;
+          await sleep(900);
+        } catch (error) {
+          sourceErrors.push({ source: source.id, error: String(error?.message || error) });
+          console.warn(`Skipping Objkt source ${source.id}: ${error?.message || error}`);
+          break;
         }
-        if (tokens.length < 250) break;
-        await sleep(900);
-      } catch (error) {
-        sourceErrors.push({ source: source.id, error: String(error?.message || error) });
-        console.warn(`Skipping Objkt source ${source.id}: ${error?.message || error}`);
-        break;
+      }
+    } else if (source.platform === "tzkt_contract") {
+      for (let offset = 0; offset < 5000; offset += 100) {
+        try {
+          const params = new URLSearchParams({ contract: source.contract, standard: "fa2", limit: "100", offset: String(offset), "sort.asc": "id" });
+          const response = await fetch(`${TZKT_API}/tokens?${params}`, { signal: AbortSignal.timeout(30000) });
+          if (!response.ok) throw new Error(`TzKT HTTP ${response.status}`);
+          const tokens = await response.json();
+          if (!tokens.length) break;
+          for (const token of tokens) {
+            scanned++;
+            const record = toRecord(token, source);
+            if (!record || known.has(record.id)) continue;
+            known.set(record.id, record);
+            newlyFound++;
+          }
+          if (tokens.length < 100) break;
+          await sleep(500);
+        } catch (error) {
+          sourceErrors.push({ source: source.id, error: String(error?.message || error) });
+          console.warn(`Skipping TzKT contract ${source.id}: ${error?.message || error}`);
+          break;
+        }
       }
     }
   }
