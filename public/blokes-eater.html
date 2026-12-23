@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEZOS BAKER : BLOKES EATER</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{--bg:#050805;--panel:#0a110a;--line:#29452a;--green:#a7ff4f;--dim:#63845a;--white:#d8e8ce;--amber:#d6ad55}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--green);font:12px 'IBM Plex Mono',monospace;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#a7ff4f 4px);z-index:5}
+header{padding:20px 24px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.brand small,.eyebrow{font:8px 'Press Start 2P';letter-spacing:.08em;color:var(--dim)}
+h1{font:clamp(16px,2.5vw,25px) 'Press Start 2P';margin:12px 0 0;line-height:1.5}
+h1 span{color:var(--white)}
+.status{font-size:10px;text-align:right;line-height:1.8;color:var(--dim)}
+.status b{color:var(--green)}
+main{max-width:1400px;margin:auto;padding:18px 22px 90px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);gap:14px}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,#0a110a,#070b07);padding:14px;min-width:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px;gap:10px}
+.panelhead strong{font:9px 'Press Start 2P';font-weight:400}
+.tag{font-size:9px;border:1px solid var(--line);padding:4px 6px;color:var(--dim)}
+#monitor{grid-column:1/-1}
+#visual{width:100%;height:min(48vw,430px);min-height:250px;display:block;background:#020402;border:1px solid #1b321b;image-rendering:pixelated}
+.monmeta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:10px;margin-top:9px}
+button,select,input{font:11px 'IBM Plex Mono';color:var(--green);background:#050905;border:1px solid var(--line);padding:8px}
+button{cursor:pointer}button:hover{border-color:var(--green);background:#122012}
+button.primary{border-color:var(--green);background:#14220e}
+.controls{display:flex;gap:7px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.control{margin:12px 0}
+.control label{display:flex;justify-content:space-between;gap:10px;color:var(--white);font-size:10px;margin-bottom:7px}
+input[type=range]{width:100%;accent-color:var(--green);padding:0;height:14px}
+.hint{color:var(--dim);font-size:10px;line-height:1.6}
+.data-list{display:grid;grid-template-columns:100px 1fr;gap:8px;font-size:10px;line-height:1.5}
+.data-list .k{color:var(--dim)}.data-list .v{color:var(--white);overflow-wrap:anywhere}
+.profile{position:fixed;right:20px;top:18px;z-index:10;width:228px;background:#081008ed;border:1px solid var(--green);padding:10px;box-shadow:0 0 22px #000}
+.profiletop{display:flex;gap:10px;align-items:center}
+.avatar{width:46px;height:46px;border:1px solid var(--line);background:#050805;image-rendering:pixelated;cursor:pointer}
+.profile input{width:100%;margin-top:8px}
+.titleline{font-size:9px;color:var(--amber);margin-top:7px;line-height:1.5}
+.avatarpicker{display:none;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}
+.avatarpicker.open{display:grid}
+.avatarpicker canvas{width:40px;height:40px;border:1px solid var(--line);cursor:pointer;image-rendering:pixelated;background:#050805}
+footer{border-top:1px solid var(--line);padding:12px 22px;color:var(--dim);font-size:9px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:12px}.profile{position:relative;top:auto;right:auto;width:auto;margin:12px 12px 0}header{padding:16px}.status{display:none}#monitor{grid-column:auto}.grid2{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><small>UNFILTERED / EXPERIMENTAL INSTRUMENT</small><h1>TEZOS BAKER<br><span>BLOKES EATER</span></h1></div>
+ <div class="status">SYSTEM <b id="systemStatus">STANDBY</b><br>NETWORK <b id="networkStatus">WAITING</b><br>ENGINE <b>LOCAL SEQUENCER</b></div>
+</header>
+
+<section class="profile">
+ <div class="profiletop">
+  <canvas id="profileAvatar" class="avatar" width="16" height="16" title="Choose pixel avatar"></canvas>
+  <div><div class="eyebrow">OPERATOR ID</div><div id="profileTitle" class="titleline">UNASSIGNED ENTITY</div></div>
+ </div>
+ <input id="username" maxlength="18" placeholder="ENTER YOUR NAME" value="ANONYMOUS"/>
+ <div style="display:flex;justify-content:space-between;margin-top:8px"><span class="hint">PIXEL IDENTITY</span><button id="avatarToggle">CHANGE</button></div>
+ <div id="avatarPicker" class="avatarpicker"></div>
+</section>
+
+<main>
+ <section class="panel" id="monitor">
+  <div class="panelhead"><strong>01 / BLOCK OBSERVATION WINDOW</strong><span class="tag" id="blockState">NO FOOD YET</span></div>
+  <canvas id="visual"></canvas>
+  <div class="monmeta"><span id="blockLabel">WAITING FOR BLOCK BIRTH</span><span id="blockCounter">INGESTED: 0</span><span id="seedLabel">SEED: —</span></div>
+ </section>
+
+ <section class="panel">
+  <div class="panelhead"><strong>02 / INTERNAL SEQUENCER</strong><span class="tag">NON-VISUAL</span></div>
+  <div class="controls"><button class="primary" id="start">START</button><button id="stop">STOP</button><button id="regen">REGENERATE</button><button id="replay">REPLAY</button></div>
+  <div class="control"><label>SELF STAKE <output id="vSelf">62</output></label><input id="self" type="range" min="0" max="100" value="62"></div>
+  <div class="control"><label>DELEGATED STAKE <output id="vDelegated">48</output></label><input id="delegated" type="range" min="0" max="100" value="48"></div>
+  <div class="control"><label>SELECTION BIAS <output id="vBias">35</output></label><input id="bias" type="range" min="0" max="100" value="35"></div>
+  <div class="control"><label>REPEAT PENALTY <output id="vPenalty">54</output></label><input id="penalty" type="range" min="0" max="100" value="54"></div>
+  <div class="control"><label>STEP DENSITY <output id="vDensity">70</output></label><input id="density" type="range" min="0" max="100" value="70"></div>
+  <div class="grid2">
+   <div class="control"><label>SEQUENCE LENGTH</label><select id="length"><option value="8">8 STEP</option><option value="16" selected>16 STEP</option></select></div>
+   <div class="control"><label>RATE</label><select id="rate"><option value="180">SLOW</option><option value="120" selected>MEDIUM</option><option value="75">FAST</option></select></div>
+  </div>
+  <p class="hint">The sequence is generated internally. No notes, steps, pitch map or playback pattern are displayed. Controls reshape the probability field; sound is the only output.</p>
+ </section>
+
+ <section class="panel">
+  <div class="panelhead"><strong>03 / BLOCK DIGESTION FX</strong><span class="tag">TZKT DATA</span></div>
+  <div class="control"><label>BLOCK IMPACT → FILTER <output id="vFilter">50</output></label><input id="fxFilter" type="range" min="0" max="100" value="50"></div>
+  <div class="control"><label>OPERATION LOAD → DRIVE <output id="vDrive">18</output></label><input id="fxDrive" type="range" min="0" max="100" value="18"></div>
+  <div class="control"><label>HASH ENTROPY → MODULATION <output id="vMod">42</output></label><input id="fxMod" type="range" min="0" max="100" value="42"></div>
+  <div class="control"><label>DIGESTION → DELAY <output id="vDelay">26</output></label><input id="fxDelay" type="range" min="0" max="100" value="26"></div>
+  <p class="hint">Live block properties modulate these effect controls around the user's base settings. Sequencer timing remains independent from block arrival.</p>
+  <div class="panelhead" style="margin-top:18px"><strong>04 / RAW INTAKE</strong><span class="tag" id="apiState">TZKT / MAINNET</span></div>
+  <div class="data-list">
+   <div class="k">LEVEL</div><div class="v" id="dLevel">—</div>
+   <div class="k">BAKER</div><div class="v" id="dBaker">—</div>
+   <div class="k">HASH</div><div class="v" id="dHash">—</div>
+   <div class="k">OPERATIONS</div><div class="v" id="dOps">—</div>
+   <div class="k">TIMESTAMP</div><div class="v" id="dTime">—</div>
+  </div>
+  <div class="controls" style="margin-top:14px"><button id="connect">CONNECT / POLL</button><button id="freeze">FREEZE VISUAL</button></div>
+ </section>
+</main>
+<footer><span>TEZOS BAKER : BLOKES EATER / PROTOTYPE 0.1</span><span>NO BLOCK, NO FOOD.</span><span>APPLE II DISPLAY LOGIC / PIXEL GENERATIVE ENGINE</span></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$('visual'), g=canvas.getContext('2d',{alpha:false});
+let running=false, frozen=false, audio=null, timer=null, poller=null, lastLevel=0, eaten=0, currentBlock=null, visualSeed=1, visualPixels=[], digest=0, sequence=[], history=[], stepTimer=null, stepIndex=0, lastWinner=-1;
+const API='https://api.tzkt.io/v1';
+const avatars=[];
+const titles=['BLOCK GRAZER','CHAIN PARASITE','PIXEL FORAGER','BAKER EATER','HASH MUNCHER','LEDGER BEAST','MEMPOOL NOMAD','TEZ GOBLIN','DIGESTION UNIT','CHAIN SCAVENGER','BLOCK ORACLE','PROTOCOL PREDATOR'];
+function rng(seed){let x=seed>>>0;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}}
+function hashSeed(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function fitCanvas(){let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(320,Math.floor(r.width*d));canvas.height=Math.max(220,Math.floor(r.height*d));g.imageSmoothingEnabled=false;drawVisual()}
+window.addEventListener('resize',fitCanvas);
+function createAvatar(seed){let c=document.createElement('canvas');c.width=c.height=16;let x=c.getContext('2d'),r=rng(seed*9871+33);x.fillStyle='#071007';x.fillRect(0,0,16,16);let palette=['#a7ff4f','#d7ff9a','#547d39','#d6ad55'];for(let y=2;y<14;y++)for(let xx=2;xx<14;xx++){if(r()>.48){x.fillStyle=palette[Math.floor(r()*palette.length)];x.fillRect(xx,y,1,1)}}x.fillStyle='#050805';x.fillRect(5,6,2,2);x.fillRect(10,6,2,2);return c}
+for(let i=0;i<12;i++){let a=createAvatar(i+1);avatars.push(a);let c=document.createElement('canvas');c.width=c.height=16;c.getContext('2d').drawImage(a,0,0);c.onclick=()=>{ $('profileAvatar').getContext('2d').drawImage(a,0,0);$('avatarPicker').classList.remove('open');setTitle()};$('avatarPicker').appendChild(c)}
+$('profileAvatar').getContext('2d').drawImage(avatars[0],0,0);
+$('avatarToggle').onclick=()=>$('avatarPicker').classList.toggle('open');
+function setTitle(){let name=$('username').value.trim()||'ANONYMOUS';let idx=hashSeed(name+String(avatars.findIndex(a=>a===avatars[0])))%titles.length;$('profileTitle').textContent=titles[(hashSeed(name)+Math.floor(Date.now()/86400000))%titles.length]}
+$('username').addEventListener('input',setTitle);setTitle();
+
+function drawVisual(){
+ if(frozen)return;
+ const w=canvas.width,h=canvas.height;g.fillStyle='#020502';g.fillRect(0,0,w,h);
+ if(!visualPixels.length){g.fillStyle='#42613a';g.font=`${Math.max(9,w*.014)}px monospace`;g.fillText('AWAITING BLOCK GENERATION...',w*.04,h*.52);return}
+ const cols=64,rows=40,cw=w/cols,ch=h/rows;
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let v=visualPixels[y*cols+x];if(v>0.15){let a=Math.min(1,v*(.45+digest*.55));g.fillStyle=`rgba(167,255,79,${a})`;g.fillRect(Math.floor(x*cw),Math.floor(y*ch),Math.ceil(cw),Math.ceil(ch))}}
+ // slow digestion distortion, not an audio visualization
+ if(digest>0){g.globalAlpha=.18;g.fillStyle='#d6ff9a';for(let i=0;i<Math.floor(digest*90);i++){let x=Math.random()*w,y=Math.random()*h;g.fillRect(x,y,Math.max(1,cw*2),Math.max(1,ch*.5))}g.globalAlpha=1}
+}
+function birthBlock(block){
+ currentBlock=block;eaten++;visualSeed=hashSeed(block.hash||String(block.level));let r=rng(visualSeed),cols=64,rows=40;visualPixels=Array.from({length:cols*rows},()=>0);
+ // Seeded initial composition: block identity defines its pixel organism.
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let n=r();let edge=Math.abs(x-cols/2)/(cols/2);visualPixels[y*cols+x]=n>(.28+edge*.38)?r()*.9:0}
+ digest=1; $('blockState').textContent='BLOCK INGESTED';$('blockLabel').textContent='BIRTH → INGESTION → DIGESTION';$('blockCounter').textContent='INGESTED: '+eaten;$('seedLabel').textContent='SEED: '+String(visualSeed).toUpperCase(16);
+ $('dLevel').textContent=block.level;$('dBaker').textContent=(block.baker||'UNKNOWN').slice(0,26);$('dHash').textContent=(block.hash||'—').slice(0,28)+'…';$('dOps').textContent=block.operations??'—';$('dTime').textContent=block.timestamp?new Date(block.timestamp).toLocaleString():'—';
+ // Chain properties become effect modulation, never sequence notes.
+ const op=Math.min(100,(block.operations||0)*2);$('fxDrive').value=op;$('vDrive').textContent=op;
+ $('fxMod').value=visualSeed%100;$('vMod').textContent=$('fxMod').value;
+ $('fxFilter').value=25+(block.level%75);$('vFilter').textContent=$('fxFilter').value;
+ $('fxDelay').value=20+((block.level+op)%65);$('vDelay').textContent=$('fxDelay').value;
+ renderFx();drawVisual();$('networkStatus').textContent='BLOCK EATEN';
+}
+async function fetchHead(){
+ try{
+  const b=await fetch(API+'/head',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
+  if(b.level&&b.level>lastLevel){lastLevel=b.level;let ops=Array.isArray(b.operations)?b.operations.flat().length:undefined;birthBlock({level:b.level,hash:b.hash,baker:b.proposer||b.baker||'UNKNOWN',timestamp:b.timestamp,operations:ops});}
+  $('networkStatus').textContent='CONNECTED';$('apiState').textContent='TZKT / LIVE';
+ }catch(e){$('networkStatus').textContent='OFFLINE';$('apiState').textContent='TZKT UNAVAILABLE';$('blockLabel').textContent='NETWORK ERROR — LOCAL ENGINE AVAILABLE'}
+}
+$('connect').onclick=()=>{fetchHead();if(!poller)poller=setInterval(fetchHead,12000)};
+$('freeze').onclick=()=>{frozen=!frozen;$('freeze').textContent=frozen?'UNFREEZE VISUAL':'FREEZE VISUAL';if(!frozen)drawVisual()};
+setInterval(()=>{if(!frozen&&visualPixels.length){digest=Math.max(.08,digest*.994); // independent visual digestion
+  const r=rng((visualSeed+Math.floor(Date.now()/1800))>>>0);for(let i=0;i<22;i++){let k=Math.floor(r()*visualPixels.length);visualPixels[k]=Math.max(0,Math.min(1,visualPixels[k]+(r()-.52)*.22))}
+  drawVisual();}},180);
+function renderFx(){['Filter','Drive','Mod','Delay'].forEach(k=>{$('v'+k).textContent=$('fx'+k).value})}
+['fxFilter','fxDrive','fxMod','fxDelay'].forEach(id=>$(id).addEventListener('input',renderFx));
+function ensureAudio(){if(!audio){let AC=window.AudioContext||window.webkitAudioContext;audio=new AC();let master=audio.createGain();master.gain.value=.22;let filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=1800;let shaper=audio.createWaveShaper();let curve=new Float32Array(256);for(let i=0;i<256;i++){let x=i*2/255-1;curve[i]=Math.tanh(x*2.5)}shaper.curve=curve;let delay=audio.createDelay(1);delay.delayTime.value=.19;let fb=audio.createGain();fb.gain.value=.18;let wet=audio.createGain();wet.gain.value=.2;filter.connect(shaper);shaper.connect(master);shaper.connect(delay);delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(master);master.connect(audio.destination);audio._filter=filter;audio._master=master;audio._delay=delay;audio._feedback=fb;}}
+function applyFx(){if(!audio)return;let now=audio.currentTime;audio._filter.frequency.setTargetAtTime(180+Number($('fxFilter').value)*75,now,.08);audio._delay.delayTime.setTargetAtTime(.04+Number($('fxDelay').value)*.006,now,.08);audio._feedback.gain.setTargetAtTime(.05+Number($('fxDrive').value)*.004,now,.08);audio._master.gain.setTargetAtTime(.12+Number($('fxMod').value)*.002,now,.08)}
+function params(){return{self:+$('self').value,delegated:+$('delegated').value,bias:+$('bias').value,penalty:+$('penalty').value,density:+$('density').value,length:+$('length').value}}
+function generateSequence(){let p=params(),weights=[p.self+10,p.delegated+10,p.bias+10,Math.max(1,110-p.bias)],out=[],prev=-1;for(let i=0;i<p.length;i++){let w=weights.map((v,j)=>v*(j===prev?1-p.penalty/115:1));let total=w.reduce((a,b)=>a+b,0),z=Math.random()*total,chosen=0;for(let j=0;j<w.length;j++){z-=w[j];if(z<=0){chosen=j;break}}let active=Math.random()<p.density/100;out.push(active?chosen:-1);prev=chosen}return out}
+function triggerVoice(id){if(!audio)return;applyFx();let now=audio.currentTime;let freqs=[73.4,91.7,110.3,146.8,183.5,220.1,293.7];let base=freqs[id%freqs.length]*(.85+Math.random()*.3);let osc=audio.createOscillator(),gain=audio.createGain();osc.type=id%3===0?'square':id%3===1?'triangle':'sawtooth';osc.frequency.setValueAtTime(base,now);osc.frequency.exponentialRampToValueAtTime(base*(.97+Math.random()*.08),now+.13);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.13,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.16);osc.connect(gain);gain.connect(audio._filter);osc.start(now);osc.stop(now+.18)}
+function playSequence(seq){if(stepTimer)clearInterval(stepTimer);sequence=seq.slice();stepIndex=0;let rate=+$('rate').value;stepTimer=setInterval(()=>{if(stepIndex>=sequence.length){clearInterval(stepTimer);stepTimer=null;return}let v=sequence[stepIndex++];if(v>=0)triggerVoice(v)},rate)}
+function begin(){ensureAudio();audio.resume();running=true;$('systemStatus').textContent='RUNNING';sequence=generateSequence();history.push(sequence.slice());playSequence(sequence);if(timer)clearInterval(timer);timer=setInterval(()=>{if(running){sequence=generateSequence();history.push(sequence.slice());playSequence(sequence)}},+$('rate').value*+$('length').value+100)}
+$('start').onclick=begin;
+$('stop').onclick=()=>{running=false;if(timer)clearInterval(timer);if(stepTimer)clearInterval(stepTimer);$('systemStatus').textContent='STOPPED'};
+$('regen').onclick=()=>{ensureAudio();audio.resume();let s=generateSequence();history.push(s.slice());playSequence(s)};
+$('replay').onclick=()=>{if(history.length) {ensureAudio();audio.resume();playSequence(history[history.length-1])}};
+['self','delegated','bias','penalty','density'].forEach(id=>$(id).addEventListener('input',()=>{$('v'+id[0].toUpperCase()+id.slice(1)).textContent=$(id).value}));
+fitCanvas();fetchHead();poller=setInterval(fetchHead,12000);
+</script>
+</body></html>
