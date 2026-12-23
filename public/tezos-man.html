@@ -1,98 +1,100 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10101b"><title>TEZOS MAN — RAW WALLET</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEZOS MAN</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Mono:wght@400;600&display=swap');
-:root{--bg:#10101b;--panel:#191a2b;--line:#42466c;--tezos:#2c7df7;--mint:#a7ff4f;--ink:#eef0ff;--muted:#9297b9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:12px 'IBM Plex Mono',monospace;min-height:100vh}
-header{padding:20px 24px;border-bottom:2px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px}
-h1{font:clamp(16px,3vw,26px) 'Press Start 2P';color:var(--tezos);margin:0;line-height:1.5}
-header small,.eyebrow{font:8px 'Press Start 2P';color:var(--muted);line-height:2}
-main{max-width:900px;margin:auto;padding:20px}
-.panel{border:1px solid var(--line);background:var(--panel);padding:16px}
-.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
-.stats{display:flex;gap:20px;color:var(--muted);font-size:11px}.stats b{color:var(--mint)}
-canvas{display:block;width:100%;max-width:640px;margin:auto;background:#080a18;border:2px solid #30365d;image-rendering:pixelated;touch-action:none}
-.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
-button{font:10px 'Press Start 2P';background:#202746;border:1px solid var(--line);color:var(--ink);padding:12px;cursor:pointer}
-button.primary{background:var(--tezos);color:white;border-color:#5d9cff}
-.pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,42px);gap:5px;justify-content:center;margin:16px auto}
-.pad button{padding:4px;font:18px monospace}.pad .up{grid-column:2}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}
-.legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:12px}
-.legend span{display:flex;align-items:center;gap:7px}.dot{width:10px;height:10px;border-radius:50%;background:var(--mint)}.power{width:12px;height:12px;background:var(--tezos);border-radius:50%;box-shadow:0 0 9px var(--tezos)}
-.help{color:var(--muted);font-size:11px;line-height:1.7;text-align:center;margin:16px 0 0}
-@media(min-width:700px){.pad{display:none}}@media(max-width:520px){main{padding:10px}.panel{padding:10px}header{padding:16px}.stats{gap:10px}}
+:root{--bg:#050608;--blue:#0066ff;--green:#00c08b;--yellow:#f7d900;--pink:#ff4d9d;--orange:#ff8b22;--wall:#1746b5}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:#fff;font-family:monospace;overflow:hidden}
+body{display:flex;flex-direction:column}header{padding:12px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #24335a}h1{font: bold 20px monospace;letter-spacing:4px;color:#fff;margin:0}header small{font-size:10px;color:#91a9df}
+main{width:100%;max-width:640px;margin:auto;padding:12px}.panel{border:1px solid #24335a;background:#070b16;padding:10px}.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.eyebrow{font-size:10px;color:#91a9df;letter-spacing:2px}.stats{display:flex;gap:16px;font-size:11px;color:#91a9df}.stats b{color:#fff}
+canvas{display:block;width:100%;height:auto;max-width:560px;margin:auto;background:#000;image-rendering:pixelated;touch-action:none;outline:none}
+.controls{display:flex;justify-content:center;gap:8px;margin:8px}.controls button,.pad button{background:#0d1b3d;border:1px solid #315bb4;color:white;font:11px monospace;padding:9px 14px;cursor:pointer}.controls .primary{background:#005cff;border-color:#6ca0ff}
+.pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,36px);gap:4px;justify-content:center;margin:8px auto}.pad button{padding:2px;font-size:16px}.pad .up{grid-column:2}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}
+.legend,.help{text-align:center;font-size:10px;color:#91a9df;margin:8px 0}.legend{letter-spacing:1px}
+body.embedded header,body.embedded .topline,body.embedded .controls,body.embedded .pad,body.embedded .legend,body.embedded .help{display:none}
+body.embedded main{padding:0;margin:0;width:100%;max-width:none;flex:1;min-height:0;display:flex}
+body.embedded .panel{padding:0;border:0;background:#000;width:100%;height:100%;display:flex;min-height:0}
+body.embedded canvas{width:100%;height:100%;max-width:none;object-fit:contain}
+@media(min-width:700px){.pad{display:none}}
 </style></head>
-<body>
-<header><div><small>UNFILTERED / TEZOS ARCADE</small><h1>TEZOS MAN</h1></div><small>RAW WALLET · MAINNET THEME</small></header>
-<main><section class="panel">
-<div class="topline"><div class="eyebrow">MAZE PROTOCOL / 001</div><div class="stats"><span>SCORE <b id="score">0000</b></span><span>LIVES <b id="lives">3</b></span><span>LEVEL <b id="level">1</b></span></div></div>
-<canvas id="game" width="560" height="480" aria-label="Tezos Man maze game"></canvas>
-<div class="controls"><button class="primary" id="start">START / RESTART</button><button id="pause">PAUSE</button></div>
+<body><header><h1>TEZOS MAN</h1><small>TEZOS ARCADE / 2600 MODE</small></header>
+<main><section class="panel"><div class="topline"><span class="eyebrow">MAZE / MAINNET</span><div class="stats"><span>SCORE <b id="score">0000</b></span><span>LIVES <b id="lives">3</b></span><span>LEVEL <b id="level">1</b></span></div></div>
+<canvas id="game" width="560" height="600" tabindex="0" aria-label="Tezos Man arcade game"></canvas>
+<div class="controls"><button class="primary" id="start">START GAME</button><button id="pause">PAUSE</button></div>
 <div class="pad"><button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="down" data-dir="down">▼</button><button class="right" data-dir="right">▶</button></div>
-<div class="legend"><span><i class="dot"></i> TEZ COLLECTIBLE</span><span><i class="power"></i> TEZOS LOGO / POWER</span><span>◆ VALIDATOR ENEMY</span></div>
-<p class="help">ARROW KEYS / WASD TO MOVE. COLLECT ALL TEZ, AVOID VALIDATOR NODES. THE TEZOS MARK POWERS YOU UP TEMPORARILY.</p>
-</section></main>
+<div class="legend">TEZOS LOGO = POWER-UP · COLLECT ALL TEZ · AVOID VALIDATORS</div><p class="help">ARROWS / WASD MOVE · SPACE START OR PAUSE</p></section></main>
 <script>
-const cvs=document.getElementById('game'),ctx=cvs.getContext('2d'),scoreEl=document.getElementById('score'),livesEl=document.getElementById('lives'),levelEl=document.getElementById('level');
+if(window.self!==window.top)document.body.classList.add('embedded');
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),scoreEl=document.getElementById('score'),livesEl=document.getElementById('lives'),levelEl=document.getElementById('level');
 const raw=[
-"###################",
-"#........#........#",
-"#.##.###.#.###.##.#",
-"#o##..... .....##o#",
-"#.##.#.#####.#.##.#",
-"#....#...#...#....#",
-"####.###.#.###.####",
-"   #.#.......#.#   ",
-"####.#.## ##.#.####",
-"     ...###...     ",
-"####.#.#####.#.####",
-"   #.#.......#.#   ",
-"####.#.#####.#.####",
-"#........#........#",
-"#.##.###.#.###.##.#",
-"#o...#.......#...o#",
-"###. #.#####.# .###",
-"#.....#.....#.....#",
-"###################"
+"#####################",
+"#.........#.........#",
+"#.###.###.#.###.###.#",
+"#o###.###.#.###.###o#",
+"#...................#",
+"#.###.#.#######.#.###",
+"#.....#...#...#.....#",
+"#####.###.#.###.#####",
+"    #.#.......#.#    ",
+"#####.#.## ##.#.#####",
+"......#...#...#......",
+"#####.### # ###.#####",
+"    #.#.......#.#    ",
+"#####.#.#######.#.#####",
+"#.........#.........#",
+"#.###.###.#.###.###.#",
+"#o..#...........#..o#",
+"###.#.#.#######.#.#.##",
+"#.....#...#...#.....#",
+"#.#######.#.#######.#",
+"#...................#",
+"#####################"
 ];
-const map=raw.map(r=>r.replaceAll(' ','#').split(''));
-const tile=24,cols=19,rows=19,offsetX=52,offsetY=10;
-let player={x:7,y:5,dir:'left',next:'left'},enemies=[],score=0,lives=3,level=1,powerUntil=0,running=false,paused=false,timer=null;
-const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
-function resetActors(){player={x:7,y:5,dir:'left',next:'left'};enemies=[{x:5,y:3,c:'#5f8cff'},{x:6,y:3,c:'#e58bff'},{x:7,y:3,c:'#ff7d75'},{x:8,y:3,c:'#ffbf57'}]}
-function wall(x,y){return y<0||y>=rows||x<0||x>=cols||map[y][x]==='#'}
+const rows=raw.length,cols=raw[0].length,tile=25,ox=(canvas.width-cols*tile)/2,oy=22;
+let grid=[],player,enemies=[],score=0,lives=3,level=1,powerUntil=0,running=false,paused=false,gameOver=false,raf=0,last=0,stepClock=0;
+const dirs={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
+function initGrid(){grid=raw.map(r=>r.split(''))}
+function resetActors(){player={x:10,y:16,dir:'left',next:'left'};enemies=[{x:9,y:10,dir:'left',color:'#ff4d9d',home:[9,10]},{x:10,y:10,dir:'up',color:'#00c08b',home:[10,10]},{x:11,y:10,dir:'right',color:'#ff8b22',home:[11,10]},{x:10,y:9,dir:'down',color:'#0066ff',home:[10,9]}]}
+function wall(x,y){return y<0||y>=rows||x<0||x>=cols||grid[y][x]==='#'}
+function center(x,y){return [ox+x*tile+tile/2,oy+y*tile+tile/2]}
+function drawTezosMark(x,y,size,color='#fff'){ctx.save();ctx.translate(x,y);ctx.fillStyle=color;ctx.fillRect(-size*.5,-size*.42,size,size*.16);ctx.fillRect(-size*.18,-size*.42,size*.36,size*.16);ctx.fillRect(-size*.38,-size*.1,size*.76,size*.16);ctx.fillRect(-size*.12,-size*.1,size*.24,size*.16);ctx.fillRect(-size*.34,size*.22,size*.68,size*.16);ctx.restore()}
+function drawPlayer(){const [x,y]=center(player.x,player.y),powered=Date.now()<powerUntil;ctx.save();ctx.translate(x,y);const rot={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2}[player.dir]||0;ctx.rotate(rot);
+ctx.fillStyle=powered?'#ffd900':'#ffdf00';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,tile*.48,.28,Math.PI*2-.28);ctx.closePath();ctx.fill();
+// Highly visible Tezos symbol printed on the mascot body.
+drawTezosMark(-tile*.04,tile*.08,tile*.52,'#005cff');ctx.restore()}
+function drawEnemy(e){const [x,y]=center(e.x,e.y),scared=Date.now()<powerUntil;ctx.save();ctx.translate(x,y);ctx.fillStyle=scared?'#183fff':e.color;ctx.beginPath();ctx.arc(0,-2,tile*.43,Math.PI,0);ctx.lineTo(tile*.43,tile*.4);ctx.lineTo(tile*.22,tile*.25);ctx.lineTo(0,tile*.4);ctx.lineTo(-tile*.22,tile*.25);ctx.lineTo(-tile*.43,tile*.4);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(-7,-5,5,7);ctx.fillRect(2,-5,5,7);ctx.fillStyle='#061020';ctx.fillRect(-5,-2,2,3);ctx.fillRect(4,-2,2,3);if(scared)drawTezosMark(0,7,8,'#fff');ctx.restore()}
 function draw(){
- ctx.fillStyle='#080a18';ctx.fillRect(0,0,cvs.width,cvs.height);
- for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let px=offsetX+x*tile,py=offsetY+y*tile;
-  if(map[y][x]==='#'){ctx.fillStyle='#1b2450';ctx.fillRect(px,py,tile,tile);ctx.strokeStyle='#4265b5';ctx.lineWidth=1;ctx.strokeRect(px+2,py+2,tile-4,tile-4)}
-  else if(map[y][x]==='.'){ctx.fillStyle='#a7ff4f';ctx.beginPath();ctx.arc(px+12,py+12,2.2,0,Math.PI*2);ctx.fill()}
-  else if(map[y][x]==='o'){ctx.fillStyle='#2c7df7';ctx.beginPath();ctx.arc(px+12,py+12,8,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 10px monospace';ctx.textAlign='center';ctx.fillText('ꜩ',px+12,py+15)}
- }
- const powered=Date.now()<powerUntil;
- // Tezos Man: original coin/chain mascot, not a copied Pac-Man sprite.
- const px=offsetX+player.x*tile+12,py=offsetY+player.y*tile+12;
- ctx.fillStyle=powered?'#a7ff4f':'#2c7df7';ctx.beginPath();ctx.arc(px,py,10,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#fff';ctx.font='bold 13px monospace';ctx.textAlign='center';ctx.fillText('T',px,py+5);
- enemies.forEach(e=>{let ex=offsetX+e.x*tile+12,ey=offsetY+e.y*tile+12;ctx.fillStyle=powered?'#68709b':e.c;ctx.beginPath();ctx.moveTo(ex,ey-10);ctx.lineTo(ex+9,ey);ctx.lineTo(ex,ey+10);ctx.lineTo(ex-9,ey);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(ex-4,ey-2,3,3);ctx.fillRect(ex+2,ey-2,3,3)});
- if(!running){ctx.fillStyle='#eef0ff';ctx.font='10px monospace';ctx.textAlign='center';ctx.fillText(paused?'PAUSED':'PRESS START',cvs.width/2,cvs.height-12)}
+ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle='#fff';ctx.font='bold 12px monospace';ctx.textAlign='center';ctx.fillText('1UP',canvas.width*.2,13);ctx.fillText(String(score).padStart(5,'0'),canvas.width*.2,28);ctx.fillText('TEZOS',canvas.width*.8,13);ctx.fillText('MAN',canvas.width*.8,28);
+for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const px=ox+x*tile,py=oy+y*tile,c=grid[y][x];
+if(c==='#'){ctx.fillStyle='#001b68';ctx.fillRect(px,py,tile,tile);ctx.strokeStyle='#087bff';ctx.lineWidth=2;ctx.strokeRect(px+2,py+2,tile-4,tile-4);ctx.fillStyle='#062b92';ctx.fillRect(px+5,py+5,tile-10,tile-10)}
+else if(c==='.'){ctx.fillStyle='#ffe8ad';ctx.beginPath();ctx.arc(px+tile/2,py+tile/2,2.2,0,Math.PI*2);ctx.fill()}
+else if(c==='o'){ctx.fillStyle='#0066ff';ctx.beginPath();ctx.arc(px+tile/2,py+tile/2,10,0,Math.PI*2);ctx.fill();drawTezosMark(px+tile/2,py+tile/2,12,'#fff')}
 }
-function moveEntity(entity,dir){const [dx,dy]=dirs[dir];if(!wall(entity.x+dx,entity.y+dy)){entity.x+=dx;entity.y+=dy;entity.dir=dir;return true}return false}
-function tick(){
- if(!running||paused)return;
- if(!moveEntity(player,player.next))moveEntity(player,player.dir);
- const cell=map[player.y][player.x];
- if(cell==='.'||cell==='o'){map[player.y][player.x]=' ';score+=cell==='o'?50:10;if(cell==='o')powerUntil=Date.now()+7000;scoreEl.textContent=String(score).padStart(4,'0')}
- enemies.forEach(e=>{let opts=Object.keys(dirs).filter(d=>!wall(e.x+dirs[d][0],e.y+dirs[d][1]));if(!opts.length)return;const powered=Date.now()<powerUntil;opts.sort((a,b)=>{const da=Math.abs(e.x+dirs[a][0]-player.x)+Math.abs(e.y+dirs[a][1]-player.y),db=Math.abs(e.x+dirs[b][0]-player.x)+Math.abs(e.y+dirs[b][1]-player.y);return powered?db-da:da-db});moveEntity(e,opts[0])});
- enemies.forEach(e=>{if(e.x===player.x&&e.y===player.y){if(Date.now()<powerUntil){score+=200;e.x=7;e.y=3;scoreEl.textContent=String(score).padStart(4,'0')}else{lives--;livesEl.textContent=lives;if(lives<=0){running=false;clearInterval(timer)}resetActors()}}});
- const remaining=map.flat().filter(c=>c==='.'||c==='o').length;if(!remaining){level++;levelEl.textContent=level;map.forEach((row,y)=>row.forEach((v,x)=>{if(raw[y][x]==='.'||raw[y][x]==='o')map[y][x]=raw[y][x]}));resetActors()}
- draw();
+drawPlayer();enemies.forEach(drawEnemy);
+ctx.fillStyle='#fff';ctx.font='bold 11px monospace';ctx.textAlign='center';
+if(!running){ctx.fillStyle='#ffd900';ctx.font='bold 16px monospace';ctx.fillText(gameOver?'GAME OVER':'PRESS START',canvas.width/2,canvas.height-22)}
+if(paused){ctx.fillStyle='#ffd900';ctx.font='bold 20px monospace';ctx.fillText('PAUSED',canvas.width/2,canvas.height/2)}
 }
-function start(){score=0;lives=3;level=1;powerUntil=0;map.forEach((row,y)=>row.forEach((v,x)=>map[y][x]=raw[y][x]===' '? '#':raw[y][x]));scoreEl.textContent='0000';livesEl.textContent='3';levelEl.textContent='1';resetActors();running=true;paused=false;clearInterval(timer);timer=setInterval(tick,145);draw()}
-document.getElementById('start').onclick=start;document.getElementById('pause').onclick=()=>{paused=!paused;draw()};
-window.addEventListener('keydown',e=>{const k={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'}[e.key];if(k){e.preventDefault();player.next=k}});
-document.querySelectorAll('[data-dir]').forEach(b=>{const set=()=>player.next=b.dataset.dir;b.addEventListener('pointerdown',set)});
-draw();
+function stepEntity(e,d){const [dx,dy]=dirs[d];if(!wall(e.x+dx,e.y+dy)){e.x+=dx;e.y+=dy;e.dir=d;return true}return false}
+function legalDirs(e){return Object.keys(dirs).filter(d=>!wall(e.x+dirs[d][0],e.y+dirs[d][1]))}
+function enemyMove(e){const opts=legalDirs(e);if(!opts.length)return;const reverse={up:'down',down:'up',left:'right',right:'left'}[e.dir];let choices=opts.filter(d=>d!==reverse);if(!choices.length)choices=opts;
+const powered=Date.now()<powerUntil;choices.sort((a,b)=>{const da=Math.abs(e.x+dirs[a][0]-player.x)+Math.abs(e.y+dirs[a][1]-player.y),db=Math.abs(e.x+dirs[b][0]-player.x)+Math.abs(e.y+dirs[b][1]-player.y);return powered?db-da:da-db});
+// At junctions the enemy picks an available direction with some bounded randomness.
+if(choices.length>1&&Math.random()<.22)stepEntity(e,choices[Math.floor(Math.random()*choices.length)]);else stepEntity(e,choices[0])}
+function update(){
+if(!running||paused)return;
+if(!stepEntity(player,player.next))stepEntity(player,player.dir);
+const c=grid[player.y][player.x];if(c==='.'||c==='o'){grid[player.y][player.x]=' ';score+=c==='o'?50:10;scoreEl.textContent=String(score).padStart(4,'0');if(c==='o')powerUntil=Date.now()+8500}
+enemies.forEach(enemyMove);
+for(const e of enemies){if(e.x===player.x&&e.y===player.y){if(Date.now()<powerUntil){score+=200;scoreEl.textContent=String(score).padStart(4,'0');e.x=e.home[0];e.y=e.home[1]}else{lives--;livesEl.textContent=lives;if(lives<=0){running=false;gameOver=true}else resetActors();break}}}
+if(grid.flat().every(c=>c!=='.'&&c!=='o')){level++;levelEl.textContent=level;initGrid();resetActors();powerUntil=0}
+}
+function loop(t){const dt=Math.min(100,t-last);last=t;if(running&&!paused){stepClock+=dt;if(stepClock>=155){stepClock=0;update()}}draw();raf=requestAnimationFrame(loop)}
+function start(){score=0;lives=3;level=1;powerUntil=0;gameOver=false;running=true;paused=false;scoreEl.textContent='0000';livesEl.textContent='3';levelEl.textContent='1';initGrid();resetActors();stepClock=0;canvas.focus();draw()}
+function setDir(d){player.next=d;if(!running&&!gameOver)start()}
+document.getElementById('start').onclick=start;document.getElementById('pause').onclick=()=>{if(!running)return;paused=!paused;draw()};
+window.addEventListener('keydown',e=>{const key=e.key.toLowerCase(),d=({arrowup:'up',w:'up',arrowright:'right',d:'right',arrowdown:'down',s:'down',arrowleft:'left',a:'left'})[key];if(d){e.preventDefault();setDir(d)}else if(key===' '){e.preventDefault();if(!running||gameOver)start();else paused=!paused}});
+canvas.addEventListener('pointerdown',()=>{canvas.focus();if(!running&&!gameOver)start()});
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('pointerdown',()=>setDir(b.dataset.dir)));
+initGrid();resetActors();draw();raf=requestAnimationFrame(loop);
 </script></body></html>
