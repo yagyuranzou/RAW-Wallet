@@ -17,7 +17,7 @@ function mediaOf(meta) {
 }
 function isSound(meta) {
   const text = [meta?.name, meta?.description, meta?.mimeType, meta?.mime_type, meta?.artifactUri, meta?.animation_url, ...(meta?.formats || []).map(x => x.mimeType || x.uri)].join(" ").toLowerCase();
-  return /audio|sound|music|.mp3|.wav|.ogg|.flac|.m4a/.test(text);
+  return /audio|sound|music|\\.mp3|\\.wav|\\.ogg|\\.flac|\\.m4a/.test(text);
 }
 
 export default function App() {
