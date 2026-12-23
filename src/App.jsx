@@ -202,18 +202,12 @@ export default function App() {
         <div className="player-controls"><button onClick={nextTrack} title="Previous"><SkipBack/></button><button className="play-button" onClick={() => currentTrack ? setPlaying(!playing) : chooseRandomTrack()} title={playing ? "Pause" : "Play"}>{playing ? <Pause/> : <Play/>}</button><button onClick={nextTrack} title="Next"><SkipForward/></button></div><span className="player-state">{playing ? "PLAYING" : "READY"}</span>
       </div><audio ref={el => { audioRef.current = el; }} onEnded={nextTrack} /></section>
       <section className="play-section">
-        <div className="play-heading"><div><p className="eyebrow">TEZRAWOS / INTERACTIVE LAYER</p><h2>PLAY / EXPERIMENTS</h2></div><span>OPEN PROJECTS ↗</span></div>
-        <div className="play-grid">
-          <a className="play-card" href="https://yagyuranzou.github.io/tezos-baker-engine-advanced-live/" target="_blank" rel="noreferrer">
-            <span className="play-index">01 / LIVE DATA</span><b>TEZOS BAKER ENGINE</b><strong>ADVANCED LIVE</strong><small>Live Tezos chain activity → chiptune sound. Browser-based, press START.</small><em>LAUNCH SYNTH ↗</em>
-          </a>
-          <a className="play-card" href="https://yagyuranzou.github.io/tezos-baker-sound-engine/" target="_blank" rel="noreferrer">
-            <span className="play-index">02 / SIMULATION</span><b>TEZOS BAKER</b><strong>SOUND ENGINE v4</strong><small>Stake-weighted selection simulation, sonic events, timeline memory and replay.</small><em>LAUNCH SYNTH ↗</em>
-          </a>
-          <div className="play-card play-card-pending">
-            <span className="play-index">03 / EXPERIMENT</span><b>TEZOS BAKER :</b><strong>BLOKES EATER</strong><small>Integrated chain-data / Web Audio / visual-grid prototype. Its original local prototype has no verified public URL yet.</small><em>DEPLOYMENT PENDING</em>
-          </div>
-        </div>
+        <div className="play-heading"><div><p className="eyebrow">TEZRAWOS / INTERACTIVE LAYER</p><h2>PLAY / EXPERIMENTS</h2></div><span>ONE EXPERIMENTAL INSTRUMENT</span></div>
+        <a className="play-card play-card-single" href="/RAW-Wallet/blokes-eater.html">
+          <span className="play-index">01 / TEZOS MAINNET · LIVE DATA</span><b>TEZOS BAKER :</b><strong>BLOKES EATER</strong>
+          <small>Experimental browser instrument. Tezos block intake, pixel digestion, probability sequencer and Web Audio synthesis.</small>
+          <em>ENTER BLOKES EATER ↗</em>
+        </a>
       </section>
     </main>
     {error && <div className="toast error-toast"><AlertCircle size={16}/>{error}<button onClick={()=>setError("")}><X size={14}/></button></div>}
