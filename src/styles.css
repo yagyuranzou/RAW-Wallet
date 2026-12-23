@@ -17,3 +17,18 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 .play-card-pending{opacity:.72;border-style:dashed}
 .play-card-pending>em{color:#a5a69e}
 @media(max-width:760px){.play-grid{grid-template-columns:1fr}.play-card{min-height:160px}.play-heading{align-items:start;gap:14px;flex-direction:column}}
+
+.play-section{grid-column:1/-1;border-top:1px solid #414246;padding-top:24px}
+.play-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}
+.play-heading .eyebrow{margin:0 0 10px;color:#92948b;font:9px 'Press Start 2P';line-height:1.8}
+.play-heading h2{font:14px 'Press Start 2P';color:#91b83f;margin:0}
+.play-heading>span{font:9px 'Press Start 2P';color:#777b70}
+.play-card{min-height:190px;padding:18px;background:#25272a;border:1px solid #44464a;text-decoration:none;color:#e1e2dc;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
+.play-card-single{max-width:540px}
+.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
+.play-index{font:8px 'Press Start 2P';color:#91b83f}
+.play-card>b{font:10px 'Press Start 2P';color:#e0e1d9;line-height:1.8}
+.play-card>strong{font:14px 'Press Start 2P';color:#91b83f;line-height:1.7}
+.play-card>small{font-size:12px;line-height:1.5;color:#a7a9a1;flex:1}
+.play-card>em{font:8px 'Press Start 2P';font-style:normal;color:#c1d68e;margin-top:8px}
+@media(max-width:760px){.play-heading{align-items:start;gap:14px;flex-direction:column}.play-card-single{max-width:none}}
