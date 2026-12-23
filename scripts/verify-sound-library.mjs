@@ -4,7 +4,8 @@ import { chromium } from "playwright";
 const ROOT = "public/sound-libraries";
 const TZKT = "https://api.tzkt.io/v1";
 const MAX_TRACKS = 90;
-const TIMEOUT_MS = 4500;
+const MAX_TESTS = 300;
+const TIMEOUT_MS = 2500;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function fetchMainnetToken(track) {
@@ -96,7 +97,8 @@ async function main() {
   let rejected = 0;
 
   try {
-    for (const track of tracks.slice(0, MAX_TRACKS)) {
+    for (const track of tracks.slice(0, MAX_TESTS)) {
+      if (verified.length >= MAX_TRACKS) break;
       const artist = String(track.artist || "").trim();
       const hasMetadata = Boolean(
         track.title && track.title !== "Untitled" &&
@@ -117,8 +119,8 @@ async function main() {
         continue;
       }
 
-      const audioSources = track.audioSources?.length ? track.audioSources : [track.audioUri];
-      const coverSources = track.coverSources?.length ? track.coverSources : [track.coverUri || track.uploaderAvatarUri];
+      const audioSources = track.audioSources?.length ? track.audioSources.slice(0, 2) : [track.audioUri];
+      const coverSources = track.coverSources?.length ? track.coverSources.slice(0, 2) : [track.coverUri || track.uploaderAvatarUri];
       const media = await browserMediaTest(page, audioSources, coverSources);
       if (!media.ok) {
         track.verification = {
@@ -156,10 +158,11 @@ async function main() {
   candidates.verificationRun = {
     verifiedAt,
     method: "TzKT mainnet FA2 provenance + Chromium image load + HTMLMediaElement playing event and advancing currentTime",
-    testedCount: Math.min(tracks.length, MAX_TRACKS),
+    testedCount: Math.min(tracks.length, MAX_TESTS),
     playableCount: finalTracks.length,
     rejectedCount: rejected,
-    maxTracks: MAX_TRACKS
+    maxTracks: MAX_TRACKS,
+    maxTests: MAX_TESTS
   };
   await fs.writeFile(candidatePath, JSON.stringify(candidates, null, 2) + "\n");
 
