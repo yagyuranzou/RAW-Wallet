@@ -24,9 +24,14 @@ function coverOf(meta) {
 }
 function isSound(meta) { return Boolean(mediaOf(meta)) || /audio|sound|music/i.test([meta?.name, meta?.description, meta?.mimeType, meta?.mime_type].join(" ").toLowerCase()); }
 async function fetchRandomMainnetSound() {
-  for (let attempt = 0; attempt < 6; attempt++) {
-    const offset = Math.floor(Math.random() * 9000);
-    const response = await fetch(`${TZKT}/tokens?sort.desc=lastTime&limit=100&offset=${offset}`, { cache: "no-store" });
+  const latestResponse = await fetch(`${TZKT}/tokens?sort.desc=id&limit=1`, { cache: "no-store" });
+  if (!latestResponse.ok) throw new Error("Tezos Mainnet NFT index is temporarily unavailable.");
+  const latest = await latestResponse.json();
+  const maxId = Number(latest?.[0]?.id || 0);
+  if (!maxId) throw new Error("The Tezos Mainnet token index returned no tokens.");
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const randomId = Math.max(1, Math.floor(Math.random() * maxId));
+    const response = await fetch(`${TZKT}/tokens?id.ge=${randomId}&sort.asc=id&limit=100`, { cache: "no-store" });
     if (!response.ok) throw new Error("Tezos Mainnet NFT index is temporarily unavailable.");
     const items = await response.json();
     const playable = items.filter(item => { const meta = metadataOf(item); return isSound(meta) && mediaOf(meta); });
@@ -35,7 +40,7 @@ async function fetchRandomMainnetSound() {
       return { ...item, meta, src: ipfs(mediaOf(meta)), cover: coverOf(meta), contract: item.contract?.address || item.token?.contract?.address || "" };
     }
   }
-  throw new Error("No playable Sound NFT was found in the sampled Tezos Mainnet token index. Try again.");
+  throw new Error("No playable Sound NFT was found in the random Mainnet index samples. Try again.");
 }
 
 export default function App() {
@@ -72,7 +77,7 @@ export default function App() {
       const [accountRes, tokenRes, opRes] = await Promise.all([
         fetch(`${TZKT}/accounts/${address}`),
         fetch(`${TZKT}/tokens/balances?account=${address}&balance.gt=0&sort.desc=lastTime&limit=100`),
-        fetch(`${TZKT}/accounts/${address}/operations?limit=8&sort.desc=id`)
+        fetch(`${TZKT}/accounts/activity?addresses=${address}&limit=8&sort.desc=id`)
       ]);
       if (!accountRes.ok) throw new Error("Unable to read account balance from TzKT.");
       const a = await accountRes.json();
@@ -205,7 +210,7 @@ export default function App() {
           <div className="balance-foot"><b>TOTAL VALUE:</b><strong>{totalUsd == null ? "—" : money(totalUsd, quote)}</strong><div className="quote"><select value={quote} onChange={e => setQuote(e.target.value)}><option value="usdt">usdt</option><option value="sol">sol</option><option value="eth">eth</option><option value="btc">btc</option></select><span>1 XTZ = {price == null ? "—" : price.toLocaleString("en-US",{maximumFractionDigits:8})} {quote}{priceStale ? " · STALE" : ""}</span></div></div>
         </div></div>
         <div className="section"><h2>SOUNDS NFT <span>{soundTokens.length}</span></h2><div className="nft-panel sound-panel">{soundTokens.length ? soundTokens.map((t,i) => <button className="nft-chip" key={t.id || i} onClick={() => {const m=metadataOf(t);const src=ipfs(mediaOf(m));if(src){setCurrentTrack({...t,meta:m,src});setPlaying(true)} }}><Music2/><span>{metadataOf(t).name || `Sound #${t.token?.tokenId ?? t.tokenId ?? i+1}`}</span></button>) : <span className="placeholder">{loading ? "LOADING SOUND NFT…" : "NO SOUND NFT DETECTED"}</span>}</div></div>
-        <div className="section"><h2>ACTIVES</h2><div className="nft-panel activity-panel">{activity.length ? activity.slice(0,4).map((op,i)=><a key={op.id || i} href={`https://tzkt.io/${op.hash}`} target="_blank" rel="noreferrer" className="activity-row"><span>{op.sender?.address === account.address ? "OUT" : "IN"}</span><b>{op.amount ? (Number(op.amount)/1e6).toFixed(4)+" ꜩ" : "TRANSACTION"}</b><small>{op.status || "applied"}</small></a>) : <span className="placeholder">{loading ? "LOADING ACTIVITY…" : "NO RECENT ACTIVITY"}</span>}</div></div>
+        <div className="section"><h2>ACTIVES</h2><div className="nft-panel activity-panel">{activity.length ? activity.slice(0,4).map((op,i)=><a key={op.id || i} href={`https://tzkt.io/${op.hash || op.id}`} target="_blank" rel="noreferrer" className="activity-row"><span>{op.sender?.address === account.address ? "OUT" : op.target?.address === account.address ? "IN" : "ACTIVITY"}</span><b>{op.amount ? (Number(op.amount)/1e6).toFixed(4)+" ꜩ" : String(op.type || "TRANSACTION").toUpperCase()}</b><small>{op.status || "indexed"}</small></a>) : <span className="placeholder">{loading ? "LOADING ACTIVITY…" : "NO RECENT ACTIVITY"}</span>}</div></div>
         <div className="section"><h2>COLLECTIBLES <span>{otherTokens.length}</span></h2><div className="nft-panel collectible-panel">{otherTokens.length ? otherTokens.map((t,i)=><div className="collectible" key={t.id || i}><b>{metadataOf(t).name || `TOKEN #${t.token?.tokenId ?? i+1}`}</b><small>{t.balance} ×</small></div>) : <span className="placeholder">{loading ? "LOADING NFT…" : "NO OTHER COLLECTIBLES"}</span>}</div></div>
       </section>
       <aside className="visual-column"><div className="visual-screen"><div className="currency-rain">¥ ¥ ¥ ¥ ¥ ¥ ¥ ¥<br/>£ £ £ £ £ £ £ £<br/>€ € € € € € € €<br/>$ $ $ $ $ $ $ $</div><div className="pixel-assets"><span>ꜩ</span><span>ꜩ</span><span>ꜩ</span><span>ꜩ</span></div><small>TEZOS / MAINNET</small></div><div className="account-strip"><span>CONNECTED</span><b>{short(account.address)}</b><button onClick={() => refreshWallet(account.address)} title="Refresh"><RefreshCw size={14}/></button></div><div className="delegation"><label>DELEGATION</label><b>{delegation ? short(delegation.address || delegation) : "NOT DELEGATED"}</b></div></aside>
@@ -213,6 +218,7 @@ export default function App() {
         <div className="track-cover">{currentTrack?.cover ? <img src={currentTrack.cover} alt="" loading="lazy"/> : <Music2/>}</div><div className="track-info"><b>{currentTrack?.meta?.name || "NO TRACK SELECTED"}</b><small>{currentTrack ? `${(currentTrack.meta?.creators || currentTrack.meta?.artist || currentTrack.meta?.author || ["UNKNOWN ARTIST"]).toString().replaceAll(",", " / ")} · ${short(currentTrack.contract)} · TOKEN ${currentTrack.tokenId ?? currentTrack.token?.tokenId ?? "—"}` : "Random Sound NFT from Tezos Mainnet"}</small></div>
         <div className="player-controls"><button onClick={nextTrack} title="Previous"><SkipBack/></button><button className="play-button" onClick={() => currentTrack ? setPlaying(!playing) : chooseRandomTrack()} title={playing ? "Pause" : "Play"}>{playing ? <Pause/> : <Play/>}</button><button onClick={nextTrack} title="Next"><SkipForward/></button></div><span className="player-state">{playing ? "PLAYING" : "READY"}</span>
       </div><audio ref={el => { audioRef.current = el; }} onEnded={nextTrack} onPlay={() => setSkipAttempts(0)} onError={() => { if (currentTrack) { if (skipAttempts < 4) { setSkipAttempts(v => v + 1); chooseRandomTrack(true); } else { setPlaying(false); setError("Several Sound NFT audio sources were unavailable. Press RANDOM SOUND to try again."); } } }} /></section>
+      <footer className="data-credit">DATA PROVIDED BY <a href="https://tzkt.io/" target="_blank" rel="noreferrer">TZKT API</a> · TEZOS MAINNET</footer>
       <section className="play-section">
         <div className="play-heading"><div><p className="eyebrow">UNFILTERED / ARCADE & EXPERIMENTS</p><h2>PLAY</h2></div><span>INDEPENDENT INTERACTIVE PROJECTS</span></div>
         <div className="play-grid">
