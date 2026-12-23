@@ -12,5 +12,345 @@
     "requireSuccessfulPlayback": true,
     "verifiedOnly": true
   },
-  "tracks": []
+  "tracks": [
+    {
+      "id": "KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton:876914",
+      "contract": "KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton",
+      "tokenId": "876914",
+      "title": "🤡💊",
+      "artist": "tz1a9mzYn2fcHAd3fAw7oSqj9NisRREBVh5J",
+      "collection": "hic et nunc NFTs",
+      "platform": "tezos",
+      "tokenUrl": "https://tzkt.io/KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton/tokens/876914",
+      "audioUri": "ipfs://QmcG1F6fV4RaDTuoCRV1uWHbeLzihS5f8PMJkTHbn8k4c1",
+      "audioSources": [
+        "https://ipfs.io/ipfs/QmcG1F6fV4RaDTuoCRV1uWHbeLzihS5f8PMJkTHbn8k4c1",
+        "https://dweb.link/ipfs/QmcG1F6fV4RaDTuoCRV1uWHbeLzihS5f8PMJkTHbn8k4c1",
+        "https://gateway.pinata.cloud/ipfs/QmcG1F6fV4RaDTuoCRV1uWHbeLzihS5f8PMJkTHbn8k4c1",
+        "https://cloudflare-ipfs.com/ipfs/QmcG1F6fV4RaDTuoCRV1uWHbeLzihS5f8PMJkTHbn8k4c1"
+      ],
+      "coverUri": "ipfs://QmPuFtekx4a5uPHdCaEZTYDJSDZr39WWEMR9fNV9tAFjmG",
+      "uploaderAvatarUri": "",
+      "coverSources": [
+        "https://ipfs.io/ipfs/QmPuFtekx4a5uPHdCaEZTYDJSDZr39WWEMR9fNV9tAFjmG",
+        "https://dweb.link/ipfs/QmPuFtekx4a5uPHdCaEZTYDJSDZr39WWEMR9fNV9tAFjmG",
+        "https://gateway.pinata.cloud/ipfs/QmPuFtekx4a5uPHdCaEZTYDJSDZr39WWEMR9fNV9tAFjmG",
+        "https://cloudflare-ipfs.com/ipfs/QmPuFtekx4a5uPHdCaEZTYDJSDZr39WWEMR9fNV9tAFjmG",
+        "https://ipfs.io/ipfs/QmcG1F6fV4RaDTuoCRV1uWHbeLzihS5f8PMJkTHbn8k4c1",
+        "https://dweb.link/ipfs/QmcG1F6fV4RaDTuoCRV1uWHbeLzihS5f8PMJkTHbn8k4c1",
+        "https://gateway.pinata.cloud/ipfs/QmcG1F6fV4RaDTuoCRV1uWHbeLzihS5f8PMJkTHbn8k4c1",
+        "https://cloudflare-ipfs.com/ipfs/QmcG1F6fV4RaDTuoCRV1uWHbeLzihS5f8PMJkTHbn8k4c1"
+      ],
+      "sourcePoolId": "tezos_mainnet_fa2_metadata",
+      "discovery": {
+        "scannedAt": "2026-12-23T14:45:50.173Z",
+        "audioGatewayProbe": null,
+        "coverGatewayProbe": null
+      },
+      "verification": {
+        "status": "playable",
+        "playbackConfirmed": true,
+        "mainnetConfirmed": true,
+        "metadataConfirmed": true,
+        "coverLoaded": true,
+        "audioLoaded": true,
+        "browser": "Chromium HTMLMediaElement",
+        "verifiedAt": "2026-12-23T14:48:50.216Z",
+        "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmcG1F6fV4RaDTuoCRV1uWHbeLzihS5f8PMJkTHbn8k4c1",
+        "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmPuFtekx4a5uPHdCaEZTYDJSDZr39WWEMR9fNV9tAFjmG",
+        "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
+      }
+    },
+    {
+      "id": "KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton:839184",
+      "contract": "KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton",
+      "tokenId": "839184",
+      "title": "06112023REC",
+      "artist": "tz1TG9d5ACUTVsyASTP2yi412VbW8hf2HUV6, Marcelo ",
+      "collection": "hic et nunc NFTs",
+      "platform": "tezos",
+      "tokenUrl": "https://tzkt.io/KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton/tokens/839184",
+      "audioUri": "ipfs://QmdsLqBkGKjFscERnh3PhXiPphbehu2BCGbgCrK9fuAThs",
+      "audioSources": [
+        "https://ipfs.io/ipfs/QmdsLqBkGKjFscERnh3PhXiPphbehu2BCGbgCrK9fuAThs",
+        "https://dweb.link/ipfs/QmdsLqBkGKjFscERnh3PhXiPphbehu2BCGbgCrK9fuAThs",
+        "https://gateway.pinata.cloud/ipfs/QmdsLqBkGKjFscERnh3PhXiPphbehu2BCGbgCrK9fuAThs",
+        "https://cloudflare-ipfs.com/ipfs/QmdsLqBkGKjFscERnh3PhXiPphbehu2BCGbgCrK9fuAThs"
+      ],
+      "coverUri": "ipfs://QmQKZ8LMiJ4NuSYfnfzR7KX2Lzu4qi7SmWi4CtzfQNa5mM",
+      "uploaderAvatarUri": "",
+      "coverSources": [
+        "https://ipfs.io/ipfs/QmQKZ8LMiJ4NuSYfnfzR7KX2Lzu4qi7SmWi4CtzfQNa5mM",
+        "https://dweb.link/ipfs/QmQKZ8LMiJ4NuSYfnfzR7KX2Lzu4qi7SmWi4CtzfQNa5mM",
+        "https://gateway.pinata.cloud/ipfs/QmQKZ8LMiJ4NuSYfnfzR7KX2Lzu4qi7SmWi4CtzfQNa5mM",
+        "https://cloudflare-ipfs.com/ipfs/QmQKZ8LMiJ4NuSYfnfzR7KX2Lzu4qi7SmWi4CtzfQNa5mM",
+        "https://ipfs.io/ipfs/QmZ9w1QYwrmSxso8ghaMroXdsLEqXUJMiQbKDK1FeuRXob",
+        "https://dweb.link/ipfs/QmZ9w1QYwrmSxso8ghaMroXdsLEqXUJMiQbKDK1FeuRXob",
+        "https://gateway.pinata.cloud/ipfs/QmZ9w1QYwrmSxso8ghaMroXdsLEqXUJMiQbKDK1FeuRXob",
+        "https://cloudflare-ipfs.com/ipfs/QmZ9w1QYwrmSxso8ghaMroXdsLEqXUJMiQbKDK1FeuRXob"
+      ],
+      "sourcePoolId": "tezos_mainnet_fa2_metadata",
+      "discovery": {
+        "scannedAt": "2026-12-23T14:45:54.606Z",
+        "audioGatewayProbe": null,
+        "coverGatewayProbe": null
+      },
+      "verification": {
+        "status": "playable",
+        "playbackConfirmed": true,
+        "mainnetConfirmed": true,
+        "metadataConfirmed": true,
+        "coverLoaded": true,
+        "audioLoaded": true,
+        "browser": "Chromium HTMLMediaElement",
+        "verifiedAt": "2026-12-23T14:49:40.725Z",
+        "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmdsLqBkGKjFscERnh3PhXiPphbehu2BCGbgCrK9fuAThs",
+        "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmZ9w1QYwrmSxso8ghaMroXdsLEqXUJMiQbKDK1FeuRXob",
+        "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
+      }
+    },
+    {
+      "id": "KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton:105554",
+      "contract": "KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton",
+      "tokenId": "105554",
+      "title": "Attention Grabber SFX Notification",
+      "artist": "tz1QCx9JVe61nNoWWnTr5M7kCzkwzza29APA, Evan.Dornbus.ch",
+      "collection": "hic et nunc NFTs",
+      "platform": "tezos",
+      "tokenUrl": "https://tzkt.io/KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton/tokens/105554",
+      "audioUri": "ipfs://QmSF7UhQBEJwLcAogpivirLCzmC7x3pze1AaheHipnF7MG",
+      "audioSources": [
+        "https://ipfs.io/ipfs/QmSF7UhQBEJwLcAogpivirLCzmC7x3pze1AaheHipnF7MG",
+        "https://dweb.link/ipfs/QmSF7UhQBEJwLcAogpivirLCzmC7x3pze1AaheHipnF7MG",
+        "https://gateway.pinata.cloud/ipfs/QmSF7UhQBEJwLcAogpivirLCzmC7x3pze1AaheHipnF7MG",
+        "https://cloudflare-ipfs.com/ipfs/QmSF7UhQBEJwLcAogpivirLCzmC7x3pze1AaheHipnF7MG"
+      ],
+      "coverUri": "ipfs://QmNdrkrPER6K5iSftief5vyKzPsjpLiP1kny9WnykhsnKN",
+      "uploaderAvatarUri": "",
+      "coverSources": [
+        "https://ipfs.io/ipfs/QmNdrkrPER6K5iSftief5vyKzPsjpLiP1kny9WnykhsnKN",
+        "https://dweb.link/ipfs/QmNdrkrPER6K5iSftief5vyKzPsjpLiP1kny9WnykhsnKN",
+        "https://gateway.pinata.cloud/ipfs/QmNdrkrPER6K5iSftief5vyKzPsjpLiP1kny9WnykhsnKN",
+        "https://cloudflare-ipfs.com/ipfs/QmNdrkrPER6K5iSftief5vyKzPsjpLiP1kny9WnykhsnKN",
+        "https://ipfs.io/ipfs/QmNrhZHUaEqxhyLfqoq1mtHSipkWHeT31LNHb1QEbDHgnc",
+        "https://dweb.link/ipfs/QmNrhZHUaEqxhyLfqoq1mtHSipkWHeT31LNHb1QEbDHgnc",
+        "https://gateway.pinata.cloud/ipfs/QmNrhZHUaEqxhyLfqoq1mtHSipkWHeT31LNHb1QEbDHgnc",
+        "https://cloudflare-ipfs.com/ipfs/QmNrhZHUaEqxhyLfqoq1mtHSipkWHeT31LNHb1QEbDHgnc"
+      ],
+      "sourcePoolId": "tezos_mainnet_fa2_metadata",
+      "discovery": {
+        "scannedAt": "2026-12-23T14:45:55.456Z",
+        "audioGatewayProbe": null,
+        "coverGatewayProbe": null
+      },
+      "verification": {
+        "status": "playable",
+        "playbackConfirmed": true,
+        "mainnetConfirmed": true,
+        "metadataConfirmed": true,
+        "coverLoaded": true,
+        "audioLoaded": true,
+        "browser": "Chromium HTMLMediaElement",
+        "verifiedAt": "2026-12-23T14:52:57.635Z",
+        "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmSF7UhQBEJwLcAogpivirLCzmC7x3pze1AaheHipnF7MG",
+        "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmNrhZHUaEqxhyLfqoq1mtHSipkWHeT31LNHb1QEbDHgnc",
+        "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
+      }
+    },
+    {
+      "id": "KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton:208605",
+      "contract": "KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton",
+      "tokenId": "208605",
+      "title": "Complex Flux",
+      "artist": "tz1gx4R5S1TFa6weVz6Ek7uajzQyXC1vG6eT, Rotten_ttc",
+      "collection": "hic et nunc NFTs",
+      "platform": "tezos",
+      "tokenUrl": "https://tzkt.io/KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton/tokens/208605",
+      "audioUri": "ipfs://QmTVSWz5MTybwAXREJLJgTRX9Cw8Y5SGYvZP8mnsj3H5K6",
+      "audioSources": [
+        "https://ipfs.io/ipfs/QmTVSWz5MTybwAXREJLJgTRX9Cw8Y5SGYvZP8mnsj3H5K6",
+        "https://dweb.link/ipfs/QmTVSWz5MTybwAXREJLJgTRX9Cw8Y5SGYvZP8mnsj3H5K6",
+        "https://gateway.pinata.cloud/ipfs/QmTVSWz5MTybwAXREJLJgTRX9Cw8Y5SGYvZP8mnsj3H5K6",
+        "https://cloudflare-ipfs.com/ipfs/QmTVSWz5MTybwAXREJLJgTRX9Cw8Y5SGYvZP8mnsj3H5K6"
+      ],
+      "coverUri": "ipfs://Qma1qeaZYiCxQZHpjKeFhpn37bY6MqT48wb8ujPqhfhdMv",
+      "uploaderAvatarUri": "",
+      "coverSources": [
+        "https://ipfs.io/ipfs/Qma1qeaZYiCxQZHpjKeFhpn37bY6MqT48wb8ujPqhfhdMv",
+        "https://dweb.link/ipfs/Qma1qeaZYiCxQZHpjKeFhpn37bY6MqT48wb8ujPqhfhdMv",
+        "https://gateway.pinata.cloud/ipfs/Qma1qeaZYiCxQZHpjKeFhpn37bY6MqT48wb8ujPqhfhdMv",
+        "https://cloudflare-ipfs.com/ipfs/Qma1qeaZYiCxQZHpjKeFhpn37bY6MqT48wb8ujPqhfhdMv",
+        "https://ipfs.io/ipfs/QmNrhZHUaEqxhyLfqoq1mtHSipkWHeT31LNHb1QEbDHgnc",
+        "https://dweb.link/ipfs/QmNrhZHUaEqxhyLfqoq1mtHSipkWHeT31LNHb1QEbDHgnc",
+        "https://gateway.pinata.cloud/ipfs/QmNrhZHUaEqxhyLfqoq1mtHSipkWHeT31LNHb1QEbDHgnc",
+        "https://cloudflare-ipfs.com/ipfs/QmNrhZHUaEqxhyLfqoq1mtHSipkWHeT31LNHb1QEbDHgnc"
+      ],
+      "sourcePoolId": "tezos_mainnet_fa2_metadata",
+      "discovery": {
+        "scannedAt": "2026-12-23T14:45:56.484Z",
+        "audioGatewayProbe": null,
+        "coverGatewayProbe": null
+      },
+      "verification": {
+        "status": "playable",
+        "playbackConfirmed": true,
+        "mainnetConfirmed": true,
+        "metadataConfirmed": true,
+        "coverLoaded": true,
+        "audioLoaded": true,
+        "browser": "Chromium HTMLMediaElement",
+        "verifiedAt": "2026-12-23T14:55:21.863Z",
+        "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmTVSWz5MTybwAXREJLJgTRX9Cw8Y5SGYvZP8mnsj3H5K6",
+        "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmNrhZHUaEqxhyLfqoq1mtHSipkWHeT31LNHb1QEbDHgnc",
+        "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
+      }
+    },
+    {
+      "id": "KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton:879721",
+      "contract": "KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton",
+      "tokenId": "879721",
+      "title": "DarkVoiz : Skeletal Frequency",
+      "artist": "tz1gu4v6uvm9f1mvzgXsqk5MpMadx6kGfpvT, techmental",
+      "collection": "hic et nunc NFTs",
+      "platform": "tezos",
+      "tokenUrl": "https://tzkt.io/KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton/tokens/879721",
+      "audioUri": "ipfs://Qmawv2GVpUpRfRmtbTx2QbPe3rogGXjqBKemzFH2EMhi56",
+      "audioSources": [
+        "https://ipfs.io/ipfs/Qmawv2GVpUpRfRmtbTx2QbPe3rogGXjqBKemzFH2EMhi56",
+        "https://dweb.link/ipfs/Qmawv2GVpUpRfRmtbTx2QbPe3rogGXjqBKemzFH2EMhi56",
+        "https://gateway.pinata.cloud/ipfs/Qmawv2GVpUpRfRmtbTx2QbPe3rogGXjqBKemzFH2EMhi56",
+        "https://cloudflare-ipfs.com/ipfs/Qmawv2GVpUpRfRmtbTx2QbPe3rogGXjqBKemzFH2EMhi56"
+      ],
+      "coverUri": "ipfs://QmaxBfSpMchBswofzQn7bi9Vq7G2QFsvHPLY8EqtK2M7Mz",
+      "uploaderAvatarUri": "",
+      "coverSources": [
+        "https://ipfs.io/ipfs/QmaxBfSpMchBswofzQn7bi9Vq7G2QFsvHPLY8EqtK2M7Mz",
+        "https://dweb.link/ipfs/QmaxBfSpMchBswofzQn7bi9Vq7G2QFsvHPLY8EqtK2M7Mz",
+        "https://gateway.pinata.cloud/ipfs/QmaxBfSpMchBswofzQn7bi9Vq7G2QFsvHPLY8EqtK2M7Mz",
+        "https://cloudflare-ipfs.com/ipfs/QmaxBfSpMchBswofzQn7bi9Vq7G2QFsvHPLY8EqtK2M7Mz",
+        "https://ipfs.io/ipfs/QmTGXWamvjdBVUsgWot5vkix1xmXs37RQgdMSVyZWqrefJ",
+        "https://dweb.link/ipfs/QmTGXWamvjdBVUsgWot5vkix1xmXs37RQgdMSVyZWqrefJ",
+        "https://gateway.pinata.cloud/ipfs/QmTGXWamvjdBVUsgWot5vkix1xmXs37RQgdMSVyZWqrefJ",
+        "https://cloudflare-ipfs.com/ipfs/QmTGXWamvjdBVUsgWot5vkix1xmXs37RQgdMSVyZWqrefJ"
+      ],
+      "sourcePoolId": "tezos_mainnet_fa2_metadata",
+      "discovery": {
+        "scannedAt": "2026-12-23T14:45:49.184Z",
+        "audioGatewayProbe": null,
+        "coverGatewayProbe": null
+      },
+      "verification": {
+        "status": "playable",
+        "playbackConfirmed": true,
+        "mainnetConfirmed": true,
+        "metadataConfirmed": true,
+        "coverLoaded": true,
+        "audioLoaded": true,
+        "browser": "Chromium HTMLMediaElement",
+        "verifiedAt": "2026-12-23T14:55:58.958Z",
+        "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/Qmawv2GVpUpRfRmtbTx2QbPe3rogGXjqBKemzFH2EMhi56",
+        "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmaxBfSpMchBswofzQn7bi9Vq7G2QFsvHPLY8EqtK2M7Mz",
+        "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
+      }
+    },
+    {
+      "id": "KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton:602495",
+      "contract": "KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton",
+      "tokenId": "602495",
+      "title": "intensifiers #1",
+      "artist": "tz1WxFjVRimwvM1szJ7cURftVGRLHTTHuxjm, Chriso.tez",
+      "collection": "hic et nunc NFTs",
+      "platform": "tezos",
+      "tokenUrl": "https://tzkt.io/KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton/tokens/602495",
+      "audioUri": "ipfs://QmWUiFeYyN33JRmx6ZuQdnEHWwv8tVhQheLoEgQn7Aeb8L",
+      "audioSources": [
+        "https://ipfs.io/ipfs/QmWUiFeYyN33JRmx6ZuQdnEHWwv8tVhQheLoEgQn7Aeb8L",
+        "https://dweb.link/ipfs/QmWUiFeYyN33JRmx6ZuQdnEHWwv8tVhQheLoEgQn7Aeb8L",
+        "https://gateway.pinata.cloud/ipfs/QmWUiFeYyN33JRmx6ZuQdnEHWwv8tVhQheLoEgQn7Aeb8L",
+        "https://cloudflare-ipfs.com/ipfs/QmWUiFeYyN33JRmx6ZuQdnEHWwv8tVhQheLoEgQn7Aeb8L"
+      ],
+      "coverUri": "ipfs://QmYGyHU9AfVBXfQacugkrTEL8ScsePjS8Nn2GejBCiF2RX",
+      "uploaderAvatarUri": "",
+      "coverSources": [
+        "https://ipfs.io/ipfs/QmYGyHU9AfVBXfQacugkrTEL8ScsePjS8Nn2GejBCiF2RX",
+        "https://dweb.link/ipfs/QmYGyHU9AfVBXfQacugkrTEL8ScsePjS8Nn2GejBCiF2RX",
+        "https://gateway.pinata.cloud/ipfs/QmYGyHU9AfVBXfQacugkrTEL8ScsePjS8Nn2GejBCiF2RX",
+        "https://cloudflare-ipfs.com/ipfs/QmYGyHU9AfVBXfQacugkrTEL8ScsePjS8Nn2GejBCiF2RX"
+      ],
+      "sourcePoolId": "tezos_mainnet_fa2_metadata",
+      "discovery": {
+        "scannedAt": "2026-12-23T14:45:55.456Z",
+        "audioGatewayProbe": null,
+        "coverGatewayProbe": null
+      },
+      "verification": {
+        "status": "playable",
+        "playbackConfirmed": true,
+        "mainnetConfirmed": true,
+        "metadataConfirmed": true,
+        "coverLoaded": true,
+        "audioLoaded": true,
+        "browser": "Chromium HTMLMediaElement",
+        "verifiedAt": "2026-12-23T14:59:49.091Z",
+        "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmWUiFeYyN33JRmx6ZuQdnEHWwv8tVhQheLoEgQn7Aeb8L",
+        "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmYGyHU9AfVBXfQacugkrTEL8ScsePjS8Nn2GejBCiF2RX",
+        "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
+      }
+    },
+    {
+      "id": "KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton:880684",
+      "contract": "KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton",
+      "tokenId": "880684",
+      "title": "JUSTICE",
+      "artist": "tz1LvNFhixh3mzJDtJQQDcWsdkGezwbKnHmN",
+      "collection": "hic et nunc NFTs",
+      "platform": "tezos",
+      "tokenUrl": "https://tzkt.io/KT1RJ6PbjHpwc3M5rw5s2Nbmefwbuwbdxton/tokens/880684",
+      "audioUri": "ipfs://QmXs2JyBJwHvePpWknq8T5hbzX8gqfD8dj62zoMaKfiasi",
+      "audioSources": [
+        "https://ipfs.io/ipfs/QmXs2JyBJwHvePpWknq8T5hbzX8gqfD8dj62zoMaKfiasi",
+        "https://dweb.link/ipfs/QmXs2JyBJwHvePpWknq8T5hbzX8gqfD8dj62zoMaKfiasi",
+        "https://gateway.pinata.cloud/ipfs/QmXs2JyBJwHvePpWknq8T5hbzX8gqfD8dj62zoMaKfiasi",
+        "https://cloudflare-ipfs.com/ipfs/QmXs2JyBJwHvePpWknq8T5hbzX8gqfD8dj62zoMaKfiasi"
+      ],
+      "coverUri": "ipfs://QmVJKRWjZuhiF2MH9PJBZyeeusmbL1GJHXsfAfwJnk7J6m",
+      "uploaderAvatarUri": "",
+      "coverSources": [
+        "https://ipfs.io/ipfs/QmVJKRWjZuhiF2MH9PJBZyeeusmbL1GJHXsfAfwJnk7J6m",
+        "https://dweb.link/ipfs/QmVJKRWjZuhiF2MH9PJBZyeeusmbL1GJHXsfAfwJnk7J6m",
+        "https://gateway.pinata.cloud/ipfs/QmVJKRWjZuhiF2MH9PJBZyeeusmbL1GJHXsfAfwJnk7J6m",
+        "https://cloudflare-ipfs.com/ipfs/QmVJKRWjZuhiF2MH9PJBZyeeusmbL1GJHXsfAfwJnk7J6m",
+        "https://ipfs.io/ipfs/QmXs2JyBJwHvePpWknq8T5hbzX8gqfD8dj62zoMaKfiasi",
+        "https://dweb.link/ipfs/QmXs2JyBJwHvePpWknq8T5hbzX8gqfD8dj62zoMaKfiasi",
+        "https://gateway.pinata.cloud/ipfs/QmXs2JyBJwHvePpWknq8T5hbzX8gqfD8dj62zoMaKfiasi",
+        "https://cloudflare-ipfs.com/ipfs/QmXs2JyBJwHvePpWknq8T5hbzX8gqfD8dj62zoMaKfiasi"
+      ],
+      "sourcePoolId": "tezos_mainnet_fa2_metadata",
+      "discovery": {
+        "scannedAt": "2026-12-23T14:45:49.184Z",
+        "audioGatewayProbe": null,
+        "coverGatewayProbe": null
+      },
+      "verification": {
+        "status": "playable",
+        "playbackConfirmed": true,
+        "mainnetConfirmed": true,
+        "metadataConfirmed": true,
+        "coverLoaded": true,
+        "audioLoaded": true,
+        "browser": "Chromium HTMLMediaElement",
+        "verifiedAt": "2026-12-23T15:00:26.654Z",
+        "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmXs2JyBJwHvePpWknq8T5hbzX8gqfD8dj62zoMaKfiasi",
+        "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmVJKRWjZuhiF2MH9PJBZyeeusmbL1GJHXsfAfwJnk7J6m",
+        "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
+      }
+    }
+  ],
+  "verifiedAt": "2026-12-23T15:00:54.181Z",
+  "trackCount": 7,
+  "target": {
+    "minimum": 40,
+    "maximum": 90
+  },
+  "verificationMethod": "TzKT mainnet FA2 provenance + Chromium image load + HTMLMediaElement playing event and advancing currentTime"
 }

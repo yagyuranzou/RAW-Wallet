@@ -27,10 +27,10 @@
         "minimum": 40,
         "maximum": 90
       },
-      "trackCount": 0,
+      "trackCount": 7,
       "playlist": "sound-libraries/sound_lib_001.json",
       "playbackMode": "shuffle",
-      "lastVerifiedAt": null
+      "lastVerifiedAt": "2026-12-23T15:00:54.181Z"
     },
     {
       "id": "sound_lib_002",
