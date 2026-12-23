@@ -124,3 +124,20 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 .wallet-supported img{width:23px;height:23px;object-fit:contain}
 .wallet-supported small{font:10px "Roboto Condensed",Arial,sans-serif;letter-spacing:.5px}
 .coin{font-family:"Noto Sans","DejaVu Sans","Arial Unicode MS",serif!important;font-weight:700;line-height:1}
+
+
+/* Refined player subtitle and compact monochrome ecosystem wordmarks */
+.player-head{margin-bottom:14px}
+.player-library-heading{gap:9px}
+.player-library-heading small{font:11px/1.5 'Roboto Condensed',Arial,sans-serif;letter-spacing:.65px;color:#92948b}
+.player-library-heading small .demo-tag{font:inherit;font-weight:700;letter-spacing:1.1px;color:#b8df65}
+.powered-by{flex-direction:row;justify-content:center;align-items:center;gap:12px;margin:12px auto 10px;padding:4px 8px;color:#92948b}
+.powered-label{font:8px 'Roboto Condensed',Arial,sans-serif;letter-spacing:1px;white-space:nowrap;opacity:.72}
+.powered-logos{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(10px,1.8vw,20px);flex-wrap:wrap}
+.powered-logo{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;color:#a8aaa3;text-decoration:none;font:600 9px/1 'Roboto Condensed',Arial,sans-serif;letter-spacing:.8px;opacity:.8;filter:none;transition:opacity .18s ease}
+.powered-logo:hover{opacity:1;color:#d5d5d0}
+.powered-logo.tezos{font-size:10px;letter-spacing:.6px}
+.powered-logo.objkt{font-size:10px;font-weight:700;letter-spacing:-.2px;text-transform:lowercase}
+.powered-logo.tezcity,.powered-logo.kukai,.powered-logo.temple{font-size:9px;letter-spacing:.8px}
+.entry-footer .powered-by{margin:8px auto 0;padding:0 8px 8px}
+@media(max-width:620px){.player-head{margin-bottom:14px}.powered-by{gap:9px;padding:4px 6px}.powered-logos{gap:10px 13px}.powered-logo{font-size:8px}.powered-label{font-size:7px}}
