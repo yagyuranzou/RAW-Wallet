@@ -156,8 +156,8 @@ export default function App() {
   const totalUsd = balance != null && price != null ? (Number(balance) / 1_000_000) * price : null;
 
   if (!account) return <main className="entry">
-    <header className="topbar"><div className="brand"><span>RAW</span><b>Wallet</b></div><div className="entry-tag">UNFILTERED / TEZOS MAINNET</div></header>
-    <section className="entry-panel"><div className="entry-mark">RAW</div><p className="eyebrow">WALLET INTERFACE LAYER</p><h1>ENTER RAW.</h1><p className="muted">Connect an existing Tezos wallet to access your assets, sound NFTs and on-chain activity.</p><button className="primary connect-large" onClick={connect}><Wallet size={18}/> CONNECT WALLET <ArrowUpRight size={16}/></button><p className="fine">Kukai · Temple · other compatible Tezos wallets<br/>RAW never asks for your seed phrase or private key.</p>{error && <p className="error">{error}</p>}</section>
+    <header className="topbar"><div className="brand"><img src={`${import.meta.env.BASE_URL}raw-wallet-mark.svg`} alt="RAW Wallet" /></div><div className="entry-tag">UNFILTERED / TEZOS MAINNET</div></header>
+    <section className="entry-panel"><div className="entry-mark"><img src={`${import.meta.env.BASE_URL}raw-wallet-mark.svg`} alt="RAW Wallet" /></div><p className="eyebrow">WALLET INTERFACE LAYER</p><h1>ENTER RAW.</h1><p className="muted">Connect an existing Tezos wallet to access your assets, sound NFTs and on-chain activity.</p><button className="primary connect-large" onClick={connect}><Wallet size={18}/> CONNECT WALLET <ArrowUpRight size={16}/></button><p className="fine">Kukai · Temple · other compatible Tezos wallets<br/>RAW never asks for your seed phrase or private key.</p>{error && <p className="error">{error}</p>}</section>
     <footer className="entry-footer">UNFILTERED © RAW WALLET / 001</footer>
   </main>;
 
