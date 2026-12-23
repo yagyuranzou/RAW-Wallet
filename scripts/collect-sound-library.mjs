@@ -108,7 +108,7 @@ async function queryObjktCollection(contract, offset) {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ query, variables: { contract, limit: 250, offset } }),
-    signal: AbortSignal.timeout(30000)
+    signal: AbortSignal.timeout(15000)
   });
   if (!response.ok) throw new Error(`Objkt API HTTP ${response.status} for ${contract}`);
   const body = await response.json();
@@ -124,7 +124,7 @@ async function queryTzkt(filter, offset) {
     "sort.desc": "id"
   });
   for (const [key, value] of Object.entries(filter)) params.set(key, value);
-  const response = await fetch(`${TZKT_API}/tokens?${params}`, { signal: AbortSignal.timeout(30000) });
+  const response = await fetch(`${TZKT_API}/tokens?${params}`, { signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error(`TzKT HTTP ${response.status}: ${params.toString()}`);
   return response.json();
 }
@@ -249,7 +249,7 @@ async function main() {
   const tzktSource = { id: "tezos_mainnet_fa2_metadata", name: "Tezos mainnet FA2 metadata", platform: "tezos" };
   for (const filter of tzktFilters) {
     let offset = 0;
-    for (let page = 0; page < 10; page++) {
+    for (let page = 0; page < 5; page++) {
       try {
         const tokens = await queryTzkt(filter, offset);
         if (!tokens.length) break;
