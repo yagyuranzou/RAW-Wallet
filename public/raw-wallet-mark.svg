@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 88" role="img" aria-labelledby="title">
+<title id="title">RAW Wallet</title>
+<rect width="320" height="88" fill="none"/>
+<g fill="#91b83f">
+  <path d="M13 56 25 13h28c15 0 22 8 18 21-2 8-8 13-17 16l10 18H44L36 52h-5l-5 16H10zm22-20h13c5 0 8-2 9-6 1-4-1-6-6-6H39z" transform="skewX(-7)"/>
+</g>
+<text x="82" y="58" fill="#f0f0eb" font-family="Arial,sans-serif" font-size="36" font-weight="700" letter-spacing="-2">WALLET</text>
+<path d="M83 68h217" stroke="#91b83f" stroke-width="3"/>
+</svg>
