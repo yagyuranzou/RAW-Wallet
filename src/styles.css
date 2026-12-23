@@ -141,3 +141,7 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 .powered-logo.tezcity,.powered-logo.kukai,.powered-logo.temple{font-size:9px;letter-spacing:.8px}
 .entry-footer .powered-by{margin:8px auto 0;padding:0 8px 8px}
 @media(max-width:620px){.player-head{margin-bottom:14px}.powered-by{gap:9px;padding:4px 6px}.powered-logos{gap:10px 13px}.powered-logo{font-size:8px}.powered-label{font-size:7px}}
+
+
+/* Compact, white lowercase demo subtitle aligned beneath the N in ON */
+.player-library-heading small.demo-subtitle{margin-left:8px;padding-left:0;color:#f3f2ed;font:9px/1.35 'Roboto Condensed',Arial,sans-serif;letter-spacing:.25px;text-transform:lowercase}
