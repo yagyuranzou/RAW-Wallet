@@ -13,11 +13,11 @@
     "verifiedOnly": true
   },
   "tracks": [],
-  "verifiedAt": null,
+  "verifiedAt": "2026-12-23T15:17:59.805Z",
   "trackCount": 0,
   "target": {
     "minimum": 40,
     "maximum": 90
   },
-  "verificationMethod": null
+  "verificationMethod": "TzKT mainnet FA2 provenance + Chromium image load + HTMLMediaElement playing event and advancing currentTime"
 }
