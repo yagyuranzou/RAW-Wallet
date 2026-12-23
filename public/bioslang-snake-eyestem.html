@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>BIOSLANG // SNAKE EYESTEM // TERMINAL</title>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_detection/face_detection.js" crossorigin="anonymous"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body, html { 
+            width: 100%; height: 100%; background-color: #000; 
+            font-family: 'MS Gothic', 'Courier New', monospace; overflow: hidden; color: #00ff33;
+        }
+
+        /* CRT 模擬顯像管物理電子光柵 */
+        body::after {
+            content: " "; display: block; position: fixed; top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.6) 50%),
+                        linear-gradient(90deg, rgba(0, 255, 0, 0.02), rgba(0, 0, 0, 0.1), rgba(0, 255, 0, 0.02));
+            z-index: 999; background-size: 100% 4px, 6px 100%; pointer-events: none;
+        }
+
+        #terminal-matrix {
+            display: flex; width: 100%; height: 100%; padding: 12px; gap: 12px; background: #000;
+        }
+
+        /* 左側：控制台外殼 */
+        #left-panel {
+            width: 360px; height: 100%; display: flex; flex-direction: column; gap: 10px; z-index: 10;
+        }
+
+        /* 👑 左上角：🔥 廠牌核心硬核標題區 */
+        #brand-header {
+            border: 2px solid #00ff33; background: rgba(0, 5, 2, 0.95); padding: 15px;
+            box-shadow: 0 0 15px rgba(0, 255, 51, 0.2);
+        }
+        #brand-header h1 {
+            font-size: 24px; font-weight: 900; letter-spacing: -1px; color: #00ff33; text-transform: uppercase;
+        }
+        #brand-header p {
+            font-size: 11px; color: #ff2200; font-weight: bold; margin-top: 4px; letter-spacing: 1px;
+        }
+
+        /* 左下：英日混合冰冷日誌瀑布區 */
+        #log-stream {
+            flex: 1; border: 2px solid #00ff33; background: rgba(0, 4, 1, 0.95);
+            padding: 15px 12px; font-size: 11px; line-height: 1.5; overflow: hidden;
+            display: flex; flex-direction: column; justify-content: flex-end;
+            box-shadow: inset 0 0 20px rgba(0, 255, 51, 0.2); white-space: pre-wrap;
+        }
+
+        /* 右側：巨型實時觀測主視窗 */
+        #viewport-container {
+            flex: 1; height: 100%; border: 2px solid #00ff33; background: #000;
+            position: relative; overflow: hidden; box-shadow: 0 0 30px rgba(0, 255, 51, 0.15);
+        }
+
+        /* 實時鏡頭實況背景 */
+        #webcam {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: 1; transform: scaleX(-1); /* 鏡像畫面方便互動 */
+            filter: saturate(1.2) contrast(1.25) grayscale(0.2);
+        }
+
+        /* 前端軍用 HUD 疊加畫布 */
+        #hud-canvas {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="terminal-matrix">
+    <div id="left-panel">
+        <div id="brand-header">
+            <h1>BIOSLANG SNAKE EYESTEM</h1>
+            <p>全領域アクティブ検閲追跡装置 // VER 4.06</p>
+        </div>
+        <div id="log-stream"></div>
+    </div>
+
+    <div id="viewport-container">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="hud-canvas"></canvas>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('hud-canvas');
+    const ctx = canvas.getContext('2d');
+    const video = document.getElementById('webcam');
+    const logStream = document.getElementById('log-stream');
+
+    let audioCtx = null, analyser = null, audioData = [];
+    let audioVolume = 0;
+    let faceDetections = [];
+    let prevFrameData = null; // 用於手部跟隨
+    const maxLogs = 30;
+
+    // 💡 模擬異步更新的 3 大外部核心網路神經流
+    let apiData = {
+        nasa: "SOLAR_WIND: 380 KM/S (STABLE)",
+        tezos: "XTZ_BLOCK: #891,021 // GAS: NORMAL",
+        satellite: "NORAD_ID: COSMOS_1423 // RE-ENTRY TRACK"
+    };
+
+    // 在大畫面上任意漂移的幽靈日誌代碼流
+    let floatingCodes = [];
+
+    // 日誌池
+    const logPool = [
+        "[SYSTEM] EYESTEM_CORE: LINKED // 監視網展開",
+        "[警告] 複数ノ生命反応ヲ捕捉 (TARGET_MULTIPLIED)",
+        "[TRACKING] AI_FACE_OBFUSCATION // 顔面領域ノ強制完全遮蔽",
+        "[AUDIO] INTERCEPTING FREQ WAVE // 音波形デコード",
+        "[DATA] OVERLAY INTRUSION ONSTAGE // 警告型UI侵入",
+        "[SECURITY] DETECTED ILLEGAL KINETICS // 末梢肢体ノ自動追跡"
+    ];
+
+    function resize() {
+        canvas.width = canvas.parentElement.clientWidth;
+        canvas.height = canvas.parentElement.clientHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // 實時推播日誌（並隨機發射到大螢幕觀測區內飄移）
+    function pushLog() {
+        const ts = new Date().toISOString().slice(11, 19);
+        let msg = logPool[Math.floor(Math.random() * logPool.length)];
+        
+        // 隨機抽籤把 API 資料混進日誌內
+        if (Math.random() > 0.7) msg = `[NASA] ${apiData.nasa}`;
+        if (Math.random() > 0.8) msg = `[TEZOS] ${apiData.tezos}`;
+        if (Math.random() > 0.85) msg = `[SATELLITE] ${apiData.satellite}`;
+
+        const logLine = document.createElement('div');
+        logLine.style.color = msg.includes('警告') ? '#ff2200' : '#00ff33';
+        if (msg.includes('警告')) logLine.style.fontWeight = 'bold';
+        logLine.textContent = `${ts} ${msg}`;
+        
+        logStream.appendChild(logLine);
+        if (logStream.childNodes.length > maxLogs) logStream.removeChild(logStream.firstChild);
+
+        // 💥 同步發射到大螢幕觀測區
+        floatingCodes.push({
+            text: `${ts} ${msg}`,
+            x: Math.random() * (canvas.width - 200),
+            y: canvas.height + 20,
+            speed: 1.5 + Math.random() * 2,
+            color: msg.includes('警告') ? '#ff2200' : 'rgba(0, 255, 51, 0.8)'
+        });
+        if (floatingCodes.length > 25) floatingCodes.shift();
+    }
+    setInterval(pushLog, 120);
+
+    // 模擬外部環境 API 高頻跳動（音頻/畫面的不穩定源）
+    setInterval(() => {
+        apiData.nasa = `SOLAR_WIND: ${Math.floor(400 + Math.random()*200)} KM/S // Kp-INDEX: ${Math.floor(Math.random()*9)}`;
+        apiData.tezos = `XTZ_TRX: 0x${Math.random().toString(16).slice(2,10).toUpperCase()} // MINT_CONTRACT`;
+        apiData.satellite = `NORAD_ID: COSMOS_${Math.floor(1000 + Math.random()*9000)} // AZIMUTH: ${Math.floor(Math.random()*360)}°`;
+    }, 1500);
+
+    // 初始化硬體（點擊解鎖）
+    window.addEventListener('click', async () => {
+        if (audioCtx) return;
+        // 1. 接管麥克風
+        try {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const micSource = audioCtx.createMediaStreamSource(micStream);
+            analyser = audioCtx.createAnalyser(); analyser.fftSize = 32;
+            audioData = new Uint8Array(analyser.frequencyBinCount);
+            micSource.connect(analyser);
+        } catch (e) { console.log("Mic offline."); }
+
+        // 2. 開啟 AI 臉部識別追蹤晶片
+        const faceDetection = new FaceDetection({
+            locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/face_detection/${file}`
+        });
+        faceDetection.setOptions({ modelSelection: 0, minDetectionConfidence: 0.45 });
+        faceDetection.onResults((results) => { faceDetections = results.detections || []; });
+
+        const camera = new Camera(video, {
+            onFrame: async () => { await faceDetection.send({ image: video }); },
+            width: 640, height: 480
+        });
+        camera.start();
+    });
+
+    // 手部粗糙動態探測器緩衝區
+    const hCanvas = document.createElement('canvas'); hCanvas.width = 80; hCanvas.height = 60;
+    const hCtx = hCanvas.getContext('2d');
+
+    // 核心 HUD 實時渲染與 API 突變
+    function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (analyser) {
+            analyser.getByteFrequencyData(audioData);
+            let sum = 0; for(let i=0; i<audioData.length; i++) sum += audioData[i];
+            audioVolume = sum / audioData.length;
+        }
+
+        // 💥 API 全宇宙宏觀影響：當太陽風暴或鏈上高頻動態發生時，隨機引發劇烈的 Cav Empt 水平撕裂 Glitch
+        let apiGlitch = 0;
+        if (Math.random() > 0.88 || audioVolume > 38) {
+            apiGlitch = (Math.random() - 0.5) * (40 + audioVolume * 4);
+        }
+
+        // ----------------------------------------------------
+        // 💾 1. API 幽靈日誌代碼在觀測區垂直向上飄移
+        // ----------------------------------------------------
+        ctx.font = "bold 13px 'MS Gothic', monospace";
+        for (let i = floatingCodes.length - 1; i >= 0; i--) {
+            let code = floatingCodes[i];
+            code.y -= code.speed;
+            ctx.fillStyle = code.color;
+            ctx.fillText(code.text, code.x + apiGlitch, code.y);
+        }
+
+        if (video.readyState === video.HAVE_ENOUGH_DATA) {
+            // ----------------------------------------------------
+            // 🎯 2. 核心：AI 臉部絕對格式化（100% 擋死臉部）
+            // ----------------------------------------------------
+            if (faceDetections.length > 0) {
+                faceDetections.forEach((det) => {
+                    const box = det.boundingBox;
+                    // 將 AI 的相對座標映射到巨型大螢幕上（支援鏡像補正）
+                    const fW = box.width * canvas.width * 1.3; 
+                    const fH = box.height * canvas.height * 1.4;
+                    const fX = (1 - box.xCenter - box.width / 2) * canvas.width - (fW - box.width * canvas.width)/2 + apiGlitch;
+                    const fY = box.yCenter * canvas.height - (fH - box.height * canvas.height)/2;
+
+                    // 🛑 絕對擋死：100% 不透明純黑塊底層
+                    ctx.fillStyle = '#000000';
+                    ctx.fillRect(fX, fY, fW, fH);
+
+                    // 🛑 狂暴綠色電子光柵層
+                    ctx.strokeStyle = '#00ff33'; ctx.lineWidth = 3.5;
+                    for (let sy = fY + 2; sy < fY + fH; sy += 5) {
+                        ctx.beginPath(); ctx.moveTo(fX, sy); ctx.lineTo(fX + fW, sy); ctx.stroke();
+                    }
+
+                    // 🛑 超加粗紅色鎖定邊框
+                    ctx.strokeStyle = '#ff2200'; ctx.lineWidth = 7;
+                    ctx.strokeRect(fX, fY, fW, fH);
+
+                    // 🛑 大尺寸一體化鎖定框文字
+                    ctx.fillStyle = '#ff2200';
+                    ctx.font = "bold 18px 'MS Gothic', sans-serif"; // 放大字體
+                    ctx.fillText("⚠️ LOCK_ON // 顔面強制完全遮蔽", fX + 5, fY - 12);
+                    ctx.fillText("STATUS: MASK_DECODER_ERR", fX + 5, fY + fH + 24);
+                });
+            }
+
+            // ----------------------------------------------------
+            // 🖐️ 3. 手部跟隨鎖定（基於動態差分）
+            // ----------------------------------------------------
+            hCtx.drawImage(video, 0, 0, 80, 60);
+            const hPixels = hCtx.getImageData(0, 0, 80, 60).data;
+            if (prevFrameData) {
+                let handX = 0, handY = 0, hCount = 0;
+                for(let y=10; y<50; y+=2) {
+                    for(let x=10; x<70; x+=2) {
+                        const idx = (y * 80 + x) * 4;
+                        if(Math.abs(hPixels[idx]-prevFrameData[idx]) > 70) {
+                            // 排除臉部區域以專注抓手
+                            if(y > 30 || x < 25 || x > 55) {
+                                handX += x; handY += y; hCount++;
+                            }
+                        }
+                    }
+                }
+                if (hCount > 15) {
+                    // 反轉 X 座標以匹配鏡像
+                    const hRealX = (1 - (handX/hCount)/80) * canvas.width + apiGlitch;
+                    const hRealY = ((handY/hCount)/60) * canvas.height;
+                    
+                    ctx.strokeStyle = '#ff2200'; ctx.lineWidth = 5;
+                    ctx.strokeRect(hRealX - 80, hRealY - 80, 160, 160);
+
+                    ctx.fillStyle = '#ff2200';
+                    ctx.font = "bold 16px 'MS Gothic', sans-serif"; // 放大手部文字
+                    ctx.fillText("EXT_LOCK // 上肢動態捕捉", hRealX - 75, hRealY - 92);
+                }
+            }
+            prevFrameData = hPixels;
+
+            // ----------------------------------------------------
+            // ⚠️ 4. 警告型 UI 侵入 (Intrusive HUD)
+            // ----------------------------------------------------
+            if (audioVolume > 38 || faceDetections.length > 2) {
+                ctx.fillStyle = 'rgba(255, 34, 0, 0.18)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.strokeStyle = '#ff2200'; ctx.lineWidth = 16; ctx.strokeRect(0, 0, canvas.width, canvas.height);
+
+                let shakeX = (Math.random() - 0.5) * 20; let shakeY = (Math.random() - 0.5) * 20;
+                ctx.font = "bold 55px 'MS Gothic', sans-serif"; ctx.fillStyle = '#ff2200'; ctx.textAlign = "center";
+                ctx.fillText("⚠️ SYSTEM OVERLOADED // 警告_容量超過", canvas.width / 2 + shakeX, canvas.height / 2 + shakeY);
+                
+                ctx.font = "bold 16px 'Courier New'";
+                // 畫面上即時打出當前的 API 異步爆發數據
+                ctx.fillText(`API_CRITICAL // ${apiData.nasa} // ${apiData.satellite}`, canvas.width / 2 + shakeX, canvas.height / 2 + 55 + shakeY);
+                ctx.textAlign = "left";
+            }
+        } else {
+            // 未啟用提示
+            ctx.fillStyle = '#00ff33'; ctx.font = "16px 'MS Gothic'";
+            ctx.fillText("[SNAKE EYESTEM_] 點擊螢幕任何區域，啟動全領域主動檢閱終端...", canvas.width * 0.05, canvas.height * 0.5);
+        }
+
+        requestAnimationFrame(render);
+    }
+    requestAnimationFrame(render);
+</script>
+</body>
+</html>
