@@ -8,20 +8,20 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body, html { 
-            width: 100%; height: 100%; background-color: #000; 
-            font-family: 'MS Gothic', 'Courier New', monospace; overflow: hidden; color: #00ff33;
+            width: 100%; height: 100%; background-color: #050805; 
+            font-family: 'MS Gothic', 'Courier New', monospace; overflow: hidden; color: #a7ff4f;
         }
 
         /* CRT 模擬顯像管物理電子光柵 */
         body::after {
             content: " "; display: block; position: fixed; top: 0; left: 0; bottom: 0; right: 0;
             background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.6) 50%),
-                        linear-gradient(90deg, rgba(0, 255, 0, 0.02), rgba(0, 0, 0, 0.1), rgba(0, 255, 0, 0.02));
+                        linear-gradient(90deg, rgba(167, 255, 79, 0.025), rgba(0, 0, 0, 0.1), rgba(167, 255, 79, 0.025));
             z-index: 999; background-size: 100% 4px, 6px 100%; pointer-events: none;
         }
 
         #terminal-matrix {
-            display: flex; width: 100%; height: 100%; padding: 12px; gap: 12px; background: #000;
+            display: flex; width: 100%; height: 100%; padding: 12px; gap: 12px; background: #050805;
         }
 
         /* 左側：控制台外殼 */
@@ -31,28 +31,28 @@
 
         /* 👑 左上角：🔥 廠牌核心硬核標題區 */
         #brand-header {
-            border: 2px solid #00ff33; background: rgba(0, 5, 2, 0.95); padding: 15px;
-            box-shadow: 0 0 15px rgba(0, 255, 51, 0.2);
+            border: 2px solid #a7ff4f; background: rgba(10, 17, 10, 0.95); padding: 15px;
+            box-shadow: 0 0 15px rgba(167, 255, 79, 0.16);
         }
         #brand-header h1 {
-            font-size: 24px; font-weight: 900; letter-spacing: -1px; color: #00ff33; text-transform: uppercase;
+            font-size: 24px; font-weight: 900; letter-spacing: -1px; color: #a7ff4f; text-transform: uppercase;
         }
         #brand-header p {
-            font-size: 11px; color: #ff2200; font-weight: bold; margin-top: 4px; letter-spacing: 1px;
+            font-size: 11px; color: #d6ad55; font-weight: bold; margin-top: 4px; letter-spacing: 1px;
         }
 
         /* 左下：英日混合冰冷日誌瀑布區 */
         #log-stream {
-            flex: 1; border: 2px solid #00ff33; background: rgba(0, 4, 1, 0.95);
+            flex: 1; border: 2px solid #a7ff4f; background: rgba(10, 17, 10, 0.95);
             padding: 15px 12px; font-size: 11px; line-height: 1.5; overflow: hidden;
             display: flex; flex-direction: column; justify-content: flex-end;
-            box-shadow: inset 0 0 20px rgba(0, 255, 51, 0.2); white-space: pre-wrap;
+            box-shadow: inset 0 0 20px rgba(167, 255, 79, 0.16); white-space: pre-wrap;
         }
 
         /* 右側：巨型實時觀測主視窗 */
         #viewport-container {
-            flex: 1; height: 100%; border: 2px solid #00ff33; background: #000;
-            position: relative; overflow: hidden; box-shadow: 0 0 30px rgba(0, 255, 51, 0.15);
+            flex: 1; height: 100%; border: 2px solid #a7ff4f; background: #050805;
+            position: relative; overflow: hidden; box-shadow: 0 0 30px rgba(167, 255, 79, 0.12);
         }
 
         /* 實時鏡頭實況背景 */
@@ -135,7 +135,7 @@
         if (Math.random() > 0.85) msg = `[SATELLITE] ${apiData.satellite}`;
 
         const logLine = document.createElement('div');
-        logLine.style.color = msg.includes('警告') ? '#ff2200' : '#00ff33';
+        logLine.style.color = msg.includes('警告') ? '#d6ad55' : '#a7ff4f';
         if (msg.includes('警告')) logLine.style.fontWeight = 'bold';
         logLine.textContent = `${ts} ${msg}`;
         
@@ -148,7 +148,7 @@
             x: Math.random() * (canvas.width - 200),
             y: canvas.height + 20,
             speed: 1.5 + Math.random() * 2,
-            color: msg.includes('警告') ? '#ff2200' : 'rgba(0, 255, 51, 0.8)'
+            color: msg.includes('警告') ? '#d6ad55' : 'rgba(0, 255, 51, 0.8)'
         });
         if (floatingCodes.length > 25) floatingCodes.shift();
     }
@@ -233,21 +233,21 @@
                     const fY = box.yCenter * canvas.height - (fH - box.height * canvas.height)/2;
 
                     // 🛑 絕對擋死：100% 不透明純黑塊底層
-                    ctx.fillStyle = '#000000';
+                    ctx.fillStyle = '#050805';
                     ctx.fillRect(fX, fY, fW, fH);
 
                     // 🛑 狂暴綠色電子光柵層
-                    ctx.strokeStyle = '#00ff33'; ctx.lineWidth = 3.5;
+                    ctx.strokeStyle = '#a7ff4f'; ctx.lineWidth = 3.5;
                     for (let sy = fY + 2; sy < fY + fH; sy += 5) {
                         ctx.beginPath(); ctx.moveTo(fX, sy); ctx.lineTo(fX + fW, sy); ctx.stroke();
                     }
 
                     // 🛑 超加粗紅色鎖定邊框
-                    ctx.strokeStyle = '#ff2200'; ctx.lineWidth = 7;
+                    ctx.strokeStyle = '#d6ad55'; ctx.lineWidth = 7;
                     ctx.strokeRect(fX, fY, fW, fH);
 
                     // 🛑 大尺寸一體化鎖定框文字
-                    ctx.fillStyle = '#ff2200';
+                    ctx.fillStyle = '#d6ad55';
                     ctx.font = "bold 18px 'MS Gothic', sans-serif"; // 放大字體
                     ctx.fillText("⚠️ LOCK_ON // 顔面強制完全遮蔽", fX + 5, fY - 12);
                     ctx.fillText("STATUS: MASK_DECODER_ERR", fX + 5, fY + fH + 24);
@@ -277,10 +277,10 @@
                     const hRealX = (1 - (handX/hCount)/80) * canvas.width + apiGlitch;
                     const hRealY = ((handY/hCount)/60) * canvas.height;
                     
-                    ctx.strokeStyle = '#ff2200'; ctx.lineWidth = 5;
+                    ctx.strokeStyle = '#d6ad55'; ctx.lineWidth = 5;
                     ctx.strokeRect(hRealX - 80, hRealY - 80, 160, 160);
 
-                    ctx.fillStyle = '#ff2200';
+                    ctx.fillStyle = '#d6ad55';
                     ctx.font = "bold 16px 'MS Gothic', sans-serif"; // 放大手部文字
                     ctx.fillText("EXT_LOCK // 上肢動態捕捉", hRealX - 75, hRealY - 92);
                 }
@@ -291,11 +291,11 @@
             // ⚠️ 4. 警告型 UI 侵入 (Intrusive HUD)
             // ----------------------------------------------------
             if (audioVolume > 38 || faceDetections.length > 2) {
-                ctx.fillStyle = 'rgba(255, 34, 0, 0.18)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.strokeStyle = '#ff2200'; ctx.lineWidth = 16; ctx.strokeRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = 'rgba(214, 173, 85, 0.14)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.strokeStyle = '#d6ad55'; ctx.lineWidth = 16; ctx.strokeRect(0, 0, canvas.width, canvas.height);
 
                 let shakeX = (Math.random() - 0.5) * 20; let shakeY = (Math.random() - 0.5) * 20;
-                ctx.font = "bold 55px 'MS Gothic', sans-serif"; ctx.fillStyle = '#ff2200'; ctx.textAlign = "center";
+                ctx.font = "bold 55px 'MS Gothic', sans-serif"; ctx.fillStyle = '#d6ad55'; ctx.textAlign = "center";
                 ctx.fillText("⚠️ SYSTEM OVERLOADED // 警告_容量超過", canvas.width / 2 + shakeX, canvas.height / 2 + shakeY);
                 
                 ctx.font = "bold 16px 'Courier New'";
@@ -305,7 +305,7 @@
             }
         } else {
             // 未啟用提示
-            ctx.fillStyle = '#00ff33'; ctx.font = "16px 'MS Gothic'";
+            ctx.fillStyle = '#a7ff4f'; ctx.font = "16px 'MS Gothic'";
             ctx.fillText("[SNAKE EYESTEM_] 點擊螢幕任何區域，啟動全領域主動檢閱終端...", canvas.width * 0.05, canvas.height * 0.5);
         }
 
