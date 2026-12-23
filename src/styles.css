@@ -61,15 +61,15 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 @media(max-width:620px){.window-box.window-expanded{width:94vw;max-height:88vh;padding:14px}.game-screen iframe{min-height:230px}}
 
 
-/* NFT collection thumbnails */
-.collectible{min-width:112px;width:calc(25% - 8px);max-width:180px;overflow:hidden}
-.collectible-thumb{width:100%;aspect-ratio:1/1;position:relative;display:grid;place-items:center;overflow:hidden;background:#1b1d1f;color:#91b83f;border:1px solid #4a4c50}
+/* NFT thumbnails: same 38px image standard for Sound NFTs and Collectibles */
+.collectible{min-width:0;width:calc(50% - 5px);max-width:none;overflow:hidden;display:flex;flex-direction:row;align-items:center;gap:8px;padding:5px 9px 5px 5px}
+.collectible-thumb,.nft-thumb{width:38px;height:38px;flex:0 0 38px;aspect-ratio:1/1;position:relative;display:grid;place-items:center;overflow:hidden;background:#1b1d1f;color:#91b83f;border:1px solid #4a4c50}
 .collectible-thumb img,.nft-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.collectible-thumb>svg{width:24px;height:24px;opacity:.55}
-.collectible-thumb:not(.thumb-missing)>svg{opacity:0}
+.collectible-thumb>svg{width:16px;height:16px;opacity:.55}
+.collectible-thumb:not(.thumb-missing)>svg,.nft-thumb:not(.thumb-missing)>svg{opacity:0}
+.collectible>b{min-width:0;flex:1;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.collectible>small{flex:0 0 auto;color:#a0b96a;font-size:10px}
 .nft-chip.sound-chip{padding:5px 9px 5px 5px}
-.nft-thumb{width:38px;height:38px;flex:0 0 38px;position:relative;display:grid;place-items:center;overflow:hidden;background:#1b1d1f;color:#91b83f;border:1px solid #4a4c50}
 .nft-thumb svg{width:16px;height:16px;opacity:.55}
-.nft-thumb:not(.thumb-missing)>svg{opacity:0}
 .nft-thumb img{object-fit:cover}
-@media(max-width:620px){.collectible{width:calc(50% - 6px);max-width:none}.collectible-thumb{max-height:160px}}
+@media(max-width:620px){.collectible{width:100%;max-width:none}}
