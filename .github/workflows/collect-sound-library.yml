@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sound-library-catalogue
+  group: sound-library-catalogue-v2
   cancel-in-progress: true
 
 jobs:
