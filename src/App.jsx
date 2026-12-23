@@ -323,7 +323,7 @@ export default function App() {
 
   if (!account) return <main className="entry">
     <header className="topbar"><div className="brand"><img src={`${import.meta.env.BASE_URL}raw-wallet-logo.svg`} alt="RAW Wallet" /></div><div className="entry-tag">UNFILTERED / TEZOS MAINNET</div></header>
-    <section className="entry-panel"><div className="entry-mark"><img src={`${import.meta.env.BASE_URL}raw-wallet-logo.svg`} alt="RAW Wallet" /></div><p className="eyebrow">WALLET INTERFACE LAYER</p><h1>ENTER RAW.</h1><p className="muted">Connect an existing Tezos wallet to access your assets, sound NFTs and on-chain activity.</p><button className="primary connect-large" onClick={connect}><Wallet size={18}/> CONNECT WALLET <ArrowUpRight size={16}/></button><div className="wallet-supported"><span>SUPPORTED WALLETS</span><img src="https://svgicons.com/img/310622/kukai.svg" alt="Kukai"/><img src="https://svgicons.com/img/311438/temple.svg" alt="Temple"/><small>Kukai · Temple · other compatible wallets</small></div><p className="fine">RAW never asks for your seed phrase or private key.</p><p className="entry-copyright">unfiltered © world · tallinn, estonia</p>{error && <p className="error">{error}</p>}</section>
+    <section className="entry-panel"><div className="entry-mark"><img src={`${import.meta.env.BASE_URL}raw-wallet-logo.svg`} alt="RAW Wallet" /></div><p className="eyebrow">WALLET INTERFACE LAYER</p><h1>ENTER RAW.</h1><p className="muted">Connect an existing Tezos wallet to access your assets, sound NFTs and on-chain activity.</p><button className="primary connect-large" onClick={connect}><Wallet size={18}/> CONNECT WALLET <ArrowUpRight size={16}/></button><div className="wallet-supported"><span>SUPPORTED WALLETS</span><img src={`${import.meta.env.BASE_URL}brand-icons/kukai.svg`} alt="Kukai"/><img src={`${import.meta.env.BASE_URL}brand-icons/temple.svg`} alt="Temple"/><small>Kukai · Temple · other compatible wallets</small></div><p className="fine">RAW never asks for your seed phrase or private key.</p><p className="entry-copyright">unfiltered © world · tallinn, estonia</p>{error && <p className="error">{error}</p>}</section>
     <footer className="entry-footer">UNFILTERED © RAW WALLET / 001<PoweredByFooter /></footer>
   </main>;
 
@@ -400,8 +400,8 @@ function PoweredByFooter() {
     { name: "TEZOS", href: "https://tezos.com/", cls: "tezos", mark: <span className="logo-tezos-symbol">ꜩ</span> },
     { name: "objkt", href: "https://objkt.com/", cls: "objkt", mark: <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13L16 2Z" fill="none" stroke="currentColor" strokeWidth="2.4"/><path d="M10 12h12v8H10z" fill="currentColor"/></svg> },
     { name: "TEZCITY", href: "https://tezcity.com/", cls: "tezcity", mark: <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 25V7h5l7 10 7-10h5v18h-5V15l-7 9-7-9v10z" fill="currentColor"/></svg> },
-    { name: "KUKAI", href: "https://wallet.kukai.app/", cls: "kukai", mark: <img src="https://svgicons.com/img/310622/kukai.svg" alt="" loading="lazy"/> },
-    { name: "TEMPLE", href: "https://templewallet.com/", cls: "temple", mark: <img src="https://svgicons.com/img/311438/temple.svg" alt="" loading="lazy"/> }
+    { name: "KUKAI", href: "https://wallet.kukai.app/", cls: "kukai", mark: <img src={`${import.meta.env.BASE_URL}brand-icons/kukai.svg`} alt="" loading="lazy"/> },
+    { name: "TEMPLE", href: "https://templewallet.com/", cls: "temple", mark: <img src={`${import.meta.env.BASE_URL}brand-icons/temple.svg`} alt="" loading="lazy"/> }
   ];
   return <div className="powered-by" aria-label="Powered by">
     <span className="powered-label">POWERED BY</span>
