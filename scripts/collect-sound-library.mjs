@@ -232,10 +232,19 @@ async function main() {
     { "metadata.mimeType": "audio/wav" },
     { "metadata.mimeType": "audio/ogg" },
     { "metadata.mimeType": "audio/flac" },
+    { "metadata.mimeType": "audio/mp4" },
+    { "metadata.mimeType": "audio/aac" },
+    { "metadata.mime_type": "audio/mpeg" },
+    { "metadata.mime": "audio/mpeg" },
     { "metadata.formats.[*].mimeType": "audio/mpeg" },
     { "metadata.formats.[*].mimeType": "audio/wav" },
     { "metadata.formats.[*].mimeType": "audio/ogg" },
-    { "metadata.formats.[*].mimeType": "audio/flac" }
+    { "metadata.formats.[*].mimeType": "audio/flac" },
+    { "metadata.formats.[*].mime_type": "audio/mpeg" },
+    { "metadata.formats.[*].mime": "audio/mpeg" },
+    { "metadata.tags.[*]": "audio" },
+    { "metadata.tags.[*]": "music" },
+    { "metadata.tags.[*]": "sound" }
   ];
   const tzktSource = { id: "tezos_mainnet_fa2_metadata", name: "Tezos mainnet FA2 metadata", platform: "tezos" };
   for (const filter of tzktFilters) {
