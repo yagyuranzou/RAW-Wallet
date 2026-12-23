@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 
-const API = "https://data.objkt.com/v3/graphql";
+const OBJKT_API = "https://data.objkt.com/v3/graphql";
+const TZKT_API = "https://api.tzkt.io/v1";
 const GATEWAYS = [
   "https://ipfs.io/ipfs/",
   "https://dweb.link/ipfs/",
@@ -37,20 +38,18 @@ function audioUris(token, meta) {
   const fields = [
     meta.audioUri, meta.audio_uri, meta.audio, meta.audioUrl, meta.audio_url,
     meta.soundUri, meta.sound_uri, meta.sound, meta.sound_url,
-    token.artifact_uri
+    meta.artifactUri, meta.artifact_uri, token.artifactUri, token.artifact_uri
   ];
   const formatUris = formats
     .filter(item => /audio/i.test(String(item.mimeType || item.mime_type || item.mime || item.type || "")) ||
       /\.(mp3|wav|ogg|oga|flac|m4a|aac|aiff|aif|opus|webm)([?#].*)?$/i.test(String(item.uri || item.url || "")))
     .map(item => item.uri || item.url);
-  const candidates = [...fields, ...formatUris].filter(uri =>
+  return uniq([...fields, ...formatUris].filter(uri =>
     typeof uri === "string" && /^(ipfs:|https?:|ar:)/i.test(uri) &&
     (/\.(mp3|wav|ogg|oga|flac|m4a|aac|aiff|aif|opus|webm)([?#].*)?$/i.test(uri) ||
-      fields.slice(0, 10).includes(uri) ||
-      /audio/i.test(String(meta.mimeType || meta.mime_type || meta.mime || token.mime || "")) ||
+      fields.includes(uri) && /audio/i.test(String(meta.mimeType || meta.mime_type || meta.mime || token.mime || "")) ||
       formatUris.includes(uri))
-  );
-  return uniq(candidates);
+  ));
 }
 
 function coverUris(token, meta) {
@@ -60,14 +59,26 @@ function coverUris(token, meta) {
       /\.(png|jpe?g|gif|webp|avif|svg)([?#].*)?$/i.test(String(item.uri || item.url || "")))
     .map(item => item.uri || item.url);
   return uniq([
-    token.display_uri, token.thumbnail_uri,
+    token.displayUri, token.display_uri, token.thumbnailUri, token.thumbnail_uri,
     meta.displayUri, meta.display_uri, meta.thumbnailUri, meta.thumbnail_uri,
     meta.image, meta.imageUri, meta.image_uri, meta.image_url,
     meta.cover, meta.coverUri, meta.cover_uri, ...formatUris
   ].filter(uri => typeof uri === "string" && /^(ipfs:|https?:|ar:)/i.test(uri)));
 }
 
+function creatorNames(token, meta) {
+  const fromMetadata = Array.isArray(meta.creators) ? meta.creators.map(value =>
+    typeof value === "string" ? value : value?.name || value?.address
+  ) : [];
+  const fromObjkt = (token.creators || []).map(creator =>
+    creator?.holder?.alias || creator?.creator_address || creator?.address
+  );
+  const fromMinter = token.firstMinter?.alias || token.firstMinter?.address;
+  return uniq([...fromMetadata, ...fromObjkt, fromMinter].filter(Boolean));
+}
+
 async function probe(url, kind) {
+  if (!url) return { ok: false, error: "No URI" };
   try {
     const response = await fetch(url, {
       method: "GET",
@@ -79,54 +90,81 @@ async function probe(url, kind) {
     const looksRight = kind === "audio"
       ? (/audio|octet-stream|application\/ogg/i.test(contentType) || bytes.byteLength > 0)
       : (/image|octet-stream/i.test(contentType) || bytes.byteLength > 0);
-    return {
-      ok: response.ok && bytes.byteLength > 0 && looksRight,
-      status: response.status,
-      contentType,
-      bytesRead: bytes.byteLength
-    };
+    return { ok: response.ok && bytes.byteLength > 0 && looksRight, status: response.status, contentType, bytesRead: bytes.byteLength };
   } catch (error) {
     return { ok: false, error: String(error?.message || error) };
   }
 }
 
-async function queryCollection(contract, offset) {
-  const global = contract === "__GLOBAL_AUDIO__";
-  const query = global
-    ? `query GlobalAudioTokens($limit: Int!, $offset: Int!) {
-        token(where: { _or: [
-          { mime: { _ilike: "%audio%" } },
-          { metadata: { _ilike: "%audio%" } },
-          { artifact_uri: { _ilike: "%.mp3%" } },
-          { artifact_uri: { _ilike: "%.wav%" } },
-          { artifact_uri: { _ilike: "%.ogg%" } },
-          { artifact_uri: { _ilike: "%.flac%" } },
-          { artifact_uri: { _ilike: "%.m4a%" } },
-          { artifact_uri: { _ilike: "%.aiff%" } }
-        ] }, limit: $limit, offset: $offset, order_by: { pk: asc }) {
-          pk token_id name metadata artifact_uri display_uri thumbnail_uri mime fa_contract
-          fa { name }
-          creators { creator_address holder { alias logo address } }
-        }
-      }`
-    : `query CollectionTokens($contract: String!, $limit: Int!, $offset: Int!) {
-        token(where: { fa_contract: { _eq: $contract } }, limit: $limit, offset: $offset, order_by: { pk: asc }) {
-          pk token_id name metadata artifact_uri display_uri thumbnail_uri mime fa_contract
-          fa { name }
-          creators { creator_address holder { alias logo address } }
-        }
-      }`;
-  const variables = global ? { limit: 500, offset } : { contract, limit: 500, offset };
-  const response = await fetch(API, {
+async function queryObjktCollection(contract, offset) {
+  const query = `query CollectionTokens($contract: String!, $limit: Int!, $offset: Int!) {
+    token(where: { fa_contract: { _eq: $contract } }, limit: $limit, offset: $offset, order_by: { pk: asc }) {
+      pk token_id name metadata artifact_uri display_uri thumbnail_uri mime fa_contract
+      fa { name }
+      creators { creator_address holder { alias logo address } }
+    }
+  }`;
+  const response = await fetch(OBJKT_API, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ query, variables }),
+    body: JSON.stringify({ query, variables: { contract, limit: 250, offset } }),
     signal: AbortSignal.timeout(30000)
   });
-  if (!response.ok) throw new Error(`objkt API HTTP ${response.status} for ${contract}`);
+  if (!response.ok) throw new Error(`Objkt API HTTP ${response.status} for ${contract}`);
   const body = await response.json();
   if (body.errors?.length) throw new Error(body.errors.map(item => item.message).join("; "));
   return body.data?.token || [];
+}
+
+async function queryTzkt(filter, offset) {
+  const params = new URLSearchParams({
+    standard: "fa2",
+    limit: "100",
+    offset: String(offset),
+    "sort.desc": "id"
+  });
+  for (const [key, value] of Object.entries(filter)) params.set(key, value);
+  const response = await fetch(`${TZKT_API}/tokens?${params}`, { signal: AbortSignal.timeout(30000) });
+  if (!response.ok) throw new Error(`TzKT HTTP ${response.status}: ${params.toString()}`);
+  return response.json();
+}
+
+function toRecord(token, source) {
+  const meta = parseMetadata(token.metadata);
+  const audios = audioUris(token, meta);
+  if (!audios.length) return null;
+  const covers = coverUris(token, meta);
+  const creators = creatorNames(token, meta);
+  const contract = token.contract?.address || token.fa_contract || source.contract || "";
+  const tokenId = String(token.tokenId ?? token.token_id ?? "");
+  if (!contract || !tokenId) return null;
+  const avatarUris = (token.creators || []).map(creator => creator?.holder?.logo);
+  const audioSources = audios.flatMap(resolveUri);
+  const coverSources = [...covers, ...avatarUris].flatMap(resolveUri);
+  return {
+    id: `${contract}:${tokenId}`,
+    contract,
+    tokenId,
+    title: token.name || meta.name || "Untitled",
+    artist: creators.join(", ") || "Unknown creator",
+    collection: token.contract?.alias || token.fa?.name || source.name,
+    platform: source.platform,
+    tokenUrl: source.platform === "objkt"
+      ? `https://objkt.com/tokens/${contract}/${tokenId}`
+      : `https://tzkt.io/${contract}/tokens/${tokenId}`,
+    audioUri: audios[0],
+    audioSources,
+    coverUri: covers[0] || "",
+    uploaderAvatarUri: avatarUris[0] || "",
+    coverSources,
+    sourcePoolId: source.id,
+    discovery: { scannedAt: new Date().toISOString(), audioGatewayProbe: null, coverGatewayProbe: null },
+    verification: {
+      status: "candidate",
+      playbackConfirmed: false,
+      note: "HTTP probes are diagnostic only; browser playback must be confirmed in RAW before admission."
+    }
+  };
 }
 
 async function main() {
@@ -135,94 +173,105 @@ async function main() {
   let previous = { tracks: [] };
   try { previous = JSON.parse(await fs.readFile(previousPath, "utf8")); } catch {}
   const known = new Map((previous.tracks || []).map(track => [track.id, track]));
-  const sources = [...(sourceIndex.sources || []).filter(source => source.platform === "objkt" && source.contract), { id: "objkt_global_audio_discovery", name: "Objkt global audio metadata", platform: "objkt", contract: "__GLOBAL_AUDIO__" }];
-  let scanned = 0, newlyFound = 0;
+  const sources = (sourceIndex.sources || []).filter(source => source.contract);
+  let scanned = 0, newlyFound = 0, sourceErrors = [];
 
+  // Known collections are queried directly; a failing marketplace endpoint never aborts the full run.
   for (const source of sources) {
-    // The global pass is bounded to 10,000 indexed matches per run.
-    const maxOffset = source.contract === "__GLOBAL_AUDIO__" ? 10000 : 5000;
-    for (let offset = 0; offset < maxOffset; offset += 500) {
-      const tokens = await queryCollection(source.contract, offset);
-      if (!tokens.length) break;
-      for (const token of tokens) {
-        scanned++;
-        const meta = parseMetadata(token.metadata);
-        const audios = audioUris(token, meta);
-        if (!audios.length) continue;
-        const covers = coverUris(token, meta);
-        const creators = token.creators || [];
-        const avatarUris = uniq(creators.map(creator => creator?.holder?.logo));
-        const audioSources = audios.flatMap(resolveUri);
-        const coverSources = [...covers, ...avatarUris].flatMap(resolveUri);
-        const id = `${token.fa_contract}:${token.token_id}`;
-        if (known.has(id)) continue;
-
-        const audioProbe = await probe(audioSources[0], "audio");
-        const coverProbe = coverSources.length ? await probe(coverSources[0], "image") : { ok: false, error: "No artwork or creator avatar URI" };
-        const record = {
-          id,
-          contract: token.fa_contract,
-          tokenId: String(token.token_id),
-          title: token.name || meta.name || "Untitled",
-          artist: creators.map(creator => creator?.holder?.alias || creator?.creator_address).filter(Boolean).join(", ") || "Unknown creator",
-          collection: token.fa?.name || source.name,
-          platform: "objkt",
-          tokenUrl: `https://objkt.com/tokens/${token.fa_contract}/${token.token_id}`,
-          audioUri: audios[0],
-          audioSources,
-          coverUri: covers[0] || "",
-          uploaderAvatarUri: avatarUris[0] || "",
-          coverSources,
-          sourcePoolId: source.id,
-          discovery: {
-            scannedAt: new Date().toISOString(),
-            audioGatewayProbe: audioProbe,
-            coverGatewayProbe: coverProbe
-          },
-          verification: {
-            status: "candidate",
-            playbackConfirmed: false,
-            note: "HTTP gateway probes are not browser playback verification."
-          }
-        };
-        known.set(id, record);
-        newlyFound++;
-        await sleep(100);
+    if (source.platform !== "objkt") continue;
+    for (let offset = 0; offset < 5000; offset += 250) {
+      try {
+        const tokens = await queryObjktCollection(source.contract, offset);
+        if (!tokens.length) break;
+        for (const token of tokens) {
+          scanned++;
+          const record = toRecord(token, source);
+          if (!record || known.has(record.id)) continue;
+          known.set(record.id, record);
+          newlyFound++;
+        }
+        if (tokens.length < 250) break;
+        await sleep(900);
+      } catch (error) {
+        sourceErrors.push({ source: source.id, error: String(error?.message || error) });
+        console.warn(`Skipping Objkt source ${source.id}: ${error?.message || error}`);
+        break;
       }
-      if (tokens.length < 500) break;
-      await sleep(650);
     }
   }
 
-  const rankedTracks = [...known.values()].sort((a, b) => {
-    const aGlobal = a.sourcePoolId === "objkt_global_audio_discovery" ? 0 : 1;
-    const bGlobal = b.sourcePoolId === "objkt_global_audio_discovery" ? 0 : 1;
-    return aGlobal - bGlobal || a.collection.localeCompare(b.collection) || a.title.localeCompare(b.title);
-  });
+  // Cross-marketplace discovery through Tezos mainnet FA2 metadata, not a marketplace API.
+  // Deep metadata filters are deliberately split into independent requests so one malformed
+  // metadata field or unsupported filter cannot stop the other discovery paths.
+  const tzktFilters = [
+    { "metadata.mimeType": "audio/mpeg" },
+    { "metadata.mimeType": "audio/wav" },
+    { "metadata.mimeType": "audio/ogg" },
+    { "metadata.mimeType": "audio/flac" },
+    { "metadata.formats.[*].mimeType": "audio/mpeg" },
+    { "metadata.formats.[*].mimeType": "audio/wav" },
+    { "metadata.formats.[*].mimeType": "audio/ogg" },
+    { "metadata.formats.[*].mimeType": "audio/flac" }
+  ];
+  const tzktSource = { id: "tezos_mainnet_fa2_metadata", name: "Tezos mainnet FA2 metadata", platform: "tezos" };
+  for (const filter of tzktFilters) {
+    let offset = 0;
+    for (let page = 0; page < 10; page++) {
+      try {
+        const tokens = await queryTzkt(filter, offset);
+        if (!tokens.length) break;
+        for (const token of tokens) {
+          scanned++;
+          const record = toRecord(token, tzktSource);
+          if (!record || known.has(record.id)) continue;
+          known.set(record.id, record);
+          newlyFound++;
+        }
+        if (tokens.length < 100) break;
+        offset += 100;
+        await sleep(500);
+      } catch (error) {
+        sourceErrors.push({ source: "tzkt:" + Object.keys(filter)[0] + "=" + Object.values(filter)[0], error: String(error?.message || error) });
+        console.warn(`Skipping TzKT filter ${JSON.stringify(filter)}: ${error?.message || error}`);
+        break;
+      }
+    }
+  }
+
+  const rankedTracks = [...known.values()].sort((a, b) =>
+    (a.platform === "tezos" ? 0 : 1) - (b.platform === "tezos" ? 0 : 1) ||
+    a.collection.localeCompare(b.collection) || a.title.localeCompare(b.title)
+  );
   const artistCounts = new Map();
   const tracks = [];
   for (const track of rankedTracks) {
-    const artists = [...new Set(String(track.artist || "Unknown creator").split(",").map(value => value.trim()).filter(value => value && value !== "Unknown creator"))];
+    const artists = [...new Set(String(track.artist || "").split(",").map(value => value.trim()).filter(value => value && value !== "Unknown creator"))];
     if (!artists.length || artists.some(artist => (artistCounts.get(artist) || 0) >= 3)) continue;
     tracks.push(track);
     for (const artist of artists) artistCounts.set(artist, (artistCounts.get(artist) || 0) + 1);
   }
+
   const output = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     kind: "raw-sound-library-candidate-tracks",
     generatedAt: new Date().toISOString(),
-    policy: "Candidates only. Never copy into PHANTOM ARRAY until a browser audio element successfully loads and plays the work.",
-    sourceCount: sources.length - 1,
-    discoveryMode: "named-collections-plus-global-audio-metadata",
+    policy: "Candidates only. Never copy into PHANTOM ARRAY until mainnet provenance, metadata, cover, audio loading, and actual browser playback are verified.",
+    sourceCount: sources.length + 1,
+    discoveryMode: "objkt_named_collections_plus_cross_marketplace_tzkt_fa2_metadata",
+    network: "tezos-mainnet",
     maxTracksPerArtist: 3,
     artistCount: artistCounts.size,
     scannedTokenCount: scanned,
     candidateCount: tracks.length,
     newlyFoundCount: newlyFound,
+    sourceErrors,
     tracks
   };
   await fs.writeFile(previousPath, JSON.stringify(output, null, 2) + "\n");
-  console.log(JSON.stringify({ scannedTokenCount: scanned, candidateCount: tracks.length, newlyFoundCount: newlyFound }, null, 2));
+  console.log(JSON.stringify({
+    scannedTokenCount: scanned, candidateCount: tracks.length, newlyFoundCount: newlyFound,
+    sourceErrors: sourceErrors.length, platforms: [...new Set(tracks.map(track => track.platform))]
+  }, null, 2));
 }
 
 main().catch(error => {
