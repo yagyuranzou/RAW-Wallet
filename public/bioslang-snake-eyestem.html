@@ -242,11 +242,11 @@
                     const fY = box.yCenter * canvas.height - (fH - box.height * canvas.height)/2;
 
                     // 🛑 絕對擋死：100% 不透明純黑塊底層
-                    ctx.fillStyle = '#020502';
+                    ctx.fillStyle = '#050506';
                     ctx.fillRect(fX, fY, fW, fH);
 
                     // 🛑 狂暴綠色電子光柵層
-                    ctx.strokeStyle = '#a7ff4f'; ctx.lineWidth = 3.5;
+                    ctx.strokeStyle = '#91b83f'; ctx.lineWidth = 3.5;
                     for (let sy = fY + 2; sy < fY + fH; sy += 5) {
                         ctx.beginPath(); ctx.moveTo(fX, sy); ctx.lineTo(fX + fW, sy); ctx.stroke();
                     }
@@ -314,7 +314,7 @@
             }
         } else {
             // 未啟用提示
-            ctx.fillStyle = '#a7ff4f'; ctx.font = "16px 'MS Gothic'";
+            ctx.fillStyle = '#91b83f'; ctx.font = "16px 'MS Gothic'";
             ctx.fillText("[SNAKE EYESTEM_] 點擊螢幕任何區域，啟動全領域主動檢閱終端...", canvas.width * 0.05, canvas.height * 0.5);
         }
 
