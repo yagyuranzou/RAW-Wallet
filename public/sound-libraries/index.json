@@ -31,8 +31,22 @@
       "playlist": "sound-libraries/sound_lib_002.json",
       "playbackMode": "shuffle",
       "lastVerifiedAt": null
+    },
+    {
+      "id": "demo_lib_001",
+      "name": "SIGNAL SPECIMENS",
+      "subtitle": "Synthetic test catalogue for connected-wallet interface checks.",
+      "status": "demo",
+      "target": {
+        "minimum": 12,
+        "maximum": 12
+      },
+      "trackCount": 12,
+      "playlist": "sound-libraries/demo_library.json",
+      "playbackMode": "shuffle",
+      "mode": "browser-synth"
     }
   ],
   "sourcePoolIndex": "sound-libraries/source-pools.json",
   "curationPolicy": "Only tracks with verification.status=playable and verification.playbackConfirmed=true are eligible for playback."
-}
+}\n
