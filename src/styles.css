@@ -73,3 +73,10 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 .nft-thumb svg{width:16px;height:16px;opacity:.55}
 .nft-thumb img{object-fit:cover}
 @media(max-width:620px){.collectible{width:100%;max-width:none}}
+
+
+/* Address QR modal */
+.address-qr{display:flex;flex-direction:column;align-items:center;gap:14px;padding:8px 4px 16px}
+.address-qr img{width:240px;height:240px;max-width:100%;background:#fff;padding:8px;object-fit:contain}
+.address-qr p{font:11px 'Roboto Condensed',Arial,sans-serif;color:#d5d5d0;overflow-wrap:anywhere;text-align:center;margin:0;line-height:1.6}
+.address-qr .secondary{margin-top:0;display:flex;align-items:center;gap:8px}
