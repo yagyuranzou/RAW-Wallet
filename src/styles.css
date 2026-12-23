@@ -42,3 +42,7 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 .play-card small{font-size:12px;line-height:1.5;color:#a7a9a1;flex:1}
 .play-card em{font:8px 'Press Start 2P';font-style:normal;color:#c1d68e;margin-top:8px}
 @media(max-width:760px){.play-grid{grid-template-columns:1fr}.track-cover{width:54px;height:54px;flex-basis:54px}}
+
+.data-credit{grid-column:1/-1;text-align:right;color:#777b70;font:8px 'Press Start 2P';line-height:2}
+.data-credit a{color:#91b83f;text-decoration:none}
+.data-credit a:hover{text-decoration:underline}
