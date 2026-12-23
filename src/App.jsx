@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { BeaconEvent, getDAppClientInstance, NetworkType, TezosOperationType } from "@tezos-x/octez.connect-sdk";
-import { Copy, QrCode, Settings, LogOut, Plus, Play, Pause, SkipBack, SkipForward, Shuffle, CassetteTape, Wallet, X, ArrowUpRight, Music2, RefreshCw, Send, CheckCircle2, AlertCircle } from "lucide-react";
+import { Copy, QrCode, Settings, LogOut, Plus, Play, Pause, SkipBack, SkipForward, Shuffle, CassetteTape, Wallet, X, ArrowUpRight, Music2, Image as ImageIcon, RefreshCw, Send, CheckCircle2, AlertCircle } from "lucide-react";
 
 const TZKT = "https://api.tzkt.io/v1";
 const client = getDAppClientInstance({ name: "RAW Wallet", network: { type: NetworkType.MAINNET } });
