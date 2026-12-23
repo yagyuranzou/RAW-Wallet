@@ -32,5 +32,7 @@
       "playbackMode": "shuffle",
       "lastVerifiedAt": null
     }
-  ]
+  ],
+  "sourcePoolIndex": "sound-libraries/source-pools.json",
+  "curationPolicy": "Only tracks with verification.status=playable and verification.playbackConfirmed=true are eligible for playback."
 }
