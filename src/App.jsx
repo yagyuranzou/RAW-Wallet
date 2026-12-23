@@ -374,11 +374,11 @@ export default function App() {
       <section className="play-section">
         <div className="play-heading"><div><p className="eyebrow">UNFILTERED / ARCADE & EXPERIMENTS</p><h2>PLAY</h2></div><span>INDEPENDENT INTERACTIVE PROJECTS</span></div>
         <div className="play-grid">
-          <a className="play-card" href={`${import.meta.env.BASE_URL}blokes-eater.html`}>
+          <a className="play-card" href="https://yagyuranzou.github.io/Tezos-Baker-Bloke-Eater/">
             <span className="play-index">01 / TEZOS MAINNET · LIVE DATA</span><strong>BLOKES EATER</strong>
             <small>Experimental browser instrument. Tezos block intake, pixel digestion, probability sequencer and Web Audio synthesis.</small><em>ENTER BLOKES EATER ↗</em>
           </a>
-          <a className="play-card bioslang-card" href={`${import.meta.env.BASE_URL}bioslang-snake-eyestem.html`}>
+          <a className="play-card bioslang-card" href="https://yagyuranzou.github.io/bioslang-snake-eyestem/">
             <span className="play-index">02 / BIOSLANG · LIVE OBSERVATION</span><strong>BIOSLANG SNAKE EYESTEM</strong>
             <small>Active surveillance terminal: mirrored camera feed, face-obfuscation HUD, kinetic tracking, audio-reactive logs and simulated Tezos / satellite data streams.</small><em>ENTER EYESTEM ↗</em>
           </a>
