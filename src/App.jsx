@@ -1,14 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { DAppClient, NetworkType, TezosOperationType } from "@tezos-x/octez.connect-sdk";
-import { Copy, QrCode, Settings, LogOut, Plus, ExternalLink, Play, Pause, SkipBack, SkipForward, Shuffle, CassetteTape, Wallet, X, ArrowUpRight, Music2, RefreshCw, Send, CheckCircle2, AlertCircle } from "lucide-react";
+import { Copy, QrCode, Settings, LogOut, Plus, Play, Pause, SkipBack, SkipForward, Shuffle, CassetteTape, Wallet, X, ArrowUpRight, Music2, RefreshCw, Send, CheckCircle2, AlertCircle } from "lucide-react";
 
-const RPC = "https://rpc.tzkt.io/mainnet";
 const TZKT = "https://api.tzkt.io/v1";
 const client = new DAppClient({ name: "RAW Wallet", network: { type: NetworkType.MAINNET } });
 
 const short = (s = "") => s ? s.slice(0, 7) + "…" + s.slice(-5) : "—";
 const tez = (mutez) => (Number(mutez || 0) / 1_000_000).toFixed(6);
-const money = (n) => Number.isFinite(n) ? n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }) : "—";
+const money = (n, currency = "usdt") => { if (!Number.isFinite(n)) return "—"; if (currency === "usdt" || currency === "usd" || currency === "eur") return new Intl.NumberFormat("en-US", { style: "currency", currency: currency === "usdt" ? "USD" : currency.toUpperCase(), maximumFractionDigits: 2 }).format(n) + (currency === "usdt" ? " USDT" : ""); return n.toFixed(8) + " " + currency.toUpperCase(); };
 const ipfs = (uri = "") => uri.startsWith("ipfs://") ? "https://ipfs.io/ipfs/" + uri.slice(7) : uri.startsWith("ar://") ? "https://arweave.net/" + uri.slice(5) : uri;
 
 function metadataOf(token) { return token?.metadata || token?.token?.metadata || {}; }
@@ -24,8 +23,8 @@ function isSound(meta) {
 export default function App() {
   const [account, setAccount] = useState(null);
   const [balance, setBalance] = useState(null);
-  const [price, setPrice] = useState(null);
-  const [quote, setQuote] = useState("usd");
+  const [price, setPrice] = useState(null);\n  const [priceStale, setPriceStale] = useState(false);
+  const [quote, setQuote] = useState("usdt");
   const [tokens, setTokens] = useState([]);
   const [activity, setActivity] = useState([]);
   const [delegation, setDelegation] = useState(null);
@@ -172,8 +171,8 @@ export default function App() {
     <main className="dashboard">
       <section className="left-grid">
         <div className="section"><h2>BALANCES</h2><div className="balance-card">
-          <div className="balance-main"><div className="coin">ꜩ</div><div className="coin-label">Tezos <small>{short(account.address)}</small></div><div className="balance-number">{balance == null ? "—" : Number(tez(balance)).toFixed(6)}<small>{money(totalUsd)}</small></div><button className="round-action" title="Send XTZ" onClick={() => setSendOpen(true)}><Plus/></button><a className="round-action filled" href={`https://tzkt.io/${account.address}`} target="_blank" rel="noreferrer" title="View on TzKT"><ArrowUpRight/></a></div>
-          <div className="balance-foot"><b>TOTAL VALUE:</b><strong>{totalUsd == null ? "—" : money(totalUsd)}</strong><div className="quote"><select value={quote} onChange={e => setQuote(e.target.value)}><option value="usd">usd</option><option value="eur">eur</option><option value="btc">btc</option><option value="eth">eth</option><option value="sol">sol</option></select><span>1 XTZ = {price == null ? "—" : price.toLocaleString("en-US",{maximumFractionDigits:6})} {quote}</span></div></div>
+          <div className="balance-main"><div className="coin">ꜩ</div><div className="coin-label">Tezos <small>{short(account.address)}</small></div><div className="balance-number">{balance == null ? "—" : Number(tez(balance)).toFixed(6)}<small>{money(totalUsd, quote)}</small></div><button className="round-action" title="Send XTZ" onClick={() => setSendOpen(true)}><Plus/></button><a className="round-action filled" href={`https://tzkt.io/${account.address}`} target="_blank" rel="noreferrer" title="View on TzKT"><ArrowUpRight/></a></div>
+          <div className="balance-foot"><b>TOTAL VALUE:</b><strong>{totalUsd == null ? "—" : money(totalUsd)}</strong><div className="quote"><select value={quote} onChange={e => setQuote(e.target.value)}><option value="usdt">usdt</option><option value="sol">sol</option><option value="eth">eth</option><option value="btc">btc</option></select><span>1 XTZ = {price == null ? "—" : price.toLocaleString("en-US",{maximumFractionDigits:8})} {quote}{priceStale ? " · STALE" : ""}</span></div></div>
         </div></div>
         <div className="section"><h2>SOUNDS NFT <span>{soundTokens.length}</span></h2><div className="nft-panel sound-panel">{soundTokens.length ? soundTokens.slice(0,4).map((t,i) => <button className="nft-chip" key={t.id || i} onClick={() => {const m=metadataOf(t);const src=ipfs(mediaOf(m));if(src){setCurrentTrack({...t,meta:m,src});setPlaying(true)} }}><Music2/><span>{metadataOf(t).name || `Sound #${t.token?.tokenId ?? t.tokenId ?? i+1}`}</span></button>) : <span className="placeholder">{loading ? "LOADING SOUND NFT…" : "NO SOUND NFT DETECTED"}</span>}</div></div>
         <div className="section"><h2>ACTIVES</h2><div className="nft-panel activity-panel">{activity.length ? activity.slice(0,4).map((op,i)=><a key={op.id || i} href={`https://tzkt.io/${op.hash}`} target="_blank" rel="noreferrer" className="activity-row"><span>{op.sender?.address === account.address ? "OUT" : "IN"}</span><b>{op.amount ? (Number(op.amount)/1e6).toFixed(4)+" ꜩ" : "TRANSACTION"}</b><small>{op.status || "applied"}</small></a>) : <span className="placeholder">{loading ? "LOADING ACTIVITY…" : "NO RECENT ACTIVITY"}</span>}</div></div>
