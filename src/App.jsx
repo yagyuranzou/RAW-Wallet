@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { DAppClient, NetworkType, TezosOperationType } from "@tezos-x/octez.connect-sdk";
+import { BeaconEvent, getDAppClientInstance, NetworkType, TezosOperationType } from "@tezos-x/octez.connect-sdk";
 import { Copy, QrCode, Settings, LogOut, Plus, Play, Pause, SkipBack, SkipForward, Shuffle, CassetteTape, Wallet, X, ArrowUpRight, Music2, RefreshCw, Send, CheckCircle2, AlertCircle } from "lucide-react";
 
 const TZKT = "https://api.tzkt.io/v1";
-const client = new DAppClient({ name: "RAW Wallet", network: { type: NetworkType.MAINNET } });
+const client = getDAppClientInstance({ name: "RAW Wallet", network: { type: NetworkType.MAINNET } });
 
 const short = (s = "") => s ? s.slice(0, 7) + "…" + s.slice(-5) : "—";
 const tez = (mutez) => (Number(mutez || 0) / 1_000_000).toFixed(6);
@@ -83,7 +83,20 @@ export default function App() {
 
   useEffect(() => {
     let alive = true;
-    client.getActiveAccount().then(a => { if (alive && a) { setAccount(a); refreshWallet(a.address); } }).catch(() => {});
+    // octez.connect 4.2+ requires ACTIVE_ACCOUNT_SET subscription so account
+    // changes made inside the wallet are reflected by the dApp.
+    client.subscribeToEvent(BeaconEvent.ACTIVE_ACCOUNT_SET, (nextAccount) => {
+      if (!alive) return;
+      setAccount(nextAccount || null);
+      if (nextAccount?.address) refreshWallet(nextAccount.address);
+      else {
+        setBalance(null); setTokens([]); setActivity([]); setDelegation(null);
+        setCurrentTrack(null); setPlaying(false);
+      }
+    });
+    client.getActiveAccount().then(a => {
+      if (alive && a) { setAccount(a); refreshWallet(a.address); }
+    }).catch(() => {});
     return () => { alive = false; };
   }, [refreshWallet]);
 
