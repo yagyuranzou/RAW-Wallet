@@ -115,10 +115,44 @@ export default function App() {
   const [trackIndex, setTrackIndex] = useState(0);
   const [sourceIndex, setSourceIndex] = useState(0);
   const [playerStatus, setPlayerStatus] = useState("READY");
+  const [playlistIndex, setPlaylistIndex] = useState(null);
+  const [activeLibraryId, setActiveLibraryId] = useState("sound_lib_001");
+  const [libraryTracks, setLibraryTracks] = useState([]);
+  const [libraryLoading, setLibraryLoading] = useState(true);
+  const [failedLibraryTrackIds, setFailedLibraryTrackIds] = useState([]);
   const [audioRef] = useState(() => ({ current: null }));
 
   const soundTokens = useMemo(() => tokens.filter(t => isSound(metadataOf(t))), [tokens]);
   const otherTokens = useMemo(() => tokens.filter(t => !isSound(metadataOf(t))), [tokens]);
+  const activeLibrary = useMemo(() => playlistIndex?.libraries?.find(x => x.id === activeLibraryId) || null, [playlistIndex, activeLibraryId]);
+
+  useEffect(() => {
+    let alive = true;
+    fetch(`${import.meta.env.BASE_URL}sound-libraries/index.json`, { cache: "no-store" })
+      .then(r => { if (!r.ok) throw new Error("Sound Library index is unavailable."); return r.json(); })
+      .then(data => { if (alive) { setPlaylistIndex(data); setActiveLibraryId(data.defaultLibraryId || data.libraries?.[0]?.id || "sound_lib_001"); } })
+      .catch(e => { if (alive) { setLibraryLoading(false); setPlayerStatus("ERROR"); setError(e.message); } });
+    return () => { alive = false; };
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    if (!activeLibrary) return;
+    setLibraryLoading(true);
+    setLibraryTracks([]);
+    setCurrentTrack(null);
+    setPlaying(false);
+    if (audioRef.current) { audioRef.current.pause(); audioRef.current.removeAttribute("src"); audioRef.current.load(); }
+    fetch(`${import.meta.env.BASE_URL}${activeLibrary.playlist}`, { cache: "no-store" })
+      .then(r => { if (!r.ok) throw new Error(`Unable to load ${activeLibrary.name}.`); return r.json(); })
+      .then(data => {
+        const verified = (data.tracks || []).filter(t => t?.verification?.status === "playable" && t?.verification?.playbackConfirmed === true && t.audioUri && t.coverUri);
+        if (alive) { setLibraryTracks(verified); setFailedLibraryTrackIds([]); setPlayerStatus(verified.length ? "READY" : "EMPTY"); }
+      })
+      .catch(e => { if (alive) { setLibraryTracks([]); setPlayerStatus("ERROR"); setError(e.message); } })
+      .finally(() => { if (alive) setLibraryLoading(false); });
+    return () => { alive = false; };
+  }, [activeLibrary?.id, activeLibrary?.playlist]);
 
   const refreshWallet = useCallback(async (address) => {
     if (!address) return;
@@ -199,16 +233,21 @@ export default function App() {
     if (account?.address) { await navigator.clipboard.writeText(account.address); setNotice("Address copied."); }
   };
   const chooseRandomTrack = useCallback(async () => {
-    setError(""); setNotice("Scanning Tezos Mainnet Sound NFTs…"); setPlaying(false);
+    setError(""); setNotice(""); setPlaying(false);
     setPlayerStatus("SEARCHING"); setPlaybackPosition(0); setTrackDuration(0); setSourceIndex(0);
     if (audioRef.current) { audioRef.current.pause(); audioRef.current.removeAttribute("src"); audioRef.current.load(); }
     try {
-      const track = await fetchRandomMainnetSound();
-      if (!track.sources?.length) throw new Error("This Sound NFT has no resolvable audio source.");
+      const available = libraryTracks.filter(t => !failedLibraryTrackIds.includes(String(t.id || (t.contract + ":" + t.tokenId))));
+      if (!available.length) throw new Error(libraryTracks.length ? "All tracks in this library have failed playback in this session." : "This Sound Library has no verified tracks yet. The catalogue is being assembled.");
+      const item = available[Math.floor(Math.random() * available.length)];
+      const sources = (item.audioSources?.length ? item.audioSources : gatewayUrls(item.audioUri));
+      const coverSources = (item.coverSources?.length ? item.coverSources : gatewayUrls(item.coverUri));
+      if (!sources.length || !coverSources.length) throw new Error("This catalogue entry is missing a resolvable audio or cover source.");
+      const track = { ...item, id: item.id || (item.contract + ":" + item.tokenId), tokenId: item.tokenId, meta: { name: item.title, artist: item.artist || "UNKNOWN ARTIST", creators: item.artist || "UNKNOWN ARTIST" }, src: sources[0], sources, coverSources };
       setCurrentTrack(track); setPlaying(true); setPlayerStatus("LOADING");
-      setNotice("Sound NFT selected. Resolving media source…");
-    } catch (e) { setPlaying(false); setPlayerStatus("ERROR"); setError(e.message || "A Mainnet Sound NFT could not be loaded."); }
-  }, []);
+      setNotice((activeLibrary?.name || "SOUND LIBRARY") + " · " + (item.title || "Untitled"));
+    } catch (e) { setPlaying(false); setPlayerStatus(libraryTracks.length ? "ERROR" : "EMPTY"); setError(e.message || "No verified Sound NFT is available in this library."); }
+  }, [libraryTracks, failedLibraryTrackIds, activeLibrary]);
   useEffect(() => {
     if (!currentTrack?.src || !audioRef.current) return;
     const audio = audioRef.current;
@@ -268,13 +307,13 @@ export default function App() {
           <div className="balance-main"><div className="coin">ꜩ</div><div className="coin-label">Tezos <small>{short(account.address)}</small></div><div className="balance-number">{balance == null ? "—" : Number(tez(balance)).toFixed(6)}<small>{money(totalUsd, quote)}</small></div><a className="round-action" title="Buy Tezos (XTZ)" href="https://www.coinbase.com/how-to-buy/tezos" target="_blank" rel="noreferrer"><Plus/></a><button className="round-action filled" title="Transfer XTZ" onClick={() => setSendOpen(true)}><ArrowUpRight/></button></div>
           <div className="balance-foot"><b>TOTAL VALUE:</b><strong>{totalUsd == null ? "—" : money(totalUsd, quote)}</strong><div className="quote"><select value={quote} onChange={e => setQuote(e.target.value)}><option value="usdt">usdt</option><option value="sol">sol</option><option value="eth">eth</option><option value="btc">btc</option></select><span>1 XTZ = {price == null ? "—" : price.toLocaleString("en-US",{maximumFractionDigits:8})} {quote}{priceStale ? " · STALE" : ""}</span></div></div>
         </div></div>
-        <div className={`section window-box ${expandedWindow === "sounds" ? "window-expanded" : ""}`} onClick={e => { if (!e.target.closest("button,a,select,input")) setExpandedWindow("sounds"); }}><h2>SOUNDS NFT <span>{soundTokens.length}</span></h2><div className="nft-panel sound-panel">{soundTokens.length ? soundTokens.map((t,i) => { const meta=metadataOf(t); const cover=coverOf(meta); return <button className="nft-chip sound-chip" key={t.id || i} onClick={() => {const audioUris=mediaCandidates(meta);const sources=audioUris.flatMap(gatewayUrls);if(sources.length){setSourceIndex(0);setPlaybackPosition(0);setTrackDuration(0);setPlayerStatus("LOADING");setCurrentTrack({...t,meta,cover,src:sources[0],audioUris,sources,coverSources:gatewayUrls(coverCandidates(meta)[0]||"")});setPlaying(true)} }}><span className="nft-thumb">{cover && <img src={cover} data-ipfs-path={cover.includes("/ipfs/") ? cover.split("/ipfs/")[1] : ""} data-gateway="0" alt="" loading={i < 8 ? "eager" : "lazy"} fetchPriority={i < 8 ? "high" : "auto"} onError={e => {const img=e.currentTarget;const path=img.dataset.ipfsPath;const gateway=Number(img.dataset.gateway||0);const gateways=["https://ipfs.io/ipfs/","https://dweb.link/ipfs/","https://gateway.pinata.cloud/ipfs/","https://cloudflare-ipfs.com/ipfs/"];if(path&&gateway<gateways.length-1){img.dataset.gateway=String(gateway+1);img.src=gateways[gateway+1]+path;}else{img.remove();img.parentElement.classList.add("thumb-missing");}}}/>}<Music2/></span><span>{meta.name || `Sound #${t.token?.tokenId ?? t.tokenId ?? i+1}`}</span></button>}) : <span className="placeholder">{loading ? "LOADING SOUND NFT…" : "NO SOUND NFT DETECTED"}</span>}</div></div>
+        <div className={`section window-box ${expandedWindow === "sounds" ? "window-expanded" : ""}`} onClick={e => { if (!e.target.closest("button,a,select,input")) setExpandedWindow("sounds"); }}><h2>SOUNDS NFT <span>{soundTokens.length}</span></h2><div className="nft-panel sound-panel">{soundTokens.length ? soundTokens.map((t,i) => { const meta=metadataOf(t); const cover=coverOf(meta); return <button className="nft-chip sound-chip" key={t.id || i} onClick={() => {const audioUris=mediaCandidates(meta);const sources=audioUris.flatMap(gatewayUrls);if(sources.length){setSourceIndex(0);setPlaybackPosition(0);setTrackDuration(0);setPlayerStatus("LOADING");setCurrentTrack({...t,meta,cover,src:sources[0],audioUris,sources,coverSources:gatewayUrls(coverCandidates(meta)[0]||"")});setPlaying(true)} }}><span className="nft-thumb">{cover && <img src={cover} data-ipfs-path={cover.includes("/ipfs/") ? cover.split("/ipfs/")[1] : ""} data-gateway="0" alt="" loading={i < 8 ? "eager" : "lazy"} fetchPriority={i < 8 ? "high" : "auto"} onError={e => {const img=e.currentTarget;const path=img.dataset.ipfsPath;const gateway=Number(img.dataset.gateway||0);const gateways=["https://ipfs.io/ipfs/","https://dweb.link/ipfs/","https://gateway.pinata.cloud/ipfs/","https://cloudflare-ipfs.com/ipfs/"];if(path&&gateway<gateways.length-1){img.dataset.gateway=String(gateway+1);img.src=gateways[gateway+1]+path;}else{const parent=img.parentElement;img.remove();parent?.classList.add("thumb-missing");}}}/>}<Music2/></span><span>{meta.name || `Sound #${t.token?.tokenId ?? t.tokenId ?? i+1}`}</span></button>}) : <span className="placeholder">{loading ? "LOADING SOUND NFT…" : "NO SOUND NFT DETECTED"}</span>}</div></div>
         <div className={`section window-box ${expandedWindow === "activity" ? "window-expanded" : ""}`} onClick={e => { if (!e.target.closest("button,a,select,input")) setExpandedWindow("activity"); }}><h2>ACTIVES</h2><div className="nft-panel activity-panel">{activity.length ? activity.slice(0,4).map((op,i)=><a key={op.id || i} href={`https://tzkt.io/${op.hash || op.id}`} target="_blank" rel="noreferrer" className="activity-row"><span>{op.sender?.address === account.address ? "OUT" : op.target?.address === account.address ? "IN" : "ACTIVITY"}</span><b>{op.amount ? (Number(op.amount)/1e6).toFixed(4)+" ꜩ" : String(op.type || "TRANSACTION").toUpperCase()}</b><small>{op.status || "indexed"}</small></a>) : <span className="placeholder">{loading ? "LOADING ACTIVITY…" : "NO RECENT ACTIVITY"}</span>}</div></div>
         <div className={`section window-box ${expandedWindow === "collectibles" ? "window-expanded" : ""}`} onClick={e => { if (!e.target.closest("button,a,select,input")) setExpandedWindow("collectibles"); }}><h2>COLLECTIBLES <span>{otherTokens.length}</span></h2><div className="nft-panel collectible-panel">{otherTokens.length ? otherTokens.map((t,i)=>{ const meta=metadataOf(t); const cover=coverOf(meta); return <div className="collectible" key={t.id || i}><div className="collectible-thumb">{cover && <img src={cover} data-ipfs-path={cover.includes("/ipfs/") ? cover.split("/ipfs/")[1] : ""} data-gateway="0" alt="" loading={i < 8 ? "eager" : "lazy"} fetchPriority={i < 8 ? "high" : "auto"} onError={e => {const img=e.currentTarget;const path=img.dataset.ipfsPath;const gateway=Number(img.dataset.gateway||0);const gateways=["https://ipfs.io/ipfs/","https://dweb.link/ipfs/","https://gateway.pinata.cloud/ipfs/","https://cloudflare-ipfs.com/ipfs/"];if(path&&gateway<gateways.length-1){img.dataset.gateway=String(gateway+1);img.src=gateways[gateway+1]+path;}else{img.remove();img.parentElement.classList.add("thumb-missing");}}}/>}<ImageIcon/></div><b>{meta.name || `TOKEN #${t.token?.tokenId ?? i+1}`}</b><small>{t.balance} ×</small></div>}) : <span className="placeholder">{loading ? "LOADING NFT…" : "NO OTHER COLLECTIBLES"}</span>}</div></div>
       </section>
       <aside className="visual-column"><div className="visual-screen game-screen"><iframe src={`${import.meta.env.BASE_URL}tezos-man.html`} title="TEZOS MAN — playable Tezos arcade game" allow="autoplay; fullscreen" loading="eager"/></div><div className="account-strip"><span>CONNECTED</span><b>{short(account.address)}</b><button onClick={() => refreshWallet(account.address)} title="Refresh"><RefreshCw size={14}/></button></div><div className="delegation"><label>DELEGATION</label><b>{delegation ? short(delegation.address || delegation) : "NOT DELEGATED"}</b></div></aside>
-      <section className={`player-section window-box ${expandedWindow === "player" ? "window-expanded" : ""}`} onClick={e => { if (!e.target.closest("button,a,select,input")) setExpandedWindow("player"); }}><div className="player-head"><h2>ON-CHAIN PLAYER</h2><button className="text-button" onClick={() => chooseRandomTrack()}><Shuffle size={14}/> RANDOM SOUND</button></div><div className="player">
-        <div className="track-cover">{currentTrack?.coverSources?.length ? <img src={currentTrack.coverSources[0]} data-sources={JSON.stringify(currentTrack.coverSources)} data-index="0" alt="" loading="eager" fetchPriority="high" onError={e=>{const img=e.currentTarget;const sources=JSON.parse(img.dataset.sources||"[]");const next=Number(img.dataset.index||0)+1;if(next<sources.length){img.dataset.index=String(next);img.src=sources[next];}else{img.remove();img.parentElement.classList.add("cover-missing");}}}/> : <Music2/>}</div><div className="track-info"><b>{currentTrack?.meta?.name || "NO TRACK SELECTED"}</b><small>{currentTrack ? `${(currentTrack.meta?.creators || currentTrack.meta?.artist || currentTrack.meta?.author || ["UNKNOWN ARTIST"]).toString().replaceAll(",", " / ")} · ${short(currentTrack.contract)} · TOKEN ${currentTrack.tokenId ?? currentTrack.token?.tokenId ?? "—"}` : "Random Sound NFT from Tezos Mainnet"}</small><div className="audio-progress"><span>{Math.floor(playbackPosition/60).toString().padStart(2,"0")}:{Math.floor(playbackPosition%60).toString().padStart(2,"0")}</span><input aria-label="Playback position" type="range" min="0" max={trackDuration || 0} step="0.1" value={Math.min(playbackPosition,trackDuration || 0)} disabled={!trackDuration} onChange={e=>{const next=Number(e.target.value);setPlaybackPosition(next);if(audioRef.current)audioRef.current.currentTime=next;}}/><span>{Math.floor(trackDuration/60).toString().padStart(2,"0")}:{Math.floor(trackDuration%60).toString().padStart(2,"0")}</span></div></div>
+      <section className={`player-section window-box ${expandedWindow === "player" ? "window-expanded" : ""}`} onClick={e => { if (!e.target.closest("button,a,select,input")) setExpandedWindow("player"); }}><div className="player-head"><div className="player-library-heading"><h2>ON-CHAIN PLAYER</h2><small>{activeLibrary?.name || "SOUND LIBRARY"} · {libraryLoading ? "LOADING INDEX…" : `${libraryTracks.length} VERIFIED TRACKS`}</small></div><div className="player-library-actions"><select aria-label="Sound Library playlist" className="library-select" value={activeLibraryId} onChange={e => setActiveLibraryId(e.target.value)}>{(playlistIndex?.libraries || []).map(lib => <option key={lib.id} value={lib.id}>{lib.name}</option>)}</select><button className="text-button" onClick={() => chooseRandomTrack()} disabled={libraryLoading || !libraryTracks.length}><Shuffle size={14}/> RANDOM SOUND</button></div></div><div className="player">
+        <div className="track-cover">{currentTrack?.coverSources?.length ? <img src={currentTrack.coverSources[0]} data-sources={JSON.stringify(currentTrack.coverSources)} data-index="0" alt="" loading="eager" fetchPriority="high" onError={e=>{const img=e.currentTarget;const sources=JSON.parse(img.dataset.sources||"[]");const next=Number(img.dataset.index||0)+1;if(next<sources.length){img.dataset.index=String(next);img.src=sources[next];}else{const parent=img.parentElement;img.remove();parent?.classList.add("cover-missing");}}}/> : <Music2/>}</div><div className="track-info"><b>{currentTrack?.meta?.name || "NO TRACK SELECTED"}</b><small>{currentTrack ? `${(currentTrack.meta?.creators || currentTrack.meta?.artist || currentTrack.meta?.author || ["UNKNOWN ARTIST"]).toString().replaceAll(",", " / ")} · ${short(currentTrack.contract)} · TOKEN ${currentTrack.tokenId ?? currentTrack.token?.tokenId ?? "—"}` : "Random Sound NFT from Tezos Mainnet"}</small><div className="audio-progress"><span>{Math.floor(playbackPosition/60).toString().padStart(2,"0")}:{Math.floor(playbackPosition%60).toString().padStart(2,"0")}</span><input aria-label="Playback position" type="range" min="0" max={trackDuration || 0} step="0.1" value={Math.min(playbackPosition,trackDuration || 0)} disabled={!trackDuration} onChange={e=>{const next=Number(e.target.value);setPlaybackPosition(next);if(audioRef.current)audioRef.current.currentTime=next;}}/><span>{Math.floor(trackDuration/60).toString().padStart(2,"0")}:{Math.floor(trackDuration%60).toString().padStart(2,"0")}</span></div></div>
         <div className="player-controls"><button onClick={nextTrack} title="Previous"><SkipBack/></button><button className="play-button" onClick={() => currentTrack ? setPlaying(!playing) : chooseRandomTrack()} title={playing ? "Pause" : "Play"}>{playing ? <Pause/> : <Play/>}</button><button onClick={nextTrack} title="Next"><SkipForward/></button></div><span className={`player-state status-${playerStatus.toLowerCase()}`}>{playerStatus}</span>
       </div><audio preload="metadata" ref={el => { audioRef.current = el; }}
         onLoadedMetadata={e=>setTrackDuration(Number.isFinite(e.currentTarget.duration)?e.currentTarget.duration:0)}
@@ -287,9 +326,9 @@ export default function App() {
           const sources=currentTrack?.sources?.length?currentTrack.sources:gatewayUrls(currentTrack?.src||"");
           if(sourceIndex+1<sources.length){setPlayerStatus("RETRYING");setSourceIndex(i=>i+1);}
           else {
-            if (currentTrack) failedSoundKeys.add(soundTrackKey(currentTrack));
+            if (currentTrack) setFailedLibraryTrackIds(ids => [...new Set([...ids, String(currentTrack.id || (currentTrack.contract + ":" + currentTrack.tokenId))])]);
             setPlaying(false); setPlayerStatus("RETRYING");
-            chooseRandomTrack();
+            setTimeout(() => chooseRandomTrack(), 0);
           }
         }} /></section>
       <footer className="data-credit">DATA PROVIDED BY <a href="https://tzkt.io/" target="_blank" rel="noreferrer">TZKT API</a> · TEZOS MAINNET</footer>
