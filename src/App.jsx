@@ -8,57 +8,81 @@ const client = getDAppClientInstance({ name: "RAW Wallet", network: { type: Netw
 const short = (s = "") => s ? s.slice(0, 7) + "…" + s.slice(-5) : "—";
 const tez = (mutez) => (Number(mutez || 0) / 1_000_000).toFixed(6);
 const money = (n, currency = "usdt") => { if (!Number.isFinite(n)) return "—"; if (currency === "usdt" || currency === "usd" || currency === "eur") return new Intl.NumberFormat("en-US", { style: "currency", currency: currency === "usdt" ? "USD" : currency.toUpperCase(), maximumFractionDigits: 2 }).format(n) + (currency === "usdt" ? " USDT" : ""); return n.toFixed(8) + " " + currency.toUpperCase(); };
-const ipfs = (uri = "") => uri.startsWith("ipfs://") ? "https://ipfs.io/ipfs/" + uri.slice(7) : uri.startsWith("ar://") ? "https://arweave.net/" + uri.slice(5) : uri;
-
-function metadataOf(token) { return token?.metadata || token?.token?.metadata || {}; }
-function mediaOf(meta) {
-  const formats = Array.isArray(meta?.formats) ? meta.formats : [];
-  const audioPattern = /\\.(mp3|wav|ogg|flac|m4a|aac|aiff|opus)(\\?.*)?(#.*)?$/i;
-  const mimeOf = x => String(x?.mimeType || x?.mime_type || x?.type || "");
-  const candidates = [
-    meta?.audioUri, meta?.audio_uri, meta?.audio, meta?.audio_url,
-    ...formats.filter(x => /audio/i.test(mimeOf(x)) || audioPattern.test(String(x?.uri || x?.url || ""))).map(x => x?.uri || x?.url),
-    ...(/audio/i.test(mimeOf(meta)) ? [meta?.artifactUri, meta?.artifact_uri, meta?.animation_url, meta?.animationUrl] : []),
-    meta?.artifactUri, meta?.artifact_uri, meta?.animation_url, meta?.animationUrl
-  ];
-  return candidates.find(x => typeof x === "string" && /^(ipfs:|https?:|ar:)/i.test(x) &&
-    (audioPattern.test(x) || [meta?.audioUri,meta?.audio_uri,meta?.audio,meta?.audio_url].includes(x) ||
-     (/audio/i.test(mimeOf(meta)) && [meta?.artifactUri,meta?.artifact_uri,meta?.animation_url,meta?.animationUrl].includes(x)) ||
-     formats.some(f => (f?.uri === x || f?.url === x) && /audio/i.test(mimeOf(f))))) || "";
+const IPFS_GATEWAYS = ["https://ipfs.io/ipfs/", "https://dweb.link/ipfs/", "https://gateway.pinata.cloud/ipfs/", "https://cloudflare-ipfs.com/ipfs/"];
+const ipfsPath = (uri = "") => {
+  const value = String(uri || "").trim();
+  if (/^ipfs:\/\//i.test(value)) return value.replace(/^ipfs:\/\//i, "").replace(/^ipfs\//i, "");
+  if (/^https?:\/\/[^/]+\/ipfs\//i.test(value)) return value.split("/ipfs/").slice(1).join("/ipfs/");
+  return "";
+};
+const gatewayUrls = (uri = "") => {
+  const value = String(uri || "").trim(), path = ipfsPath(value);
+  if (path) return IPFS_GATEWAYS.map(g => g + path);
+  if (/^ar:\/\//i.test(value)) return ["https://arweave.net/" + value.replace(/^ar:\/\//i, "")];
+  return /^https?:\/\//i.test(value) ? [value] : [];
+};
+const mimeOf = x => String(x?.mimeType || x?.mime_type || x?.type || x?.mime || "").toLowerCase();
+const AUDIO_EXT = /\.(mp3|wav|ogg|oga|flac|m4a|aac|aiff|aif|opus|webm)([?#].*)?$/i;
+const IMAGE_EXT = /\.(png|jpe?g|gif|webp|avif|svg)([?#].*)?$/i;
+function metadataOf(token) {
+  const raw = token?.metadata || token?.token?.metadata || {};
+  if (typeof raw === "string") { try { return JSON.parse(raw); } catch { return {}; } }
+  return raw && typeof raw === "object" ? raw : {};
 }
-function coverOf(meta) {
-  const formats = Array.isArray(meta?.formats) ? meta.formats : [];
-  const mimeOf = x => String(x?.mimeType || x?.mime_type || x?.type || "");
-  const candidates = [
-    meta?.displayUri, meta?.display_uri, meta?.thumbnailUri, meta?.thumbnail_uri,
-    meta?.imageUri, meta?.image_uri, meta?.image, meta?.image_url, meta?.poster,
-    ...(/image/i.test(mimeOf(meta)) ? [meta?.artifactUri,meta?.artifact_uri] : []),
-    ...formats.filter(x => /image/i.test(mimeOf(x))).map(x => x?.uri || x?.url)
-  ];
-  const found = candidates.find(x => typeof x === "string" && /^(ipfs:|https?:|ar:)/i.test(x));
-  return ipfs(found || "");
+function mediaCandidates(meta = {}) {
+  const formats = Array.isArray(meta.formats) ? meta.formats : [];
+  const explicit = [meta.audioUri, meta.audio_uri, meta.audio, meta.audio_url, meta.audioUrl, meta.soundUri, meta.sound_uri, meta.sound, meta.sound_url];
+  const formatAudio = formats.filter(f => /audio/i.test(mimeOf(f)) || AUDIO_EXT.test(String(f?.uri || f?.url || ""))).map(f => f?.uri || f?.url);
+  const artifact = [meta.artifactUri, meta.artifact_uri, meta.animation_url, meta.animationUrl, meta.mediaUri, meta.media_uri];
+  const all = [...explicit, ...formatAudio, ...(/audio/i.test(mimeOf(meta)) ? artifact : []), ...artifact.filter(x => AUDIO_EXT.test(String(x || "")))];
+  return [...new Set(all.filter(x => typeof x === "string" && /^(ipfs:|https?:|ar:)/i.test(x.trim()) &&
+    (explicit.includes(x) || AUDIO_EXT.test(x) || /audio/i.test(mimeOf(meta)) || formats.some(f => (f?.uri === x || f?.url === x) && /audio/i.test(mimeOf(f))))))];
 }
-function isSound(meta) { return Boolean(mediaOf(meta)) || /audio|sound|music/i.test([meta?.name, meta?.description, meta?.mimeType, meta?.mime_type].join(" ").toLowerCase()); }
+function mediaOf(meta) { return mediaCandidates(meta)[0] || ""; }
+function coverCandidates(meta = {}) {
+  const formats = Array.isArray(meta.formats) ? meta.formats : [];
+  const fields = [meta.displayUri, meta.display_uri, meta.thumbnailUri, meta.thumbnail_uri, meta.imageUri, meta.image_uri, meta.image, meta.image_url, meta.poster, meta.cover, meta.coverUri, meta.cover_uri];
+  const formatImages = formats.filter(f => /image/i.test(mimeOf(f)) || IMAGE_EXT.test(String(f?.uri || f?.url || ""))).map(f => f?.uri || f?.url);
+  const imageArtifact = /image/i.test(mimeOf(meta)) ? [meta.artifactUri, meta.artifact_uri] : [];
+  return [...new Set([...fields, ...formatImages, ...imageArtifact].filter(x => typeof x === "string" && /^(ipfs:|https?:|ar:)/i.test(x.trim())))];
+}
+function coverOf(meta) { return gatewayUrls(coverCandidates(meta)[0] || "")[0] || ""; }
+function isSound(meta) { return Boolean(mediaCandidates(meta).length) || /audio|sound|music/i.test([meta?.name, meta?.description, meta?.mimeType, meta?.mime_type, meta?.symbol].join(" ").toLowerCase()); }
+let soundDiscoveryCache = { at: 0, tracks: [] };
 async function fetchRandomMainnetSound() {
-  const latestResponse = await fetch(`${TZKT}/tokens?sort.desc=id&limit=1`, { cache: "no-store" });
+  if (soundDiscoveryCache.tracks.length && Date.now() - soundDiscoveryCache.at < 5 * 60 * 1000)
+    return soundDiscoveryCache.tracks[Math.floor(Math.random() * soundDiscoveryCache.tracks.length)];
+  const latestResponse = await fetch(TZKT + "/tokens?sort.desc=id&limit=1", { cache: "no-store" });
   if (!latestResponse.ok) throw new Error("Tezos Mainnet NFT index is temporarily unavailable.");
-  const latest = await latestResponse.json();
-  const maxId = Number(latest?.[0]?.id || 0);
+  const latest = await latestResponse.json(), maxId = Number(latest?.[0]?.id || 0);
   if (!maxId) throw new Error("The Tezos Mainnet token index returned no tokens.");
-  for (let attempt = 0; attempt < 10; attempt++) {
-    const randomId = Math.max(1, Math.floor(Math.random() * maxId));
-    const response = await fetch(`${TZKT}/tokens?id.ge=${randomId}&sort.asc=id&limit=100`, { cache: "no-store" });
-    if (!response.ok) throw new Error("Tezos Mainnet NFT index is temporarily unavailable.");
-    const items = await response.json();
-    const playable = items.filter(item => { const meta = metadataOf(item); return isSound(meta) && mediaOf(meta); });
-    if (playable.length) {
-      const item = playable[Math.floor(Math.random() * playable.length)], meta = metadataOf(item);
-      return { ...item, meta, src: ipfs(mediaOf(meta)), cover: coverOf(meta), contract: item.contract?.address || item.token?.contract?.address || "" };
+  const startId = Math.max(0, Math.floor(Math.random() * maxId)), discovered = [];
+  const scan = async (initialFilter, direction) => {
+    let filter = initialFilter;
+    for (let page = 0; page < 24 && discovered.length < 60; page++) {
+      const response = await fetch(TZKT + "/tokens?" + filter + "&sort." + direction + "=id&limit=100", { cache: "no-store" });
+      if (!response.ok) throw new Error("Tezos Mainnet Sound NFT index scan failed. Please retry.");
+      const items = await response.json();
+      if (!items.length) break;
+      for (const item of items) {
+        const meta = metadataOf(item), audios = mediaCandidates(meta);
+        if (!audios.length) continue;
+        discovered.push({ ...item, meta, contract: item.contract?.address || item.token?.contract?.address || "",
+          tokenId: item.tokenId ?? item.token?.tokenId ?? "", audioUris: audios,
+          sources: audios.flatMap(gatewayUrls), coverUris: coverCandidates(meta),
+          coverSources: gatewayUrls(coverCandidates(meta)[0] || "") });
+      }
+      const lastId = Number(items[items.length - 1]?.id || 0);
+      if (!lastId || items.length < 100) break;
+      filter = "id.gt=" + lastId;
     }
-  }
-  throw new Error("No playable Sound NFT was found in the random Mainnet index samples. Try again.");
+  };
+  await scan("id.ge=" + startId, "asc");
+  if (discovered.length < 8 && startId > 0) await scan("id.lt=" + startId, "desc");
+  if (!discovered.length) throw new Error("No playable Sound NFT was found in the indexed Mainnet sample. Try again later.");
+  soundDiscoveryCache = { at: Date.now(), tracks: discovered };
+  return discovered[Math.floor(Math.random() * discovered.length)];
 }
-
 export default function App() {
   const [account, setAccount] = useState(null);
   const [balance, setBalance] = useState(null);
@@ -84,7 +108,8 @@ export default function App() {
   const [trackDuration, setTrackDuration] = useState(0);
   const [currentTrack, setCurrentTrack] = useState(null);
   const [trackIndex, setTrackIndex] = useState(0);
-  const [skipAttempts, setSkipAttempts] = useState(0);
+  const [sourceIndex, setSourceIndex] = useState(0);
+  const [playerStatus, setPlayerStatus] = useState("READY");
   const [audioRef] = useState(() => ({ current: null }));
 
   const soundTokens = useMemo(() => tokens.filter(t => isSound(metadataOf(t))), [tokens]);
@@ -168,22 +193,30 @@ export default function App() {
   const copyAddress = async () => {
     if (account?.address) { await navigator.clipboard.writeText(account.address); setNotice("Address copied."); }
   };
-  const chooseRandomTrack = useCallback(async (automaticSkip = false) => {
-    if (!automaticSkip) setSkipAttempts(0);
-    setError(""); setNotice("Searching Tezos Mainnet for a playable Sound NFT…"); setPlaying(false);
+  const chooseRandomTrack = useCallback(async () => {
+    setError(""); setNotice("Scanning Tezos Mainnet Sound NFTs…"); setPlaying(false);
+    setPlayerStatus("SEARCHING"); setPlaybackPosition(0); setTrackDuration(0); setSourceIndex(0);
+    if (audioRef.current) { audioRef.current.pause(); audioRef.current.removeAttribute("src"); audioRef.current.load(); }
     try {
       const track = await fetchRandomMainnetSound();
-      setCurrentTrack(track); setPlaying(true);
-      setNotice("Random Sound NFT selected from the Tezos Mainnet index.");
-    } catch (e) { setError(e.message || "A Mainnet Sound NFT could not be loaded."); }
+      if (!track.sources?.length) throw new Error("This Sound NFT has no resolvable audio source.");
+      setCurrentTrack(track); setPlaying(true); setPlayerStatus("LOADING");
+      setNotice("Sound NFT selected. Resolving media source…");
+    } catch (e) { setPlaying(false); setPlayerStatus("ERROR"); setError(e.message || "A Mainnet Sound NFT could not be loaded."); }
   }, []);
   useEffect(() => {
     if (!currentTrack?.src || !audioRef.current) return;
     const audio = audioRef.current;
-    audio.src = currentTrack.src;
-    if (playing) audio.play().catch(() => { setPlaying(false); setError("The audio source could not be played by this browser."); });
+    const sources = currentTrack.sources?.length ? currentTrack.sources : gatewayUrls(currentTrack.src || "");
+    const source = sources[sourceIndex];
+    if (!source) return;
+    if (audio.src !== source) { audio.src = source; audio.load(); }
+    if (playing) audio.play().catch(() => {
+      if (sourceIndex + 1 < sources.length) setSourceIndex(i => i + 1);
+      else { setPlaying(false); setPlayerStatus("ERROR"); setError("This Sound NFT could not be played from its available media gateways."); }
+    });
     else audio.pause();
-  }, [currentTrack, playing, audioRef]);
+  }, [currentTrack, playing, sourceIndex, audioRef]);
   const nextTrack = () => { chooseRandomTrack(); };
   const sendTransaction = async (e) => {
     e.preventDefault(); setError(""); setNotice("");
@@ -236,9 +269,20 @@ export default function App() {
       </section>
       <aside className="visual-column"><div className="visual-screen game-screen"><iframe src={`${import.meta.env.BASE_URL}tezos-man.html`} title="TEZOS MAN — playable Tezos arcade game" allow="autoplay; fullscreen" loading="eager"/></div><div className="account-strip"><span>CONNECTED</span><b>{short(account.address)}</b><button onClick={() => refreshWallet(account.address)} title="Refresh"><RefreshCw size={14}/></button></div><div className="delegation"><label>DELEGATION</label><b>{delegation ? short(delegation.address || delegation) : "NOT DELEGATED"}</b></div></aside>
       <section className={`player-section window-box ${expandedWindow === "player" ? "window-expanded" : ""}`} onClick={e => { if (!e.target.closest("button,a,select,input")) setExpandedWindow("player"); }}><div className="player-head"><h2>ON-CHAIN PLAYER</h2><button className="text-button" onClick={() => chooseRandomTrack()}><Shuffle size={14}/> RANDOM SOUND</button></div><div className="player">
-        <div className="track-cover">{currentTrack?.cover ? <img src={currentTrack.cover} alt="" loading="eager" fetchPriority="high"/> : <Music2/>}</div><div className="track-info"><b>{currentTrack?.meta?.name || "NO TRACK SELECTED"}</b><small>{currentTrack ? `${(currentTrack.meta?.creators || currentTrack.meta?.artist || currentTrack.meta?.author || ["UNKNOWN ARTIST"]).toString().replaceAll(",", " / ")} · ${short(currentTrack.contract)} · TOKEN ${currentTrack.tokenId ?? currentTrack.token?.tokenId ?? "—"}` : "Random Sound NFT from Tezos Mainnet"}</small><div className="audio-progress"><span>{Math.floor(playbackPosition/60).toString().padStart(2,"0")}:{Math.floor(playbackPosition%60).toString().padStart(2,"0")}</span><input aria-label="Playback position" type="range" min="0" max={trackDuration || 0} step="0.1" value={Math.min(playbackPosition,trackDuration || 0)} disabled={!trackDuration} onChange={e=>{const next=Number(e.target.value);setPlaybackPosition(next);if(audioRef.current)audioRef.current.currentTime=next;}}/><span>{Math.floor(trackDuration/60).toString().padStart(2,"0")}:{Math.floor(trackDuration%60).toString().padStart(2,"0")}</span></div></div>
-        <div className="player-controls"><button onClick={nextTrack} title="Previous"><SkipBack/></button><button className="play-button" onClick={() => currentTrack ? setPlaying(!playing) : chooseRandomTrack()} title={playing ? "Pause" : "Play"}>{playing ? <Pause/> : <Play/>}</button><button onClick={nextTrack} title="Next"><SkipForward/></button></div><span className="player-state">{playing ? "PLAYING" : "READY"}</span>
-      </div><audio preload="metadata" ref={el => { audioRef.current = el; }} onLoadedMetadata={e=>setTrackDuration(Number.isFinite(e.currentTarget.duration)?e.currentTarget.duration:0)} onTimeUpdate={e=>setPlaybackPosition(e.currentTarget.currentTime||0)} onDurationChange={e=>setTrackDuration(Number.isFinite(e.currentTarget.duration)?e.currentTarget.duration:0)} onEnded={nextTrack} onPlay={() => setSkipAttempts(0)} onError={() => { if (currentTrack) { if (skipAttempts < 4) { setSkipAttempts(v => v + 1); chooseRandomTrack(true); } else { setPlaying(false); setError("Several Sound NFT audio sources were unavailable. Press RANDOM SOUND to try again."); } } }} /></section>
+        <div className="track-cover">{currentTrack?.coverSources?.length ? <img src={currentTrack.coverSources[0]} data-sources={JSON.stringify(currentTrack.coverSources)} data-index="0" alt="" loading="eager" fetchPriority="high" onError={e=>{const img=e.currentTarget;const sources=JSON.parse(img.dataset.sources||"[]");const next=Number(img.dataset.index||0)+1;if(next<sources.length){img.dataset.index=String(next);img.src=sources[next];}else{img.remove();img.parentElement.classList.add("cover-missing");}}}/> : <Music2/>}</div><div className="track-info"><b>{currentTrack?.meta?.name || "NO TRACK SELECTED"}</b><small>{currentTrack ? `${(currentTrack.meta?.creators || currentTrack.meta?.artist || currentTrack.meta?.author || ["UNKNOWN ARTIST"]).toString().replaceAll(",", " / ")} · ${short(currentTrack.contract)} · TOKEN ${currentTrack.tokenId ?? currentTrack.token?.tokenId ?? "—"}` : "Random Sound NFT from Tezos Mainnet"}</small><div className="audio-progress"><span>{Math.floor(playbackPosition/60).toString().padStart(2,"0")}:{Math.floor(playbackPosition%60).toString().padStart(2,"0")}</span><input aria-label="Playback position" type="range" min="0" max={trackDuration || 0} step="0.1" value={Math.min(playbackPosition,trackDuration || 0)} disabled={!trackDuration} onChange={e=>{const next=Number(e.target.value);setPlaybackPosition(next);if(audioRef.current)audioRef.current.currentTime=next;}}/><span>{Math.floor(trackDuration/60).toString().padStart(2,"0")}:{Math.floor(trackDuration%60).toString().padStart(2,"0")}</span></div></div>
+        <div className="player-controls"><button onClick={nextTrack} title="Previous"><SkipBack/></button><button className="play-button" onClick={() => currentTrack ? setPlaying(!playing) : chooseRandomTrack()} title={playing ? "Pause" : "Play"}>{playing ? <Pause/> : <Play/>}</button><button onClick={nextTrack} title="Next"><SkipForward/></button></div><span className={`player-state status-${playerStatus.toLowerCase()}`}>{playerStatus}</span>
+      </div><audio preload="metadata" ref={el => { audioRef.current = el; }}
+        onLoadedMetadata={e=>setTrackDuration(Number.isFinite(e.currentTarget.duration)?e.currentTarget.duration:0)}
+        onCanPlay={()=>setPlayerStatus("READY")}
+        onTimeUpdate={e=>setPlaybackPosition(e.currentTarget.currentTime||0)}
+        onDurationChange={e=>setTrackDuration(Number.isFinite(e.currentTarget.duration)?e.currentTarget.duration:0)}
+        onEnded={nextTrack} onPlay={()=>setPlayerStatus("PLAYING")}
+        onPause={()=>{if(playerStatus==="PLAYING")setPlayerStatus("PAUSED");}}
+        onError={()=>{
+          const sources=currentTrack?.sources?.length?currentTrack.sources:gatewayUrls(currentTrack?.src||"");
+          if(sourceIndex+1<sources.length){setPlayerStatus("RETRYING");setSourceIndex(i=>i+1);}
+          else {setPlaying(false);setPlayerStatus("ERROR");setError("All gateways for this Sound NFT failed. Use RANDOM SOUND to discover another work.");}
+        }} /></section>
       <footer className="data-credit">DATA PROVIDED BY <a href="https://tzkt.io/" target="_blank" rel="noreferrer">TZKT API</a> · TEZOS MAINNET</footer>
       <section className="play-section">
         <div className="play-heading"><div><p className="eyebrow">UNFILTERED / ARCADE & EXPERIMENTS</p><h2>PLAY</h2></div><span>INDEPENDENT INTERACTIVE PROJECTS</span></div>
