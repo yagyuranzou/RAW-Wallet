@@ -53,7 +53,7 @@ const rows=raw.length,cols=raw[0].length,tile=25,ox=(canvas.width-cols*tile)/2,o
 let grid=[],player,enemies=[],score=0,lives=3,level=1,powerUntil=0,running=false,paused=false,gameOver=false,raf=0,last=0,stepClock=0;
 const dirs={up:[0,-1],right:[1,0],down:[0,1],left:[-1,0]};
 function initGrid(){grid=raw.map(r=>r.split(''))}
-function resetActors(){player={x:10,y:16,dir:'left',next:'left'};enemies=[{x:9,y:10,dir:'left',color:'#ff4d9d',home:[9,10]},{x:10,y:10,dir:'up',color:'#00c08b',home:[10,10]},{x:11,y:10,dir:'right',color:'#ff8b22',home:[11,10]},{x:10,y:9,dir:'down',color:'#0066ff',home:[10,9]}]}
+function resetActors(){player={x:10,y:16,dir:'left',next:'left'};enemies=[{x:8,y:10,dir:'left',color:'#ff4d9d',home:[8,10]},{x:9,y:10,dir:'up',color:'#00c08b',home:[9,10]},{x:11,y:10,dir:'right',color:'#ff8b22',home:[11,10]},{x:12,y:10,dir:'down',color:'#0066ff',home:[12,10]}]}
 function wall(x,y){return y<0||y>=rows||x<0||x>=cols||grid[y][x]==='#'}
 function center(x,y){return [ox+x*tile+tile/2,oy+y*tile+tile/2]}
 function drawTezosMark(x,y,size,color='#fff'){ctx.save();ctx.translate(x,y);ctx.fillStyle=color;ctx.fillRect(-size*.5,-size*.42,size,size*.16);ctx.fillRect(-size*.18,-size*.42,size*.36,size*.16);ctx.fillRect(-size*.38,-size*.1,size*.76,size*.16);ctx.fillRect(-size*.12,-size*.1,size*.24,size*.16);ctx.fillRect(-size*.34,size*.22,size*.68,size*.16);ctx.restore()}
