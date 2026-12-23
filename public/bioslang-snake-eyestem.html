@@ -6,22 +6,31 @@
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_detection/face_detection.js" crossorigin="anonymous"></script>
     <style>
+        :root {
+            --bg: #050805;
+            --panel: #0a110a;
+            --line: #29452a;
+            --green: #a7ff4f;
+            --dim: #63845a;
+            --white: #d8e8ce;
+            --amber: #d6ad55;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body, html { 
-            width: 100%; height: 100%; background-color: #050805; 
-            font-family: 'MS Gothic', 'Courier New', monospace; overflow: hidden; color: #a7ff4f;
+            width: 100%; height: 100%; background-color: var(--bg); 
+            font-family: 'MS Gothic', 'Courier New', monospace; overflow: hidden; color: var(--green);
         }
 
         /* CRT 模擬顯像管物理電子光柵 */
         body::after {
             content: " "; display: block; position: fixed; top: 0; left: 0; bottom: 0; right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.6) 50%),
+            background: linear-gradient(rgba(5, 8, 5, 0) 50%, rgba(0, 0, 0, 0.6) 50%),
                         linear-gradient(90deg, rgba(167, 255, 79, 0.025), rgba(0, 0, 0, 0.1), rgba(167, 255, 79, 0.025));
             z-index: 999; background-size: 100% 4px, 6px 100%; pointer-events: none;
         }
 
         #terminal-matrix {
-            display: flex; width: 100%; height: 100%; padding: 12px; gap: 12px; background: #050805;
+            display: flex; width: 100%; height: 100%; padding: 12px; gap: 12px; background: var(--bg);
         }
 
         /* 左側：控制台外殼 */
@@ -31,28 +40,28 @@
 
         /* 👑 左上角：🔥 廠牌核心硬核標題區 */
         #brand-header {
-            border: 2px solid #a7ff4f; background: rgba(10, 17, 10, 0.95); padding: 15px;
-            box-shadow: 0 0 15px rgba(167, 255, 79, 0.16);
+            border: 1px solid var(--line); background: linear-gradient(145deg, var(--panel), #070b07); padding: 15px;
+            box-shadow: 0 0 22px rgba(0, 0, 0, 0.6);
         }
         #brand-header h1 {
-            font-size: 24px; font-weight: 900; letter-spacing: -1px; color: #a7ff4f; text-transform: uppercase;
+            font-size: 24px; font-weight: 900; letter-spacing: -1px; color: var(--green); text-transform: uppercase;
         }
         #brand-header p {
-            font-size: 11px; color: #d6ad55; font-weight: bold; margin-top: 4px; letter-spacing: 1px;
+            font-size: 11px; color: var(--amber); font-weight: bold; margin-top: 4px; letter-spacing: 1px;
         }
 
         /* 左下：英日混合冰冷日誌瀑布區 */
         #log-stream {
-            flex: 1; border: 2px solid #a7ff4f; background: rgba(10, 17, 10, 0.95);
+            flex: 1; border: 1px solid var(--line); background: linear-gradient(145deg, var(--panel), #070b07);
             padding: 15px 12px; font-size: 11px; line-height: 1.5; overflow: hidden;
             display: flex; flex-direction: column; justify-content: flex-end;
-            box-shadow: inset 0 0 20px rgba(167, 255, 79, 0.16); white-space: pre-wrap;
+            box-shadow: inset 0 0 20px rgba(167, 255, 79, 0.08); white-space: pre-wrap;
         }
 
         /* 右側：巨型實時觀測主視窗 */
         #viewport-container {
-            flex: 1; height: 100%; border: 2px solid #a7ff4f; background: #050805;
-            position: relative; overflow: hidden; box-shadow: 0 0 30px rgba(167, 255, 79, 0.12);
+            flex: 1; height: 100%; border: 1px solid var(--line); background: #020402;
+            position: relative; overflow: hidden; box-shadow: 0 0 22px rgba(0, 0, 0, 0.6);
         }
 
         /* 實時鏡頭實況背景 */
@@ -135,7 +144,7 @@
         if (Math.random() > 0.85) msg = `[SATELLITE] ${apiData.satellite}`;
 
         const logLine = document.createElement('div');
-        logLine.style.color = msg.includes('警告') ? '#d6ad55' : '#a7ff4f';
+        logLine.style.color = msg.includes('警告') ? 'var(--amber)' : 'var(--green)';
         if (msg.includes('警告')) logLine.style.fontWeight = 'bold';
         logLine.textContent = `${ts} ${msg}`;
         
@@ -233,7 +242,7 @@
                     const fY = box.yCenter * canvas.height - (fH - box.height * canvas.height)/2;
 
                     // 🛑 絕對擋死：100% 不透明純黑塊底層
-                    ctx.fillStyle = '#050805';
+                    ctx.fillStyle = '#020502';
                     ctx.fillRect(fX, fY, fW, fH);
 
                     // 🛑 狂暴綠色電子光柵層
