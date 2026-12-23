@@ -60,6 +60,13 @@ function coverSourcesFor(token = {}, meta = {}) {
 function coverOf(meta) { return gatewayUrls(coverCandidates(meta)[0] || "")[0] || ""; }
 function isSound(meta) { return Boolean(mediaCandidates(meta).length) || /audio|sound|music/i.test([meta?.name, meta?.description, meta?.mimeType, meta?.mime_type, meta?.symbol].join(" ").toLowerCase()); }
 let soundDiscoveryCache = { at: 0, tracks: [] };
+function demoCoverDataUri(track) {
+  const seed = String(track.id || track.title || "RAW").split("").reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const hue = seed % 360, title = String(track.title || "SIGNAL").replace(/[&<>"]/g, "");
+  const artist = String(track.artist || "UNKNOWN").replace(/[&<>"]/g, "");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="hsl(${hue} 54% 24%)"/><stop offset="1" stop-color="#111315"/></linearGradient><pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 16H32M16 0V32" stroke="#d7f58a" stroke-opacity=".13"/></pattern></defs><rect width="640" height="640" fill="url(#g)"/><rect width="640" height="640" fill="url(#p)"/><circle cx="320" cy="265" r="${150 + seed % 42}" fill="none" stroke="#b8df65" stroke-width="2" stroke-opacity=".8"/><circle cx="320" cy="265" r="104" fill="none" stroke="#f2f1e8" stroke-opacity=".65" stroke-width="1"/><path d="M80 ${170 + seed % 80}L560 ${390 + seed % 70}M110 480L520 120" stroke="#b8df65" stroke-opacity=".55" stroke-width="3"/><path d="M320 75L360 265L320 455L280 265Z" fill="#b8df65" fill-opacity=".12" stroke="#b8df65" stroke-width="2"/><text x="42" y="548" fill="#f3f2e9" font-family="Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="2">${title}</text><text x="44" y="590" fill="#b8df65" font-family="Arial,sans-serif" font-size="18" letter-spacing="4">${artist}</text><text x="42" y="54" fill="#f3f2e9" font-family="monospace" font-size="16" letter-spacing="5">RAW / SIGNAL SPECIMENS</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
 function demoWavDataUri(track) {
   const sampleRate = 12000, seconds = 18, count = sampleRate * seconds;
   const buffer = new ArrayBuffer(44 + count * 2), view = new DataView(buffer);
@@ -270,10 +277,12 @@ export default function App() {
       const available = libraryTracks.filter(t => !failedLibraryTrackIds.includes(String(t.id || (t.contract + ":" + t.tokenId))));
       if (!available.length) throw new Error(libraryTracks.length ? "All tracks in this library have failed playback in this session." : "This Sound Library has no verified tracks yet. The catalogue is being assembled.");
       const item = available[Math.floor(Math.random() * available.length)];
-      const sources = (item.audioSources?.length ? item.audioSources : gatewayUrls(item.audioUri));
-      const coverSources = (item.coverSources?.length ? item.coverSources : gatewayUrls(item.coverUri || item.uploaderAvatarUri));
-      if (!sources.length || !coverSources.length) throw new Error("This catalogue entry is missing a resolvable audio source or artwork/uploader avatar.");
-      const track = { ...item, id: item.id || (item.contract + ":" + item.tokenId), tokenId: item.tokenId, meta: { name: item.title, artist: item.artist || "UNKNOWN ARTIST", creators: item.artist || "UNKNOWN ARTIST" }, src: sources[0], sources, coverSources };
+      const isDemo = activeLibrary?.mode === "browser-synth" && item.demo === true;
+      const sources = isDemo ? [demoWavDataUri(item)] : (item.audioSources?.length ? item.audioSources : gatewayUrls(item.audioUri));
+      const coverSources = isDemo ? [demoCoverDataUri(item)] : (item.coverSources?.length ? item.coverSources : gatewayUrls(item.coverUri || item.uploaderAvatarUri));
+      if (!sources.length || !coverSources.length) throw new Error(isDemo ? "This virtual track is missing its generated audio or cover art." : "This catalogue entry is missing a resolvable audio source or artwork/uploader avatar.");
+      const artist = item.artist || "UNKNOWN ARTIST";
+      const track = { ...item, demo: isDemo, id: item.id || (item.contract + ":" + item.tokenId), tokenId: item.tokenId, meta: { name: item.title, artist, creators: artist }, src: sources[0], sources, coverSources };
       setCurrentTrack(track); setPlaying(true); setPlayerStatus("LOADING");
       setNotice((activeLibrary?.name || "SOUND LIBRARY") + " · " + (item.title || "Untitled"));
     } catch (e) { setPlaying(false); setPlayerStatus(libraryTracks.length ? "ERROR" : "EMPTY"); setError(e.message || "No verified Sound NFT is available in this library."); }
@@ -314,7 +323,7 @@ export default function App() {
 
   if (!account) return <main className="entry">
     <header className="topbar"><div className="brand"><img src={`${import.meta.env.BASE_URL}raw-wallet-logo.svg`} alt="RAW Wallet" /></div><div className="entry-tag">UNFILTERED / TEZOS MAINNET</div></header>
-    <section className="entry-panel"><div className="entry-mark"><img src={`${import.meta.env.BASE_URL}raw-wallet-logo.svg`} alt="RAW Wallet" /></div><p className="eyebrow">WALLET INTERFACE LAYER</p><h1>ENTER RAW.</h1><p className="muted">Connect an existing Tezos wallet to access your assets, sound NFTs and on-chain activity.</p><button className="primary connect-large" onClick={connect}><Wallet size={18}/> CONNECT WALLET <ArrowUpRight size={16}/></button><p className="fine">Kukai · Temple · other compatible Tezos wallets<br/>RAW never asks for your seed phrase or private key.</p><p className="entry-copyright">unfiltered © world · tallinn, estonia</p>{error && <p className="error">{error}</p>}</section>
+    <section className="entry-panel"><div className="entry-mark"><img src={`${import.meta.env.BASE_URL}raw-wallet-logo.svg`} alt="RAW Wallet" /></div><p className="eyebrow">WALLET INTERFACE LAYER</p><h1>ENTER RAW.</h1><p className="muted">Connect an existing Tezos wallet to access your assets, sound NFTs and on-chain activity.</p><button className="primary connect-large" onClick={connect}><Wallet size={18}/> CONNECT WALLET <ArrowUpRight size={16}/></button><div className="wallet-supported"><span>SUPPORTED WALLETS</span><img src="https://svgicons.com/img/310622/kukai.svg" alt="Kukai"/><img src="https://svgicons.com/img/311438/temple.svg" alt="Temple"/><small>Kukai · Temple · other compatible wallets</small></div><p className="fine">RAW never asks for your seed phrase or private key.</p><p className="entry-copyright">unfiltered © world · tallinn, estonia</p>{error && <p className="error">{error}</p>}</section>
     <footer className="entry-footer">UNFILTERED © RAW WALLET / 001<PoweredByFooter /></footer>
   </main>;
 
@@ -388,15 +397,15 @@ export default function App() {
 
 function PoweredByFooter() {
   const partners = [
-    { name: "TEZOS", href: "https://tezos.com/", cls: "tezos" },
-    { name: "objkt", href: "https://objkt.com/", cls: "objkt" },
-    { name: "TEZCITY", href: "https://tezcity.com/", cls: "tezcity" },
-    { name: "KUKAI", href: "https://wallet.kukai.app/", cls: "kukai" },
-    { name: "TEMPLE", href: "https://templewallet.com/", cls: "temple" }
+    { name: "TEZOS", href: "https://tezos.com/", cls: "tezos", mark: <span className="logo-tezos-symbol">ꜩ</span> },
+    { name: "objkt", href: "https://objkt.com/", cls: "objkt", mark: <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13L16 2Z" fill="none" stroke="currentColor" strokeWidth="2.4"/><path d="M10 12h12v8H10z" fill="currentColor"/></svg> },
+    { name: "TEZCITY", href: "https://tezcity.com/", cls: "tezcity", mark: <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 25V7h5l7 10 7-10h5v18h-5V15l-7 9-7-9v10z" fill="currentColor"/></svg> },
+    { name: "KUKAI", href: "https://wallet.kukai.app/", cls: "kukai", mark: <img src="https://svgicons.com/img/310622/kukai.svg" alt="" loading="lazy"/> },
+    { name: "TEMPLE", href: "https://templewallet.com/", cls: "temple", mark: <img src="https://svgicons.com/img/311438/temple.svg" alt="" loading="lazy"/> }
   ];
   return <div className="powered-by" aria-label="Powered by">
     <span className="powered-label">POWERED BY</span>
-    <div className="powered-logos">{partners.map(item => <a key={item.name} className={`powered-logo ${item.cls}`} href={item.href} target="_blank" rel="noreferrer" aria-label={item.name} title={item.name}>{item.name}</a>)}</div>
+    <div className="powered-logos">{partners.map(item => <a key={item.name} className={`powered-logo ${item.cls}`} href={item.href} target="_blank" rel="noreferrer" aria-label={item.name} title={item.name}><span className="powered-mark">{item.mark}</span><span>{item.name}</span></a>)}</div>
   </div>;
 }
 
