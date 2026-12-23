@@ -46,3 +46,16 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 .data-credit{grid-column:1/-1;text-align:right;color:#777b70;font:8px 'Press Start 2P';line-height:2}
 .data-credit a{color:#91b83f;text-decoration:none}
 .data-credit a:hover{text-decoration:underline}
+
+
+/* Compact independent windows: each panel scrolls without moving the dashboard. */
+.window-box{position:relative;max-height:248px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#91b83f #25272a;cursor:zoom-in}
+.window-box::-webkit-scrollbar{width:6px}
+.window-box::-webkit-scrollbar-thumb{background:#91b83f}
+.window-box::-webkit-scrollbar-track{background:#25272a}
+.window-box.window-expanded{position:fixed;z-index:51;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,92vw);max-height:86vh;overflow:auto;padding:22px;background:#191a1c;border:2px solid #91b83f;box-shadow:0 20px 80px #000d;cursor:default}
+.window-backdrop{position:fixed;inset:0;z-index:50;background:#000b}
+.game-screen{padding:0!important;overflow:hidden;position:relative}
+.game-screen iframe{display:block;width:100%;height:100%;min-height:335px;border:0;background:#050506}
+@media(max-width:900px){.window-box{max-height:248px}.game-screen iframe{min-height:260px}}
+@media(max-width:620px){.window-box.window-expanded{width:94vw;max-height:88vh;padding:14px}.game-screen iframe{min-height:230px}}
