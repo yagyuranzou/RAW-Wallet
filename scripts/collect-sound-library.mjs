@@ -292,6 +292,33 @@ async function main() {
     tracks
   };
   await fs.writeFile(previousPath, JSON.stringify(output, null, 2) + "\n");
+  const csvColumns = [
+    ["track_title", track => track.title],
+    ["artist", track => track.artist],
+    ["platform", track => track.platform],
+    ["collection", track => track.collection],
+    ["collection_creator", track => track.artist],
+    ["license", track => ""],
+    ["token_id", track => track.tokenId],
+    ["contract", track => track.contract],
+    ["token_url", track => track.tokenUrl],
+    ["audio_uri", track => track.audioUri],
+    ["cover_uri", track => track.coverUri],
+    ["creator_avatar_uri", track => track.uploaderAvatarUri],
+    ["source_pool_id", track => track.sourcePoolId],
+    ["discovery_status", track => track.verification.status],
+    ["audio_gateway_http_status", track => track.discovery.audioGatewayProbe?.status ?? ""],
+    ["cover_gateway_http_status", track => track.discovery.coverGatewayProbe?.status ?? ""],
+    ["playback_status", track => track.verification.status],
+    ["playback_confirmed", track => track.verification.playbackConfirmed],
+    ["scanned_at", track => track.discovery.scannedAt]
+  ];
+  const csvCell = value => '"' + String(value ?? "").replace(/"/g, '""') + '"';
+  const csv = [
+    csvColumns.map(([name]) => name).join(","),
+    ...tracks.map(track => csvColumns.map(([, get]) => csvCell(get(track))).join(","))
+  ].join("\n") + "\n";
+  await fs.writeFile("public/sound-libraries/phantom-array-candidate-index.csv", csv);
   console.log(JSON.stringify({
     scannedTokenCount: scanned, candidateCount: tracks.length, newlyFoundCount: newlyFound,
     sourceErrors: sourceErrors.length, platforms: [...new Set(tracks.map(track => track.platform))]
