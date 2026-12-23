@@ -1,0 +1,196 @@
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { DAppClient, NetworkType, TezosOperationType } from "@tezos-x/octez.connect-sdk";
+import { Copy, QrCode, Settings, LogOut, Plus, ExternalLink, Play, Pause, SkipBack, SkipForward, Shuffle, CassetteTape, Wallet, X, ArrowUpRight, Music2, RefreshCw, Send, CheckCircle2, AlertCircle } from "lucide-react";
+
+const RPC = "https://rpc.tzkt.io/mainnet";
+const TZKT = "https://api.tzkt.io/v1";
+const client = new DAppClient({ name: "RAW Wallet", network: { type: NetworkType.MAINNET } });
+
+const short = (s = "") => s ? s.slice(0, 7) + "…" + s.slice(-5) : "—";
+const tez = (mutez) => (Number(mutez || 0) / 1_000_000).toFixed(6);
+const money = (n) => Number.isFinite(n) ? n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }) : "—";
+const ipfs = (uri = "") => uri.startsWith("ipfs://") ? "https://ipfs.io/ipfs/" + uri.slice(7) : uri.startsWith("ar://") ? "https://arweave.net/" + uri.slice(5) : uri;
+
+function metadataOf(token) { return token?.metadata || token?.token?.metadata || {}; }
+function mediaOf(meta) {
+  const candidates = [meta?.artifactUri, meta?.animation_url, meta?.audio, meta?.audio_url, meta?.displayUri, ...(meta?.formats || []).map(x => x.uri)];
+  return candidates.find(x => typeof x === "string" && /^(ipfs:|https?:|ar:)/i.test(x)) || "";
+}
+function isSound(meta) {
+  const text = [meta?.name, meta?.description, meta?.mimeType, meta?.mime_type, meta?.artifactUri, meta?.animation_url, ...(meta?.formats || []).map(x => x.mimeType || x.uri)].join(" ").toLowerCase();
+  return /audio|sound|music|.mp3|.wav|.ogg|.flac|.m4a/.test(text);
+}
+
+export default function App() {
+  const [account, setAccount] = useState(null);
+  const [balance, setBalance] = useState(null);
+  const [price, setPrice] = useState(null);
+  const [quote, setQuote] = useState("usd");
+  const [tokens, setTokens] = useState([]);
+  const [activity, setActivity] = useState([]);
+  const [delegation, setDelegation] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [radioOpen, setRadioOpen] = useState(false);
+  const [sendOpen, setSendOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [destination, setDestination] = useState("");
+  const [amount, setAmount] = useState("");
+  const [sending, setSending] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [currentTrack, setCurrentTrack] = useState(null);
+  const [trackIndex, setTrackIndex] = useState(0);
+  const [audioRef] = useState(() => ({ current: null }));
+
+  const soundTokens = useMemo(() => tokens.filter(t => isSound(metadataOf(t))), [tokens]);
+  const otherTokens = useMemo(() => tokens.filter(t => !isSound(metadataOf(t))), [tokens]);
+
+  const refreshWallet = useCallback(async (address) => {
+    if (!address) return;
+    setLoading(true); setError("");
+    try {
+      const [accountRes, tokenRes, opRes] = await Promise.all([
+        fetch(`${TZKT}/accounts/${address}`),
+        fetch(`${TZKT}/tokens/balances?account=${address}&balance.gt=0&sort.desc=lastTime&limit=100`),
+        fetch(`${TZKT}/operations/transactions? any=1`.replace(" any=1", `?any=1&sender=${address}&limit=8&sort.desc=id`))
+      ]);
+      if (!accountRes.ok) throw new Error("Unable to read account balance from TzKT.");
+      const a = await accountRes.json();
+      setBalance(a.balance);
+      if (tokenRes.ok) {
+        const data = await tokenRes.json();
+        setTokens(data.filter(x => Number(x.balance) > 0).map(x => ({...x, metadata: metadataOf(x)})));
+      }
+      if (opRes.ok) setActivity(await opRes.json());
+      setDelegation(a.delegate || null);
+    } catch (e) { setError(e.message || "Wallet data could not be loaded."); }
+    finally { setLoading(false); }
+  }, []);
+
+  const loadPrice = useCallback(async (currency = quote) => {
+    try {
+      const vs = currency.toLowerCase();
+      const r = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=tezos&vs_currencies=${vs}`);
+      if (!r.ok) throw new Error("Price API unavailable");
+      const j = await r.json(); setPrice(j?.tezos?.[vs] ?? null);
+    } catch { setPrice(null); }
+  }, [quote]);
+
+  useEffect(() => {
+    let alive = true;
+    client.getActiveAccount().then(a => { if (alive && a) { setAccount(a); refreshWallet(a.address); } }).catch(() => {});
+    return () => { alive = false; };
+  }, [refreshWallet]);
+
+  useEffect(() => { loadPrice(quote); }, [quote, loadPrice]);
+  useEffect(() => {
+    if (!account?.address) return;
+    const timer = setInterval(() => refreshWallet(account.address), 45000);
+    return () => clearInterval(timer);
+  }, [account, refreshWallet]);
+
+  const connect = async () => {
+    setError(""); setNotice("");
+    try {
+      const permissions = await client.requestPermissions();
+      setAccount(permissions);
+      await refreshWallet(permissions.address);
+      setNotice("Wallet connected. Public account data loaded.");
+    } catch (e) { setError(e.message || "Wallet connection was cancelled or failed."); }
+  };
+  const disconnect = async () => {
+    try { await client.clearActiveAccount(); } catch {}
+    setAccount(null); setBalance(null); setTokens([]); setActivity([]); setDelegation(null);
+    setCurrentTrack(null); setPlaying(false); setNotice("Wallet disconnected.");
+  };
+  const copyAddress = async () => {
+    if (account?.address) { await navigator.clipboard.writeText(account.address); setNotice("Address copied."); }
+  };
+  const chooseRandomTrack = useCallback((list = soundTokens) => {
+    if (!list.length) { setError("No playable Sound NFT has been found in this wallet yet."); return; }
+    const start = Math.floor(Math.random() * list.length);
+    for (let i = 0; i < list.length; i++) {
+      const item = list[(start + i) % list.length];
+      const meta = metadataOf(item); const src = ipfs(mediaOf(meta));
+      if (src) { setCurrentTrack({ ...item, meta, src }); setTrackIndex((start + i) % list.length); setPlaying(true); return; }
+    }
+    setError("Sound NFTs were found, but no playable audio URI was available in their metadata.");
+  }, [soundTokens]);
+  useEffect(() => {
+    if (!currentTrack?.src || !audioRef.current) return;
+    const audio = audioRef.current;
+    audio.src = currentTrack.src;
+    if (playing) audio.play().catch(() => { setPlaying(false); setError("The audio source could not be played by this browser."); });
+    else audio.pause();
+  }, [currentTrack, playing, audioRef]);
+  const nextTrack = () => {
+    if (!soundTokens.length) return;
+    const next = (trackIndex + 1) % soundTokens.length;
+    const item = soundTokens[next]; const meta = metadataOf(item); const src = ipfs(mediaOf(meta));
+    setTrackIndex(next);
+    if (src) { setCurrentTrack({...item, meta, src}); setPlaying(true); }
+    else chooseRandomTrack(soundTokens.filter(x => x !== item));
+  };
+  const sendTransaction = async (e) => {
+    e.preventDefault(); setError(""); setNotice("");
+    if (!account) return setError("Connect a wallet first.");
+    if (!/^tz[1-4][a-zA-Z0-9]{33}$/.test(destination.trim())) return setError("Enter a valid Tezos tz address.");
+    const n = Number(amount);
+    if (!Number.isFinite(n) || n <= 0 || !/^\d+(\.\d{1,6})?$/.test(amount.trim())) return setError("Enter an amount greater than zero, up to 6 decimal places.");
+    setSending(true);
+    try {
+      const mutez = BigInt(Math.round(n * 1_000_000)).toString();
+      const result = await client.requestOperation({ operationDetails: [{ kind: TezosOperationType.TRANSACTION, destination: destination.trim(), amount: mutez }] });
+      setNotice(`Operation submitted: ${result.transactionHash || "check your wallet / explorer"}`);
+      setSendOpen(false); setDestination(""); setAmount("");
+      await refreshWallet(account.address);
+    } catch (e) { setError(e.message || "The wallet did not approve or submit this operation."); }
+    finally { setSending(false); }
+  };
+
+  const totalUsd = balance != null && price != null ? (Number(balance) / 1_000_000) * price : null;
+
+  if (!account) return <main className="entry">
+    <header className="topbar"><div className="brand"><span>RAW</span><b>Wallet</b></div><div className="entry-tag">UNFILTERED / TEZOS MAINNET</div></header>
+    <section className="entry-panel"><div className="entry-mark">RAW</div><p className="eyebrow">WALLET INTERFACE LAYER</p><h1>ENTER RAW.</h1><p className="muted">Connect an existing Tezos wallet to access your assets, sound NFTs and on-chain activity.</p><button className="primary connect-large" onClick={connect}><Wallet size={18}/> CONNECT WALLET <ArrowUpRight size={16}/></button><p className="fine">Kukai · Temple · other compatible Tezos wallets<br/>RAW never asks for your seed phrase or private key.</p>{error && <p className="error">{error}</p>}</section>
+    <footer className="entry-footer">UNFILTERED © RAW WALLET / 001</footer>
+  </main>;
+
+  return <div className="app-shell">
+    <header className="topbar">
+      <div className="brand"><span>RAW</span><b>Wallet</b></div>
+      <nav className="toolbar">
+        <button title="Copy address" onClick={copyAddress}><Copy/></button>
+        <button title="Wallet address" onClick={() => setNotice(account.address)}><QrCode/></button>
+        <i/>
+        <button title="Settings" onClick={() => setSettingsOpen(true)}><Settings/></button>
+        <button title="Disconnect" onClick={disconnect}><LogOut/></button>
+        <button className="radio-link" title="Radio — Coming Soon" onClick={() => setRadioOpen(true)}><CassetteTape/></button>
+      </nav>
+    </header>
+    <main className="dashboard">
+      <section className="left-grid">
+        <div className="section"><h2>BALANCES</h2><div className="balance-card">
+          <div className="balance-main"><div className="coin">ꜩ</div><div className="coin-label">Tezos <small>{short(account.address)}</small></div><div className="balance-number">{balance == null ? "—" : Number(tez(balance)).toFixed(6)}<small>{money(totalUsd)}</small></div><button className="round-action" title="Send XTZ" onClick={() => setSendOpen(true)}><Plus/></button><a className="round-action filled" href={`https://tzkt.io/${account.address}`} target="_blank" rel="noreferrer" title="View on TzKT"><ArrowUpRight/></a></div>
+          <div className="balance-foot"><b>TOTAL VALUE:</b><strong>{totalUsd == null ? "—" : money(totalUsd)}</strong><div className="quote"><select value={quote} onChange={e => setQuote(e.target.value)}><option value="usd">usd</option><option value="eur">eur</option><option value="btc">btc</option><option value="eth">eth</option><option value="sol">sol</option></select><span>1 XTZ = {price == null ? "—" : price.toLocaleString("en-US",{maximumFractionDigits:6})} {quote}</span></div></div>
+        </div></div>
+        <div className="section"><h2>SOUNDS NFT <span>{soundTokens.length}</span></h2><div className="nft-panel sound-panel">{soundTokens.length ? soundTokens.slice(0,4).map((t,i) => <button className="nft-chip" key={t.id || i} onClick={() => {const m=metadataOf(t);const src=ipfs(mediaOf(m));if(src){setCurrentTrack({...t,meta:m,src});setPlaying(true)} }}><Music2/><span>{metadataOf(t).name || `Sound #${t.token?.tokenId ?? t.tokenId ?? i+1}`}</span></button>) : <span className="placeholder">{loading ? "LOADING SOUND NFT…" : "NO SOUND NFT DETECTED"}</span>}</div></div>
+        <div className="section"><h2>ACTIVES</h2><div className="nft-panel activity-panel">{activity.length ? activity.slice(0,4).map((op,i)=><a key={op.id || i} href={`https://tzkt.io/${op.hash}`} target="_blank" rel="noreferrer" className="activity-row"><span>{op.sender?.address === account.address ? "OUT" : "IN"}</span><b>{op.amount ? (Number(op.amount)/1e6).toFixed(4)+" ꜩ" : "TRANSACTION"}</b><small>{op.status || "applied"}</small></a>) : <span className="placeholder">{loading ? "LOADING ACTIVITY…" : "NO RECENT ACTIVITY"}</span>}</div></div>
+        <div className="section"><h2>COLLECTIBLES <span>{otherTokens.length}</span></h2><div className="nft-panel collectible-panel">{otherTokens.length ? otherTokens.slice(0,6).map((t,i)=><div className="collectible" key={t.id || i}><b>{metadataOf(t).name || `TOKEN #${t.token?.tokenId ?? i+1}`}</b><small>{t.balance} ×</small></div>) : <span className="placeholder">{loading ? "LOADING NFT…" : "NO OTHER COLLECTIBLES"}</span>}</div></div>
+      </section>
+      <aside className="visual-column"><div className="visual-screen"><div className="currency-rain">¥ ¥ ¥ ¥ ¥ ¥ ¥ ¥<br/>£ £ £ £ £ £ £ £<br/>€ € € € € € € €<br/>$ $ $ $ $ $ $ $</div><div className="pixel-assets"><span>ꜩ</span><span>ꜩ</span><span>ꜩ</span><span>ꜩ</span></div><small>TEZOS / MAINNET</small></div><div className="account-strip"><span>CONNECTED</span><b>{short(account.address)}</b><button onClick={() => refreshWallet(account.address)} title="Refresh"><RefreshCw size={14}/></button></div><div className="delegation"><label>DELEGATION</label><b>{delegation ? short(delegation.address || delegation) : "NOT DELEGATED"}</b></div></aside>
+      <section className="player-section"><div className="player-head"><h2>ON-CHAIN PLAYER</h2><button className="text-button" onClick={() => chooseRandomTrack()}><Shuffle size={14}/> RANDOM SOUND</button></div><div className="player">
+        <div className="track-icon"><Music2/></div><div className="track-info"><b>{currentTrack?.meta?.name || "NO TRACK SELECTED"}</b><small>{currentTrack ? short(currentTrack.token?.contract?.address || currentTrack.contract?.address || "") : "Choose a Sound NFT or start random playback"}</small></div>
+        <div className="player-controls"><button onClick={nextTrack} title="Previous"><SkipBack/></button><button className="play-button" onClick={() => currentTrack ? setPlaying(!playing) : chooseRandomTrack()} title={playing ? "Pause" : "Play"}>{playing ? <Pause/> : <Play/>}</button><button onClick={nextTrack} title="Next"><SkipForward/></button></div><span className="player-state">{playing ? "PLAYING" : "READY"}</span>
+      </div><audio ref={el => { audioRef.current = el; }} onEnded={nextTrack} /></section>
+    </main>
+    {error && <div className="toast error-toast"><AlertCircle size={16}/>{error}<button onClick={()=>setError("")}><X size={14}/></button></div>}
+    {notice && <div className="toast"><CheckCircle2 size={16}/>{notice}<button onClick={()=>setNotice("")}><X size={14}/></button></div>}
+    {radioOpen && <Modal title="RADIO" close={()=>setRadioOpen(false)}><div className="coming"><CassetteTape size={38}/><h2>COMING SOON</h2><p>UNFILTERED RADIO</p></div></Modal>}
+    {settingsOpen && <Modal title="SETTINGS" close={()=>setSettingsOpen(false)}><p className="muted">RAW Wallet is connected to Tezos Mainnet.</p><div className="setting-row"><span>NETWORK</span><b>TEZOS MAINNET</b></div><div className="setting-row"><span>WALLET</span><b>{short(account.address)}</b></div><button className="secondary" onClick={disconnect}>DISCONNECT WALLET</button></Modal>}
+    {sendOpen && <Modal title="SEND XTZ" close={()=>setSendOpen(false)}><form className="send-form" onSubmit={sendTransaction}><label>DESTINATION ADDRESS</label><input value={destination} onChange={e=>setDestination(e.target.value)} placeholder="tz1…" required/><label>AMOUNT (XTZ)</label><input value={amount} onChange={e=>setAmount(e.target.value)} placeholder="0.00" inputMode="decimal" required/><p className="fine">Your connected wallet will display the operation and ask you to approve or reject it. RAW never signs or broadcasts without wallet authorization.</p><button className="primary" disabled={sending}>{sending ? "WAITING FOR WALLET…" : <><Send size={15}/> REVIEW IN WALLET</>}</button></form></Modal>}
+  </div>;
+}
+
+function Modal({title,close,children}) { return <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><section className="modal"><header><b>{title}</b><button onClick={close}><X/></button></header>{children}</section></div>; }
