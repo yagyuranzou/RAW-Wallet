@@ -22,15 +22,15 @@
       "id": "sound_lib_001",
       "name": "PHANTOM ARRAY",
       "subtitle": "A transient catalogue of on-chain sound objects.",
-      "status": "collecting",
+      "status": "ready",
       "target": {
         "minimum": 40,
         "maximum": 90
       },
-      "trackCount": 0,
+      "trackCount": 90,
       "playlist": "sound-libraries/sound_lib_001.json",
       "playbackMode": "shuffle",
-      "lastVerifiedAt": "2026-12-24T13:59:37.737Z"
+      "lastVerifiedAt": "2026-12-24T17:37:58.359Z"
     },
     {
       "id": "sound_lib_002",
