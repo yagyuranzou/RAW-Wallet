@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "kind": "raw-sound-library-candidate-tracks",
-  "generatedAt": "2026-12-24T06:15:45.610Z",
+  "generatedAt": "2026-12-24T13:59:37.737Z",
   "policy": "Candidates only. Never copy into PHANTOM ARRAY until mainnet provenance, metadata, cover, audio loading, and actual browser playback are verified.",
   "sourceCount": 9,
   "discoveryMode": "objkt_named_collections_plus_cross_marketplace_tzkt_fa2_metadata",
@@ -14509,7 +14509,7 @@
     }
   ],
   "verificationRun": {
-    "verifiedAt": "2026-12-24T06:15:45.610Z",
+    "verifiedAt": "2026-12-24T13:59:37.737Z",
     "method": "TzKT mainnet FA2 provenance + Chromium image load + HTMLMediaElement playing event and advancing currentTime",
     "testedCount": 300,
     "playableCount": 0,
