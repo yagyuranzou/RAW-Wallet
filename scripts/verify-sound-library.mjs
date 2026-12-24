@@ -5,7 +5,7 @@ const ROOT = "public/sound-libraries";
 const TZKT = "https://api.tzkt.io/v1";
 const MAX_TRACKS = 90;
 const MAX_TESTS = 300;
-const TIMEOUT_MS = 2500;
+const TIMEOUT_MS = 8000;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function fetchMainnetToken(track) {
@@ -35,17 +35,37 @@ async function fetchMainnetToken(track) {
 async function browserMediaTest(page, audioSources, coverSources) {
   return page.evaluate(async ({ audioSources, coverSources, timeoutMs }) => {
     const loadImage = async urls => {
-      for (const url of urls) {
-        const ok = await new Promise(resolve => {
+      if (!urls.length) return null;
+      return new Promise(resolve => {
+        let remaining = urls.length;
+        let settled = false;
+        const finish = value => {
+          if (settled) return;
+          settled = true;
+          resolve(value);
+        };
+        for (const url of urls) {
           const image = new Image();
-          const timer = setTimeout(() => resolve(false), timeoutMs);
-          image.onload = () => { clearTimeout(timer); resolve(image.naturalWidth > 0 && image.naturalHeight > 0); };
-          image.onerror = () => { clearTimeout(timer); resolve(false); };
+          const timer = setTimeout(() => {
+            remaining--;
+            if (remaining === 0) finish(null);
+          }, timeoutMs);
+          image.onload = () => {
+            clearTimeout(timer);
+            if (image.naturalWidth > 0 && image.naturalHeight > 0) finish(url);
+            else {
+              remaining--;
+              if (remaining === 0) finish(null);
+            }
+          };
+          image.onerror = () => {
+            clearTimeout(timer);
+            remaining--;
+            if (remaining === 0) finish(null);
+          };
           image.src = url;
-        });
-        if (ok) return url;
-      }
-      return null;
+        }
+      });
     };
 
     const playAudio = async urls => {
@@ -93,6 +113,7 @@ async function main() {
   const tracks = Array.isArray(candidates.tracks) ? candidates.tracks : [];
   const browser = await chromium.launch({ headless: true, args: ["--autoplay-policy=no-user-gesture-required", "--no-sandbox"] });
   const page = await browser.newPage();
+  await page.goto("https://yagyuranzou.github.io/RAW-Wallet/", { waitUntil: "domcontentloaded", timeout: 30000 });
   const verified = [];
   let rejected = 0;
 
@@ -119,8 +140,8 @@ async function main() {
         continue;
       }
 
-      const audioSources = track.audioSources?.length ? track.audioSources.slice(0, 2) : [track.audioUri];
-      const coverSources = track.coverSources?.length ? track.coverSources.slice(0, 2) : [track.coverUri || track.uploaderAvatarUri];
+      const audioSources = track.audioSources?.length ? track.audioSources.slice(0, 4) : [track.audioUri];
+      const coverSources = track.coverSources?.length ? track.coverSources.slice(0, 4) : [track.coverUri || track.uploaderAvatarUri];
       const media = await browserMediaTest(page, audioSources, coverSources);
       if (!media.ok) {
         track.verification = {
