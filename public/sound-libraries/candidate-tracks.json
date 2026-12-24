@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "kind": "raw-sound-library-candidate-tracks",
-  "generatedAt": "2026-12-23T19:05:25.209Z",
+  "generatedAt": "2026-12-24T06:15:45.610Z",
   "policy": "Candidates only. Never copy into PHANTOM ARRAY until mainnet provenance, metadata, cover, audio loading, and actual browser playback are verified.",
   "sourceCount": 9,
   "discoveryMode": "objkt_named_collections_plus_cross_marketplace_tzkt_fa2_metadata",
@@ -8610,6 +8610,48 @@
       }
     },
     {
+      "id": "KT1MBn2RULb5CTNTp9RTxu6Snur8EEpMewTg:92",
+      "contract": "KT1MBn2RULb5CTNTp9RTxu6Snur8EEpMewTg",
+      "tokenId": "92",
+      "title": "7TH STAR",
+      "artist": "tz1gYJb7Sy3Tu5XZ5tf8T2WrrKEBpDURjibt, TheAiCollective.art ",
+      "collection": "Tezos mainnet FA2 metadata",
+      "platform": "tezos",
+      "tokenUrl": "https://tzkt.io/KT1MBn2RULb5CTNTp9RTxu6Snur8EEpMewTg/tokens/92",
+      "audioUri": "ipfs://bafybeibbs7ghyoywfbzggkl3om3sipn44vvc6mrjrdm3f6rdf5u2qhyxsu",
+      "audioSources": [
+        "https://ipfs.io/ipfs/bafybeibbs7ghyoywfbzggkl3om3sipn44vvc6mrjrdm3f6rdf5u2qhyxsu",
+        "https://dweb.link/ipfs/bafybeibbs7ghyoywfbzggkl3om3sipn44vvc6mrjrdm3f6rdf5u2qhyxsu",
+        "https://gateway.pinata.cloud/ipfs/bafybeibbs7ghyoywfbzggkl3om3sipn44vvc6mrjrdm3f6rdf5u2qhyxsu",
+        "https://cloudflare-ipfs.com/ipfs/bafybeibbs7ghyoywfbzggkl3om3sipn44vvc6mrjrdm3f6rdf5u2qhyxsu"
+      ],
+      "coverUri": "ipfs://bafkreid6bfivfezfanjfohzkkehi3hz6xvkyjxxdzfaxt73bzkstexqwcm",
+      "uploaderAvatarUri": "",
+      "coverSources": [
+        "https://ipfs.io/ipfs/bafkreid6bfivfezfanjfohzkkehi3hz6xvkyjxxdzfaxt73bzkstexqwcm",
+        "https://dweb.link/ipfs/bafkreid6bfivfezfanjfohzkkehi3hz6xvkyjxxdzfaxt73bzkstexqwcm",
+        "https://gateway.pinata.cloud/ipfs/bafkreid6bfivfezfanjfohzkkehi3hz6xvkyjxxdzfaxt73bzkstexqwcm",
+        "https://cloudflare-ipfs.com/ipfs/bafkreid6bfivfezfanjfohzkkehi3hz6xvkyjxxdzfaxt73bzkstexqwcm",
+        "https://ipfs.io/ipfs/bafkreialm2n4rwe3xcwjbi2vaqxgmwrgrdcak75b2ta7wl7ky75rwpkdpu",
+        "https://dweb.link/ipfs/bafkreialm2n4rwe3xcwjbi2vaqxgmwrgrdcak75b2ta7wl7ky75rwpkdpu",
+        "https://gateway.pinata.cloud/ipfs/bafkreialm2n4rwe3xcwjbi2vaqxgmwrgrdcak75b2ta7wl7ky75rwpkdpu",
+        "https://cloudflare-ipfs.com/ipfs/bafkreialm2n4rwe3xcwjbi2vaqxgmwrgrdcak75b2ta7wl7ky75rwpkdpu"
+      ],
+      "sourcePoolId": "tezos_mainnet_fa2_metadata",
+      "discovery": {
+        "scannedAt": "2026-12-24T06:11:20.203Z",
+        "audioGatewayProbe": null,
+        "coverGatewayProbe": null
+      },
+      "verification": {
+        "status": "candidate",
+        "playbackConfirmed": false,
+        "note": "Mainnet token found, but browser image/audio playback test did not pass.",
+        "mainnetConfirmed": true,
+        "browserTest": "cover_not_loaded"
+      }
+    },
+    {
       "id": "KT1VSZ7rRFXYAR9L8L9HdZqGciFmCWYDJwE5:26",
       "contract": "KT1VSZ7rRFXYAR9L8L9HdZqGciFmCWYDJwE5",
       "tokenId": "26",
@@ -10034,48 +10076,6 @@
       "sourcePoolId": "tezos_mainnet_fa2_metadata",
       "discovery": {
         "scannedAt": "2026-12-23T15:16:04.061Z",
-        "audioGatewayProbe": null,
-        "coverGatewayProbe": null
-      },
-      "verification": {
-        "status": "candidate",
-        "playbackConfirmed": false,
-        "note": "Mainnet token found, but browser image/audio playback test did not pass.",
-        "mainnetConfirmed": true,
-        "browserTest": "cover_not_loaded"
-      }
-    },
-    {
-      "id": "KT1MBn2RULb5CTNTp9RTxu6Snur8EEpMewTg:88",
-      "contract": "KT1MBn2RULb5CTNTp9RTxu6Snur8EEpMewTg",
-      "tokenId": "88",
-      "title": "DEAR DIARY",
-      "artist": "tz1gYJb7Sy3Tu5XZ5tf8T2WrrKEBpDURjibt, TheAiCollective.art ",
-      "collection": "Tezos mainnet FA2 metadata",
-      "platform": "tezos",
-      "tokenUrl": "https://tzkt.io/KT1MBn2RULb5CTNTp9RTxu6Snur8EEpMewTg/tokens/88",
-      "audioUri": "ipfs://bafybeidfqxk2phnfr64h6l6oywmcm3ilwefmptakcvqhqh2ioj3zr6mikm",
-      "audioSources": [
-        "https://ipfs.io/ipfs/bafybeidfqxk2phnfr64h6l6oywmcm3ilwefmptakcvqhqh2ioj3zr6mikm",
-        "https://dweb.link/ipfs/bafybeidfqxk2phnfr64h6l6oywmcm3ilwefmptakcvqhqh2ioj3zr6mikm",
-        "https://gateway.pinata.cloud/ipfs/bafybeidfqxk2phnfr64h6l6oywmcm3ilwefmptakcvqhqh2ioj3zr6mikm",
-        "https://cloudflare-ipfs.com/ipfs/bafybeidfqxk2phnfr64h6l6oywmcm3ilwefmptakcvqhqh2ioj3zr6mikm"
-      ],
-      "coverUri": "ipfs://bafkreiekkem5p2ldb3zvd7eorzuwjezeau3vwmri6a42hqzndrr4gxamdy",
-      "uploaderAvatarUri": "",
-      "coverSources": [
-        "https://ipfs.io/ipfs/bafkreiekkem5p2ldb3zvd7eorzuwjezeau3vwmri6a42hqzndrr4gxamdy",
-        "https://dweb.link/ipfs/bafkreiekkem5p2ldb3zvd7eorzuwjezeau3vwmri6a42hqzndrr4gxamdy",
-        "https://gateway.pinata.cloud/ipfs/bafkreiekkem5p2ldb3zvd7eorzuwjezeau3vwmri6a42hqzndrr4gxamdy",
-        "https://cloudflare-ipfs.com/ipfs/bafkreiekkem5p2ldb3zvd7eorzuwjezeau3vwmri6a42hqzndrr4gxamdy",
-        "https://ipfs.io/ipfs/bafkreibnzzazffbyjhu3b3mt5xw3muaye5to5ja6pclb2bas5pcah7uyvy",
-        "https://dweb.link/ipfs/bafkreibnzzazffbyjhu3b3mt5xw3muaye5to5ja6pclb2bas5pcah7uyvy",
-        "https://gateway.pinata.cloud/ipfs/bafkreibnzzazffbyjhu3b3mt5xw3muaye5to5ja6pclb2bas5pcah7uyvy",
-        "https://cloudflare-ipfs.com/ipfs/bafkreibnzzazffbyjhu3b3mt5xw3muaye5to5ja6pclb2bas5pcah7uyvy"
-      ],
-      "sourcePoolId": "tezos_mainnet_fa2_metadata",
-      "discovery": {
-        "scannedAt": "2026-12-23T15:16:04.948Z",
         "audioGatewayProbe": null,
         "coverGatewayProbe": null
       },
@@ -14509,7 +14509,7 @@
     }
   ],
   "verificationRun": {
-    "verifiedAt": "2026-12-23T19:05:25.209Z",
+    "verifiedAt": "2026-12-24T06:15:45.610Z",
     "method": "TzKT mainnet FA2 provenance + Chromium image load + HTMLMediaElement playing event and advancing currentTime",
     "testedCount": 300,
     "playableCount": 0,
