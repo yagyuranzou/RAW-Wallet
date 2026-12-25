@@ -176,10 +176,9 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 .entry-panel .entry-copyright{margin:1px 0 0}
 
 
-/* Keep the ON-CHAIN PLAYER catalogue visible on the main dashboard. */
-.player-section.window-box:not(.window-expanded){max-height:none;overflow:visible;cursor:default}
 
 
-/* Explicitly render TRACK INDEX in the normal dashboard view, not only expanded player mode. */
-.app-shell .dashboard .player-section.window-box:not(.window-expanded) { height:auto; min-height:0; max-height:initial; overflow:visible; }
-.app-shell .dashboard .player-section.window-box:not(.window-expanded) > .library-tracklist { display:block; visibility:visible; position:relative; }
+
+/* TRACK INDEX is available only when the ON-CHAIN PLAYER window is expanded. */
+.player-section .track-index-section{display:none}
+.player-section.window-expanded .track-index-section{display:block}
