@@ -157,11 +157,17 @@ export default function App() {
   const [libraryTracks, setLibraryTracks] = useState([]);
   const [libraryLoading, setLibraryLoading] = useState(true);
   const [failedLibraryTrackIds, setFailedLibraryTrackIds] = useState([]);
+  const [trackListQuery, setTrackListQuery] = useState("");
   const [audioRef] = useState(() => ({ current: null }));
 
   const soundTokens = useMemo(() => tokens.filter(t => isSound(metadataOf(t))), [tokens]);
   const otherTokens = useMemo(() => tokens.filter(t => !isSound(metadataOf(t))), [tokens]);
   const activeLibrary = useMemo(() => playlistIndex?.libraries?.find(x => x.id === activeLibraryId) || null, [playlistIndex, activeLibraryId]);
+  const visibleLibraryTracks = useMemo(() => {
+    const q = trackListQuery.trim().toLowerCase();
+    if (!q) return libraryTracks;
+    return libraryTracks.filter(t => [t.title, t.artist, t.platform, t.collection, t.contract, t.tokenId].some(v => String(v || "").toLowerCase().includes(q)));
+  }, [libraryTracks, trackListQuery]);
 
   useEffect(() => {
     let alive = true;
@@ -300,6 +306,18 @@ export default function App() {
     });
     else audio.pause();
   }, [currentTrack, playing, sourceIndex, audioRef]);
+  const playLibraryTrack = useCallback((item) => {
+    setError(""); setNotice(""); setPlaying(false); setPlayerStatus("LOADING");
+    setPlaybackPosition(0); setTrackDuration(0); setSourceIndex(0);
+    if (audioRef.current) { audioRef.current.pause(); audioRef.current.removeAttribute("src"); audioRef.current.load(); }
+    const isDemo = activeLibrary?.mode === "browser-synth" && item.demo === true;
+    const sources = isDemo ? [demoWavDataUri(item)] : (item.audioSources?.length ? item.audioSources : gatewayUrls(item.audioUri));
+    const coverSources = isDemo ? [demoCoverDataUri(item)] : (item.coverSources?.length ? item.coverSources : gatewayUrls(item.coverUri || item.uploaderAvatarUri));
+    if (!sources.length) { setPlayerStatus("ERROR"); setError("This track has no playable audio source."); return; }
+    const artist = item.artist || "UNKNOWN ARTIST";
+    const track = { ...item, demo: isDemo, id: item.id || (item.contract + ":" + item.tokenId), tokenId: item.tokenId, meta: { name: item.title, artist, creators: artist }, src: sources[0], sources, coverSources };
+    setCurrentTrack(track); setPlaying(true); setNotice((activeLibrary?.name || "SOUND LIBRARY") + " · " + (item.title || "Untitled"));
+  }, [activeLibrary]);
   const nextTrack = () => { chooseRandomTrack(); };
   const sendTransaction = async (e) => {
     e.preventDefault(); setError(""); setNotice("");
