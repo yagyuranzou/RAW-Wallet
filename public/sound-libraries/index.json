@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "raw-sound-library-index",
-  "defaultLibraryId": "demo_lib_001",
+  "defaultLibraryId": "sound_lib_001",
   "playbackPolicy": "verified-only",
   "libraries": [
     {
