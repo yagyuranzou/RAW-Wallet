@@ -401,8 +401,7 @@ export default function App() {
             setPlaying(false); setPlayerStatus("RETRYING");
             setTimeout(() => chooseRandomTrack(), 0);
           }
-        }} /></section>
-
+        }} />
       <section className="track-index-section">
       <section className="library-tracklist" aria-label="Current sound library track index">
               <div className="library-tracklist-head">
@@ -427,6 +426,8 @@ export default function App() {
               </div>
             </section>
             </section>
+      </section>
+
       <footer className="data-credit">DATA PROVIDED BY <a href="https://tzkt.io/" target="_blank" rel="noreferrer">TZKT API</a> · TEZOS MAINNET</footer>
       <section className="play-section">
         <div className="play-heading"><div><p className="eyebrow">UNFILTERED / ARCADE & EXPERIMENTS</p><h2>PLAY</h2></div><span>INDEPENDENT INTERACTIVE PROJECTS</span></div>
