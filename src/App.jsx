@@ -318,7 +318,20 @@ export default function App() {
     const track = { ...item, demo: isDemo, id: item.id || (item.contract + ":" + item.tokenId), tokenId: item.tokenId, meta: { name: item.title, artist, creators: artist }, src: sources[0], sources, coverSources };
     setCurrentTrack(track); setPlaying(true); setNotice((activeLibrary?.name || "SOUND LIBRARY") + " · " + (item.title || "Untitled"));
   }, [activeLibrary]);
-  const nextTrack = () => { chooseRandomTrack(); };
+  const nextTrack = () => {
+    if (!libraryTracks.length) return;
+    const currentId = currentTrack?.id || (currentTrack?.contract + ":" + currentTrack?.tokenId);
+    const currentIndex = libraryTracks.findIndex(t => String(t.id || (t.contract + ":" + t.tokenId)) === String(currentId));
+    const next = libraryTracks[(currentIndex + 1 + libraryTracks.length) % libraryTracks.length];
+    if (next) playLibraryTrack(next);
+  };
+  const previousTrack = () => {
+    if (!libraryTracks.length) return;
+    const currentId = currentTrack?.id || (currentTrack?.contract + ":" + currentTrack?.tokenId);
+    const currentIndex = libraryTracks.findIndex(t => String(t.id || (t.contract + ":" + t.tokenId)) === String(currentId));
+    const previous = libraryTracks[(currentIndex - 1 + libraryTracks.length) % libraryTracks.length];
+    if (previous) playLibraryTrack(previous);
+  };
   const sendTransaction = async (e) => {
     e.preventDefault(); setError(""); setNotice("");
     if (!account) return setError("Connect a wallet first.");
@@ -371,8 +384,27 @@ export default function App() {
       <aside className="visual-column"><div className="visual-screen game-screen"><iframe src={`${import.meta.env.BASE_URL}tezos-man.html`} title="TEZOS MAN — playable Tezos arcade game" allow="autoplay; fullscreen" loading="eager"/></div><div className="account-strip"><span>CONNECTED</span><b>{short(account.address)}</b><button onClick={() => refreshWallet(account.address)} title="Refresh"><RefreshCw size={14}/></button></div><div className="delegation"><label>DELEGATION</label><b>{delegation ? short(delegation.address || delegation) : "NOT DELEGATED"}</b></div></aside>
       <section className={`player-section window-box ${expandedWindow === "player" ? "window-expanded" : ""}`} onClick={e => { if (!e.target.closest("button,a,select,input")) setExpandedWindow("player"); }}><div className="player-head"><div className="player-library-heading"><h2>ON-CHAIN PLAYER</h2><small className={activeLibrary?.mode === "browser-synth" ? "demo-subtitle" : ""}>{activeLibrary?.mode === "browser-synth" ? `demo · ${(activeLibrary?.name || "sound library").toLowerCase()} · ${libraryLoading ? "loading…" : `${libraryTracks.length} synthetic test tracks`}` : <>{activeLibrary?.name || "SOUND LIBRARY"} · {libraryLoading ? "LOADING INDEX…" : `${libraryTracks.length} VERIFIED TRACKS`}</>}</small></div><div className="player-library-actions"><select aria-label="Sound Library playlist" className="library-select" value={activeLibraryId} onChange={e => setActiveLibraryId(e.target.value)}>{(playlistIndex?.libraries || []).map(lib => <option key={lib.id} value={lib.id}>{lib.name}</option>)}</select><button className="text-button" onClick={() => chooseRandomTrack()} disabled={libraryLoading || !libraryTracks.length}><Shuffle size={14}/> RANDOM SOUND</button></div></div><div className="player">
         <div className="track-cover">{currentTrack?.coverSources?.length ? <img src={currentTrack.coverSources[0]} data-sources={JSON.stringify(currentTrack.coverSources)} data-index="0" alt="" loading="eager" fetchPriority="high" onError={e=>{const img=e.currentTarget;const sources=JSON.parse(img.dataset.sources||"[]");const next=Number(img.dataset.index||0)+1;if(next<sources.length){img.dataset.index=String(next);img.src=sources[next];}else{const parent=img.parentElement;img.remove();parent?.classList.add("cover-missing");}}}/> : <Music2/>}</div><div className="track-info"><b>{currentTrack?.meta?.name || "NO TRACK SELECTED"}</b><small>{currentTrack ? `${(currentTrack.meta?.creators || currentTrack.meta?.artist || currentTrack.meta?.author || ["UNKNOWN ARTIST"]).toString().replaceAll(",", " / ")} · ${currentTrack.demo ? "SYNTHETIC DEMO" : `${short(currentTrack.contract)} · TOKEN ${currentTrack.tokenId ?? currentTrack.token?.tokenId ?? "—"}`}` : "Select a Sound Library"}</small><div className="audio-progress"><span>{Math.floor(playbackPosition/60).toString().padStart(2,"0")}:{Math.floor(playbackPosition%60).toString().padStart(2,"0")}</span><input aria-label="Playback position" type="range" min="0" max={trackDuration || 0} step="0.1" value={Math.min(playbackPosition,trackDuration || 0)} disabled={!trackDuration} onChange={e=>{const next=Number(e.target.value);setPlaybackPosition(next);if(audioRef.current)audioRef.current.currentTime=next;}}/><span>{Math.floor(trackDuration/60).toString().padStart(2,"0")}:{Math.floor(trackDuration%60).toString().padStart(2,"0")}</span></div></div>
-        <div className="player-controls"><button onClick={nextTrack} title="Previous"><SkipBack/></button><button className="play-button" onClick={() => currentTrack ? setPlaying(!playing) : chooseRandomTrack()} title={playing ? "Pause" : "Play"}>{playing ? <Pause/> : <Play/>}</button><button onClick={nextTrack} title="Next"><SkipForward/></button></div><span className={`player-state status-${playerStatus.toLowerCase()}`}>{playerStatus}</span>
-      </div><audio preload="metadata" ref={el => { audioRef.current = el; }}
+        <div className="player-controls"><button onClick={previousTrack} title="Previous track"><SkipBack/></button><button className="play-button" onClick={() => currentTrack ? setPlaying(!playing) : chooseRandomTrack()} title={playing ? "Pause" : "Play"}>{playing ? <Pause/> : <Play/>}</button><button onClick={nextTrack} title="Next"><SkipForward/></button></div><span className={`player-state status-${playerStatus.toLowerCase()}`}>{playerStatus}</span>
+      </div>
+      <section className="library-tracklist" aria-label="Current sound library track index">
+        <div className="library-tracklist-head">
+          <div><b>TRACK INDEX</b><small>{activeLibrary?.name || "SOUND LIBRARY"} · {libraryLoading ? "INDEXING…" : `${libraryTracks.length} VERIFIED TRACKS`}</small></div>
+          <input className="tracklist-search" type="search" value={trackListQuery} onChange={e=>setTrackListQuery(e.target.value)} placeholder="SEARCH TITLE / ARTIST / PLATFORM / TOKEN ID" aria-label="Search tracks"/>
+        </div>
+        <div className="library-tracklist-rows">
+          {libraryLoading ? <div className="tracklist-empty">LOADING INDEX…</div> : visibleLibraryTracks.length ? visibleLibraryTracks.map((item,i)=>{
+            const itemId=String(item.id || (item.contract + ":" + item.tokenId));
+            const isCurrent=String(currentTrack?.id || (currentTrack?.contract + ":" + currentTrack?.tokenId))===itemId;
+            return <button key={itemId} className={`library-track-row ${isCurrent ? "is-current" : ""}`} onClick={()=>playLibraryTrack(item)} aria-current={isCurrent ? "true" : undefined}>
+              <span className="tracklist-number">{String(libraryTracks.indexOf(item)+1).padStart(2,"0")}</span>
+              <span className="tracklist-title"><b>{item.title || "UNTITLED SIGNAL"}</b><small>{item.artist || "UNKNOWN ARTIST"} · {item.collection || item.platform || "TEZOS"}</small></span>
+              <span className="tracklist-source">{String(item.platform || "TEZOS").toUpperCase()} · #{item.tokenId || "—"}</span>
+              <span className="tracklist-play">{isCurrent && playing ? <Pause size={14}/> : <Play size={14}/>}</span>
+            </button>;
+          }) : <div className="tracklist-empty">{trackListQuery ? "NO MATCHING TRACKS" : "NO VERIFIED TRACKS IN THIS LIBRARY"}</div>}
+        </div>
+      </section>
+      <audio preload="metadata" ref={el => { audioRef.current = el; }}
         onLoadedMetadata={e=>setTrackDuration(Number.isFinite(e.currentTarget.duration)?e.currentTarget.duration:0)}
         onCanPlay={()=>setPlayerStatus("READY")}
         onTimeUpdate={e=>setPlaybackPosition(e.currentTarget.currentTime||0)}
