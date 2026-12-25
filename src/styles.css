@@ -174,3 +174,7 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 .entry-panel .wallet-supported{margin-top:28px;gap:2px}
 .entry-panel .fine{margin:22px 0 0}
 .entry-panel .entry-copyright{margin:1px 0 0}
+
+
+/* Keep the ON-CHAIN PLAYER catalogue visible on the main dashboard. */
+.player-section.window-box:not(.window-expanded){max-height:none;overflow:visible;cursor:default}
