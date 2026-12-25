@@ -397,6 +397,10 @@ export default function App() {
             const isCurrent=String(currentTrack?.id || (currentTrack?.contract + ":" + currentTrack?.tokenId))===itemId;
             return <button key={itemId} className={`library-track-row ${isCurrent ? "is-current" : ""}`} onClick={()=>isCurrent ? setPlaying(value=>!value) : playLibraryTrack(item)} aria-current={isCurrent ? "true" : undefined}>
               <span className="tracklist-number">{String(libraryTracks.indexOf(item)+1).padStart(2,"0")}</span>
+              <span className="tracklist-thumb" aria-hidden="true">
+                <Music2 size={16}/>
+                {item.coverSources?.length ? <img src={item.coverSources[0]} data-sources={JSON.stringify(item.coverSources)} data-index="0" alt="" loading={i < 12 ? "eager" : "lazy"} onError={e=>{const img=e.currentTarget;const sources=JSON.parse(img.dataset.sources||"[]");const next=Number(img.dataset.index||0)+1;if(next<sources.length){img.dataset.index=String(next);img.src=sources[next];}else{img.remove();}}}/> : null}
+              </span>
               <span className="tracklist-title"><b>{item.title || "UNTITLED SIGNAL"}</b><small>{item.artist || "UNKNOWN ARTIST"} · {item.collection || item.platform || "TEZOS"}</small></span>
               <span className="tracklist-source">{String(item.platform || "TEZOS").toUpperCase()} · #{item.tokenId || "—"}</span>
               <span className="tracklist-play">{isCurrent && playing ? <Pause size={14}/> : <Play size={14}/>}</span>
