@@ -168,3 +168,9 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 .tracklist-play{display:grid;place-items:center;color:#91b83f}
 .tracklist-empty{padding:24px;text-align:center;color:#92948b;font:10px 'Press Start 2P'}
 @media(max-width:620px){.library-tracklist-head{align-items:stretch;flex-direction:column}.tracklist-search{width:100%}.library-track-row{grid-template-columns:26px 36px minmax(0,1fr) 24px;gap:8px;padding:10px}.tracklist-thumb{width:36px;height:36px}.tracklist-source{display:none}.library-tracklist-rows{max-height:320px}}
+
+
+/* Login page spacing refinements: preserve the existing composition. */
+.entry-panel .wallet-supported{margin-top:28px;gap:2px}
+.entry-panel .fine{margin:22px 0 0}
+.entry-panel .entry-copyright{margin:3px 0 0}
