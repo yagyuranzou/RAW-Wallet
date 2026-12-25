@@ -155,7 +155,9 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 .tracklist-search{width:min(360px,52%);background:#1a1b1d;border:1px solid #4a4b50;border-radius:6px;padding:9px 11px;color:#e0e0d9;font:11px 'Roboto Condensed',Arial,sans-serif;outline:none}
 .tracklist-search:focus{border-color:#91b83f}
 .library-tracklist-rows{max-height:360px;overflow:auto;overscroll-behavior:contain}
-.library-track-row{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) minmax(120px,auto) 28px;align-items:center;gap:12px;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid #ffffff0b;background:transparent;color:#d5d5d0}
+.library-track-row{width:100%;display:grid;grid-template-columns:36px 40px minmax(0,1fr) minmax(120px,auto) 28px;align-items:center;gap:12px;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid #ffffff0b;background:transparent;color:#d5d5d0}
+.tracklist-thumb{width:40px;height:40px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid #ffffff18;background:#171a17;color:#8e9187;flex:none}
+.tracklist-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .library-track-row:hover{background:#303236}
 .library-track-row.is-current{background:#303629;box-shadow:inset 3px 0 #91b83f}
 .tracklist-number{font:11px monospace;color:#8e9187;text-align:center}
@@ -165,4 +167,4 @@ a.play-card:hover{border-color:#91b83f;transform:translateY(-2px)}
 .tracklist-source{font:10px monospace;color:#9ab85a;white-space:nowrap}
 .tracklist-play{display:grid;place-items:center;color:#91b83f}
 .tracklist-empty{padding:24px;text-align:center;color:#92948b;font:10px 'Press Start 2P'}
-@media(max-width:620px){.library-tracklist-head{align-items:stretch;flex-direction:column}.tracklist-search{width:100%}.library-track-row{grid-template-columns:26px minmax(0,1fr) 24px;gap:8px;padding:10px}.tracklist-source{display:none}.library-tracklist-rows{max-height:320px}}
+@media(max-width:620px){.library-tracklist-head{align-items:stretch;flex-direction:column}.tracklist-search{width:100%}.library-track-row{grid-template-columns:26px 36px minmax(0,1fr) 24px;gap:8px;padding:10px}.tracklist-thumb{width:36px;height:36px}.tracklist-source{display:none}.library-tracklist-rows{max-height:320px}}
