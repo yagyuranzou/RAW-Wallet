@@ -395,7 +395,7 @@ export default function App() {
           {libraryLoading ? <div className="tracklist-empty">LOADING INDEX…</div> : visibleLibraryTracks.length ? visibleLibraryTracks.map((item,i)=>{
             const itemId=String(item.id || (item.contract + ":" + item.tokenId));
             const isCurrent=String(currentTrack?.id || (currentTrack?.contract + ":" + currentTrack?.tokenId))===itemId;
-            return <button key={itemId} className={`library-track-row ${isCurrent ? "is-current" : ""}`} onClick={()=>playLibraryTrack(item)} aria-current={isCurrent ? "true" : undefined}>
+            return <button key={itemId} className={`library-track-row ${isCurrent ? "is-current" : ""}`} onClick={()=>isCurrent ? setPlaying(value=>!value) : playLibraryTrack(item)} aria-current={isCurrent ? "true" : undefined}>
               <span className="tracklist-number">{String(libraryTracks.indexOf(item)+1).padStart(2,"0")}</span>
               <span className="tracklist-title"><b>{item.title || "UNTITLED SIGNAL"}</b><small>{item.artist || "UNKNOWN ARTIST"} · {item.collection || item.platform || "TEZOS"}</small></span>
               <span className="tracklist-source">{String(item.platform || "TEZOS").toUpperCase()} · #{item.tokenId || "—"}</span>
