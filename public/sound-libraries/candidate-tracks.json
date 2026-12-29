@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
   "kind": "raw-sound-library-candidate-tracks",
-  "generatedAt": "2026-12-29T07:35:34.215Z",
+  "generatedAt": "2026-12-29T20:22:34.715Z",
   "policy": "Candidates only. Never copy into PHANTOM ARRAY until mainnet provenance, metadata, cover, audio loading, and actual browser playback are verified.",
   "sourceCount": 9,
   "discoveryMode": "objkt_named_collections_plus_cross_marketplace_tzkt_fa2_metadata",
   "network": "tezos-mainnet",
   "maxTracksPerArtist": 3,
-  "artistCount": 251,
+  "artistCount": 252,
   "scannedTokenCount": 18455,
-  "candidateCount": 357,
+  "candidateCount": 358,
   "newlyFoundCount": 1567,
   "sourceErrors": [],
   "tracks": [
@@ -55,7 +55,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:14:57.349Z",
+        "verifiedAt": "2026-12-29T20:02:57.150Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmWXe6JTDPRg1yfcLorvxnxDuiWkt21UzVTTEBAhGRGUeJ",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmU9M7EKigfhGDFKrcVAUab73Q9uK2N7v2QuKu7XEPnM4K",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -103,7 +103,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:15:07.632Z",
+        "verifiedAt": "2026-12-29T20:03:09.657Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmcHfCTYzE7NzEiaKhQ21P1nirnhfLTHWhb8km8ZcpsfZp",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmfQVASK6p8Ez6wysjFoqCkBMfD21jYAWq8HCrmGqVWtQa",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -144,18 +144,17 @@
         "coverGatewayProbe": null
       },
       "verification": {
-        "status": "candidate",
-        "playbackConfirmed": false,
+        "status": "playable",
+        "playbackConfirmed": true,
         "mainnetConfirmed": true,
         "metadataConfirmed": true,
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-28T22:34:01.129Z",
+        "verifiedAt": "2026-12-29T20:03:19.152Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmT91mE51NRbJMzW597apEoAAtyouyEXK7jiRnpLaomdRy",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/Qmey4extcTftcG4X2iCMb31WEm87eKPFrtVRMX2rwhvDv6",
-        "note": "Mainnet token found, but browser image/audio playback test did not pass.",
-        "browserTest": "audio_playback_not_confirmed"
+        "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
       }
     },
     {
@@ -200,7 +199,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:15:34.465Z",
+        "verifiedAt": "2026-12-29T20:03:29.724Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmQG2NzNfbC1gJFYKq1c3jqSenJTnjv9qgJzUEegEov2ZV",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/Qmf3GwoGmvtc4resKJHb7uEJgZsVkqio2KhkTxv8Y7aHFw",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -248,7 +247,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:15:43.905Z",
+        "verifiedAt": "2026-12-29T20:03:40.786Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmP87STZqsEHoLjn4R6H2RWhk4NG3V3qSkEUqTRpJMFDmu",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmXeefLp3y3Nj4SAv17Fm8hx6wMiXMjSyAZLnuvjAxm6km",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -296,7 +295,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:15:58.456Z",
+        "verifiedAt": "2026-12-29T20:03:52.570Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/Qmeqf9uNm8s3oprbV4YQnFtQZDKGSf3iz4pz9L38mBNCbB",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/Qmdsii2vjP5ioPmbmw7HzUX2QeUsM3MQrkNnsNd7pD4Es8",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -344,7 +343,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:16:12.846Z",
+        "verifiedAt": "2026-12-29T20:04:01.825Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmX8cRC2fWhRaoeYGArKM8FkoCtnj5qbr38rtX8rFseTKL",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmZZuWunaRnRATxSmBRgew4ko34oi19wkrks7NWQryjzZC",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -392,7 +391,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:16:23.288Z",
+        "verifiedAt": "2026-12-29T20:04:15.438Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmS6Xkfcuow8XsGjNt1tS37taM7SdsCgUGPPTeaydCWGoj",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/Qme4Ne9VuCCKKdQgk3z3HAiRdknz7WUxkMyAUDwzJwp6h8",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -440,7 +439,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:16:36.232Z",
+        "verifiedAt": "2026-12-29T20:04:29.242Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmcG1F6fV4RaDTuoCRV1uWHbeLzihS5f8PMJkTHbn8k4c1",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmZm211t4DWdoRfSP7t12buM3ci3zXW6XhLtbjTgvT4cGW",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -488,7 +487,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:16:49.542Z",
+        "verifiedAt": "2026-12-29T20:04:40.554Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/Qmd4ThxMEzKRJzBFbszdZWBucUxD15xjH39ytrm2ZuBuEU",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmTK1QJnDWoMqgFtpkXUr2WoP2QvTqysZGvKJS9WKaG3XN",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -536,7 +535,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:16:55.854Z",
+        "verifiedAt": "2026-12-29T20:04:45.287Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmeTog3KmwimeVTop3MPa8DvLhZBCsKUcYymDRqbC611HU",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmTK1QJnDWoMqgFtpkXUr2WoP2QvTqysZGvKJS9WKaG3XN",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -584,7 +583,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:17:04.655Z",
+        "verifiedAt": "2026-12-29T20:04:59.367Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmUnNTRf9Fa7EBtQqLxFdGKZN2Q5CGuNycSWfsjLr43oMW",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmfCoBdSw4sd8EYqqGsUANPswrmoq4JimAbfTRkJzYBfje",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -632,7 +631,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:17:12.798Z",
+        "verifiedAt": "2026-12-29T20:05:05.035Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmcG1F6fV4RaDTuoCRV1uWHbeLzihS5f8PMJkTHbn8k4c1",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmPuFtekx4a5uPHdCaEZTYDJSDZr39WWEMR9fNV9tAFjmG",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -680,7 +679,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:17:23.978Z",
+        "verifiedAt": "2026-12-29T20:05:16.939Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmUxN5a4prbfiZad1meiY4nwdtXtjp9vRjJHUmJsbJx7r2",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmT8CBk4J3bCnpqDNimmvvFyS6Nihi56wwaaDM9e1LLiP2",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -777,7 +776,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:17:49.574Z",
+        "verifiedAt": "2026-12-29T20:05:37.699Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmSfkH9aqY24m71dxoiELqtd484QcyNhJp3LKTauKCeQXs",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmVxdanCquqasZCv3U9p1fYBui3fPVgqMWVGNchCYvgzm5",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -825,7 +824,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:18:00.781Z",
+        "verifiedAt": "2026-12-29T20:05:48.208Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmQ2pzFBGH3uCCNUPmLMxfutT5cQXB2dumsTjFH4bCpND3",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmTy6ikimBBKGuMsK8PW8ybMUVitSjDvzKExdgZSrBkpxK",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -873,7 +872,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:18:13.467Z",
+        "verifiedAt": "2026-12-29T20:06:01.714Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmdsLqBkGKjFscERnh3PhXiPphbehu2BCGbgCrK9fuAThs",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmQKZ8LMiJ4NuSYfnfzR7KX2Lzu4qi7SmWi4CtzfQNa5mM",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -921,7 +920,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:18:25.449Z",
+        "verifiedAt": "2026-12-29T20:06:14.686Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmUYrSPC7qfhVBAMUxP3ec9tbjMHZSiV2oDHRSszh8sDrs",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/Qme1rCsc89AGEVFTmFnfzDsm9TT5vuX9GCg7dJPnddML5c",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -969,7 +968,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:18:36.725Z",
+        "verifiedAt": "2026-12-29T20:06:25.002Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmRNkczPy12VrS86JDfVnkpQEZGkmWhVBbxa2XLnxmJB9a",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmXxeXeaqTZXzsfbmbyM8weAsyh9iev7SPQ6z1i41PtCAJ",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1017,7 +1016,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:18:51.506Z",
+        "verifiedAt": "2026-12-29T20:06:35.268Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmSYnLo5EKV3PnpZWSVGx9JJEFX7bdf6bcz6yU8tAE1J3H",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmX6XEZWQGK7ektRQECg8NC1y8FCnorsMyC35ynHnXvG29",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1065,7 +1064,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:19:05.307Z",
+        "verifiedAt": "2026-12-29T20:06:45.726Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmQiF6NADR8bx9RFvNa7NkPCD8q6TxyytrVrhSSen1Twkm",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmPFqBTcNUDDMbQdLh3M3eoi3u2BeUgcDTpj6FSQTQagAh",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1113,7 +1112,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:19:16.095Z",
+        "verifiedAt": "2026-12-29T20:06:58.055Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmTa1kXFDnGR6LvkqsoyWz55djqYSuDwmQH5ysqzemhuNB",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmaC1nJMtVi8WpSMDmqsMy8dDzKaCCLiKA76a2LVuRvj5a",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1248,7 +1247,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:19:51.099Z",
+        "verifiedAt": "2026-12-29T20:07:34.522Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmXV7U8jTS5gfY3dHEv4DREBVJuwrjUQZrcXFzrtVMC4JD",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmS3jDfrQtHvSz7GXdD8iHhiPbkPm63Y3kcgpCgHp5oWHT",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1296,7 +1295,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:20:04.015Z",
+        "verifiedAt": "2026-12-29T20:07:43.899Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmVuPX41661w9JiS6GPyjY22z2QFButhBx9M4Fc8DGBGRY",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmddhCFhJTiBCZuK8mApNeb6T9MgDtKuEwXLTEMTpMGCK9",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1393,7 +1392,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:20:30.155Z",
+        "verifiedAt": "2026-12-29T20:08:06.363Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmXb4QnQvJUQsBY9e54ZrTrDfQhTqabuhn7DAjQr2x8vuW",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmYtN9AY4ekY6K5Loq1Pvbcv4CuP1M5aoNierj9p6DL9vW",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1437,7 +1436,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:20:39.382Z",
+        "verifiedAt": "2026-12-29T20:08:17.490Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmV5RNxBqA7SBRSbWr4jwLVrXFysZhBeV77FRZksnBdCVG",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmeAVNeMpEGGUvCPMxxNv8yq65cD2ja77co4rW2KYHxoEZ",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1534,7 +1533,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:21:04.388Z",
+        "verifiedAt": "2026-12-29T20:08:44.372Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/Qmd3H1UXhZ6gciJB5qmSyY2wkiLXn5QcG15ScEMb9c2SYG",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmeaKy2fgwBq1QmfQfDw49teSdZ5ikTQenRpAgXBNUtW5x",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1582,7 +1581,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:21:17.786Z",
+        "verifiedAt": "2026-12-29T20:08:57.541Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmXkgduhEYdqKxaFgcSBnKSAteQghFEJdP9bi6idFBdMHz",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmWfTsPdazTfUU8WzRwgMFEQMeaVLS82r2EGeGdkyUT5WS",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1630,7 +1629,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:21:31.096Z",
+        "verifiedAt": "2026-12-29T20:09:08.816Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/Qmbpu7GVQhjzvpZWSw4NxUvMmUBZMqhcyGPmQb1BdfxnkC",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmQnC3crVFSN6Gvj88hsh7UaztuLDuML2BJ6oq5VtxPLcy",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1678,7 +1677,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:21:42.536Z",
+        "verifiedAt": "2026-12-29T20:09:20.635Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmazrFhC3mxyh3qThRAsKVeFrzbZj3yYcYqYpyV88UnxoX",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmTsDqKDjxbbhaScaak5YQi2F7znucSbFiQS8qwMPX7pBB",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1726,7 +1725,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:21:54.412Z",
+        "verifiedAt": "2026-12-29T20:09:32.122Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmPQosYssnDzgp3sLc5WPgk9nhGEfEfo3UcEUuzPbBy4RX",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmcBYnL2YXSZEEG28HBoKj8jRGF4CXgChCkbMrAYdDGvsx",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1774,7 +1773,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:22:04.264Z",
+        "verifiedAt": "2026-12-29T20:09:41.730Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmWaJzFhACAf4dpuyA87AC8CeY1Qfe5huXkfLXVe68aSAC",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmdvAsd1FQpsYsLSQhYsfmjQikBrW26knsoYpPf5F3cQPv",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1822,7 +1821,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:22:19.532Z",
+        "verifiedAt": "2026-12-29T20:09:55.232Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmZrmVoVe99TKtQqi685BzrZBVUg1cxZ4GbpVmoWWGZ3Ld",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmPCcC1sSBy6igsiNDGeS4AdJgfRoeykKQbVFWazKTj7nE",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1870,7 +1869,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:22:31.076Z",
+        "verifiedAt": "2026-12-29T20:10:04.947Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmSF7UhQBEJwLcAogpivirLCzmC7x3pze1AaheHipnF7MG",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmNdrkrPER6K5iSftief5vyKzPsjpLiP1kny9WnykhsnKN",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1918,7 +1917,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:22:44.073Z",
+        "verifiedAt": "2026-12-29T20:10:17.299Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmWtMhSUxgP8Q5p5F5U9R7BbxD4HdbfZXA3VdwNufd3mrQ",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmQ9QBaTKb2EaAeBvoBVrsZzZWKtAeGsRGMHJ9UypUbZ2x",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -1966,7 +1965,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:22:57.335Z",
+        "verifiedAt": "2026-12-29T20:10:27.737Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmWjZGASMaadE7b7hupYEgxgchweWNFEBFjShB47xiRbMG",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmNgZpUcQWP7Pux4b8qiBwJUqtTKpbtiQJGCmZHkqajFPk",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2014,7 +2013,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:23:08.971Z",
+        "verifiedAt": "2026-12-29T20:10:38.824Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmNZJtVpa5s5rhCyaXnJkk8R7aUxvzn9Qj14kecu3DghpJ",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmbHtXNzX74xqikc7wM1vQwVtGmXaX1tyx4vPiNVKZbQNb",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2104,7 +2103,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:23:33.628Z",
+        "verifiedAt": "2026-12-29T20:11:05.603Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmQh4gagakrVzZ3aRPQ1pfXuMWZKSQerUGUim5rRvLoyNo",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/Qmb6N4K1hRbzxrcUbnMoVoWqEtQmKX7vNZr6WcTqQz1wFr",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2152,7 +2151,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:23:44.769Z",
+        "verifiedAt": "2026-12-29T20:11:18.797Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmSQdRM2BJhEttjkJk5yRF7kqBvJJKcSnCQNRr98wdhAFE",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmbErNgpxkLnd2xZH5G3wpuQv5CLXJhtaqxzMZzRCqaHy6",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2200,7 +2199,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:23:56.258Z",
+        "verifiedAt": "2026-12-29T20:11:30.946Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmefodfMKkbecFGRU3dzkaLEBMWDq8uQ6Zr9Pqg41oDCgQ",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmadyEyyHR3NEdhu3dfur9zFELMi6jCu5ubz3DPoi1Jp3U",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2290,7 +2289,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:24:20.535Z",
+        "verifiedAt": "2026-12-29T20:11:57.321Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmZrqy3szRo7rfENP7nTSgsHsNQZLFUHjgxrMRxvkJ5DgZ",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmaZf25zprbqVESQMUkbSPxqyQ4i8rZBf8kK7B9kVBDcyb",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2338,7 +2337,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:24:31.028Z",
+        "verifiedAt": "2026-12-29T20:12:09.026Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmPEcYPDDKC1r16kFTMGexLYZ76JBtsU2xk5hC3DnKfzes",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmbHsPDp9EzFu67ZGGNNA2vZEX7MZ2QaosB1WcvpWhtFx6",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2386,7 +2385,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:24:43.152Z",
+        "verifiedAt": "2026-12-29T20:12:18.755Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmQD9dSvGWy2TRLhRc8ygqyNcLnSKoqh9cnAJF3ABRQ25f",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmZLpvTjPieMcD4H1s13AV73T1f9cLg8Gcm43zDCJByv8f",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2434,7 +2433,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:24:56.700Z",
+        "verifiedAt": "2026-12-29T20:12:29.415Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmSgn2QsaDQNsehb81Py1dRe2ew6vy6MAZgvNbcKXCo8LC",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmQhqynX8q925jdFh86kWFp1cnz8XQRRKHC4cwUNZ6emFH",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2482,7 +2481,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:25:06.698Z",
+        "verifiedAt": "2026-12-29T20:12:42.844Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmX7ieBEci8AnTfeRu4gsSHZEs8Uhgg77tHer7nEC2K133",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmRwc2BdBpcWauF5aedUmwrpwa8CDnktw8co2CUhtDpTMC",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2530,7 +2529,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:25:17.644Z",
+        "verifiedAt": "2026-12-29T20:12:54.076Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmTVSWz5MTybwAXREJLJgTRX9Cw8Y5SGYvZP8mnsj3H5K6",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/Qma1qeaZYiCxQZHpjKeFhpn37bY6MqT48wb8ujPqhfhdMv",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2578,7 +2577,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:25:29.434Z",
+        "verifiedAt": "2026-12-29T20:13:03.223Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmYnMsGT6jtQhMynLcNuuig6M6BcagfGUDezMoXZDj1aep",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmNMzNkoeWjnB4EWxeYsnBHi4oN2k5Fn9nBz2pGkYXEVbw",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2619,18 +2618,17 @@
         "coverGatewayProbe": null
       },
       "verification": {
-        "status": "candidate",
-        "playbackConfirmed": false,
+        "status": "playable",
+        "playbackConfirmed": true,
         "mainnetConfirmed": true,
         "metadataConfirmed": true,
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-28T22:43:44.286Z",
+        "verifiedAt": "2026-12-29T20:13:13.240Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmfTFV4zvWdsSNpCBsxydsCz8wF6QFejB7TEk1KZAWf93a",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmXQV9qgLPzVce8gs79ianoS7Ei9oBdpcn855AoYSRPeCt",
-        "note": "Mainnet token found, but browser image/audio playback test did not pass.",
-        "browserTest": "audio_playback_not_confirmed"
+        "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
       }
     },
     {
@@ -2675,7 +2673,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:25:55.863Z",
+        "verifiedAt": "2026-12-29T20:13:26.191Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/Qmawv2GVpUpRfRmtbTx2QbPe3rogGXjqBKemzFH2EMhi56",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmaxBfSpMchBswofzQn7bi9Vq7G2QFsvHPLY8EqtK2M7Mz",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2723,7 +2721,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:25:56.874Z",
+        "verifiedAt": "2026-12-29T20:13:27.194Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/Qmawv2GVpUpRfRmtbTx2QbPe3rogGXjqBKemzFH2EMhi56",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmaxBfSpMchBswofzQn7bi9Vq7G2QFsvHPLY8EqtK2M7Mz",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2771,7 +2769,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:26:05.634Z",
+        "verifiedAt": "2026-12-29T20:13:37.469Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmdmWwrSZxz48eYYJWTwuqfp6HERZQJFpdNRpnViHhxy3F",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmY53nnR33ZrzMHrd7asdETJcJRV6Y2GVMAGQdAfKtZknx",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2819,7 +2817,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:26:16.193Z",
+        "verifiedAt": "2026-12-29T20:13:47.144Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmW6183qwpcnEpWpdNKkgDtZP62juuwnQuR8ipqqaKzmB6",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmWNaKVUoHH8zZDvVvXkLYEJupuHasdG9X6gxcoUgDcfgq",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2867,7 +2865,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:26:30.103Z",
+        "verifiedAt": "2026-12-29T20:13:59.756Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmccSpmqP2nD4qpYdCSHHib6CXdKa4jBu1eBYXE3nZgiiM",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmbzfpMMarNrWZDYNqggBdCTTeVqmGaUUUcASHNNqJeYUx",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -2957,7 +2955,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:26:55.134Z",
+        "verifiedAt": "2026-12-29T20:14:22.262Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmcN5mLuXJZFXN19TFszYHwTGFKBzL9ZG6C7YcfUi8AoJF",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmYaLyL9KcPD8Rk7cpHUTzPyAjboXXLPRMK444HjpnVH31",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3005,7 +3003,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:27:09.863Z",
+        "verifiedAt": "2026-12-29T20:14:36.554Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmNZYB3pfBmX8QfDdUiVuba6mUo9FMAtKKfZhf9zLJkvV5",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/Qmc2rXafWwL4Q4uQMKV1SkkkAtHW6pxdk7S2othk1ZjFG1",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3053,7 +3051,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:27:23.472Z",
+        "verifiedAt": "2026-12-29T20:14:49.012Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmauLjdT7NcGrVVoGwzH58wejXxFZjjXVy8fzcZh6NxHn9",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmaUVeVtUfCqM3HeKxSAVBPgAJBYrmDMrT2JAsyVMcHoff",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3101,7 +3099,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:27:35.097Z",
+        "verifiedAt": "2026-12-29T20:15:02.433Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmXw3sE8NNvR5pEC7FxkNFdMdT8Rh6wYN2fTfippGeQ6Ct",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmafHfb8WkNkFo3Pbpf9auDuy2wtXoXwi5rZdLEadXvWta",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3149,7 +3147,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:27:46.349Z",
+        "verifiedAt": "2026-12-29T20:15:09.845Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmfJ7FrCzStd9edQB9wB91uAghdWfHNxZquEJU7h7zQnAD",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmWWP54WyNsx5rrUbes2jSgWRbb4VBv9cWea526nBiFQnS",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3197,7 +3195,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:27:57.260Z",
+        "verifiedAt": "2026-12-29T20:15:23.450Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmURZRaakKJ8nzu11RFCD1FW2evwAn27ZsB8ZpiXCaVX5h",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmYHo1TJ8bG8sHbXGibQPC2Pq57bvwnFeb1CZ3dMxEoZVZ",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3287,7 +3285,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:28:20.864Z",
+        "verifiedAt": "2026-12-29T20:15:49.993Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmSGY2wTyvbU6G8JCpzj1QrezPDn33XKeQNHxLJ9w32nuv",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmSUaQnZXHEtSe1dwX1Ug8xqYYrptPGU8uJC1rqk2HSr41",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3335,7 +3333,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:28:34.764Z",
+        "verifiedAt": "2026-12-29T20:16:01.451Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmcUEiu16wYQJRixJAc7Yt7vsxr2JXVMAs91AuQFk9AFbX",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmdbAmHK7xyZSgukHY84FTxREFN1RHRkqNnd9FqyiCosRH",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3379,7 +3377,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:28:43.533Z",
+        "verifiedAt": "2026-12-29T20:16:13.711Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmcVpmrB574bRVbam2hw9QbeZaTLxQAhQ3KpdLeP1RmdP1",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmTboJv3JQ9baL12z37oxBQSTPRWxUEfZSHJ7PbRjjxt5S",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3427,7 +3425,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:28:54.885Z",
+        "verifiedAt": "2026-12-29T20:16:24.134Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/Qmbya3rqJxUMeQjq5j8Trk4tHhDFvnVWXngriZx5EiobME",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmNWQ7rPD9gGJ6Kjd2uRbi5ZZKWkHdm4XPsnpJaxrjvaV6",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3475,7 +3473,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:29:06.122Z",
+        "verifiedAt": "2026-12-29T20:16:35.019Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmUdD3Loj8GJS6ynjegTJeS3sbMopGnh4KCUXw4VFGjVyV",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/Qmf8h6Vu8dESXPCUHZ3i3a8BQHuCXgYtB7JxFLXeXDQowG",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3523,7 +3521,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:29:10.831Z",
+        "verifiedAt": "2026-12-29T20:16:40.793Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmQRnKLDN5mGm4uh7ESHk1Kin98EHmLqJoECxR4gFdvWAw",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/Qmf8h6Vu8dESXPCUHZ3i3a8BQHuCXgYtB7JxFLXeXDQowG",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3571,7 +3569,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:29:16.464Z",
+        "verifiedAt": "2026-12-29T20:16:45.892Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmdqyJ1uymFzAVj3guHjWc4bq5gYgjKNSSaqZL2FvHKnFP",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/Qmf8h6Vu8dESXPCUHZ3i3a8BQHuCXgYtB7JxFLXeXDQowG",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3615,7 +3613,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:29:28.875Z",
+        "verifiedAt": "2026-12-29T20:16:55.976Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/Qmb396wqEqBEjibaDdmCrccGa7yvAzTZkutUZJFoZS1xNR",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmS46iQF8swZn115ryggpZJGaZ342x1LJspFNPuSUfGzbt",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3663,7 +3661,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:29:39.384Z",
+        "verifiedAt": "2026-12-29T20:17:07.203Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmUR8zXZPR6uS2ZVEuQj4XM5kPP1ysBnQYDxH2SBjf97i4",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmTjy1nPsh49WxSWjt8z8yDUBL6n3gdCuXaiWZf4nLEdJZ",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3711,7 +3709,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:29:51.263Z",
+        "verifiedAt": "2026-12-29T20:17:14.926Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/Qme9tUycJG2nK55JZj8hBBioRPgrCbSuJjoYQgwQhxoTmg",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/Qmbraa4kpyWzaZuQnpB6ZnbGUG6wLZVHERw3szVgVNQvjN",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3759,7 +3757,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:30:00.225Z",
+        "verifiedAt": "2026-12-29T20:17:27.224Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/Qmd1BWniubWmAekFvoWtR1XLBhuo8wCs7zU3F6S3WjjBce",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmNSZXGMaqWyjAdhmvbFFKGgvVU18fA3SS9DVHCyLypBfV",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3807,7 +3805,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:30:09.777Z",
+        "verifiedAt": "2026-12-29T20:17:38.348Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmWagJGskyZ4PZrRxs5STAqesCFf4EueutjWaTam3hHYbE",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmeZUhQey1jH6ePFA13qoZdywXPi9k66NasqNrt7p3VNpn",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3855,7 +3853,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:30:23.921Z",
+        "verifiedAt": "2026-12-29T20:17:50.114Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmRANrpucEfgKQ4S1uEZ6X3BFvskU9rau1KMo8pXkc5eA5",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmbSCNj8X8f388wG7tTHZbctieaPzKFwsFw6vELnU5Xgkq",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3903,7 +3901,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:30:33.174Z",
+        "verifiedAt": "2026-12-29T20:18:03.607Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmejDxtJz1cM1N9FuUqsrbAfAmAr1ezA1tMKFAsyQawUjJ",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmX7o96NNCEupQA4JTgjPrez6esLf2kQMhBEahrNTDgV6o",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3947,7 +3945,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:30:44.361Z",
+        "verifiedAt": "2026-12-29T20:18:14.332Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmWUiFeYyN33JRmx6ZuQdnEHWwv8tVhQheLoEgQn7Aeb8L",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmYGyHU9AfVBXfQacugkrTEL8ScsePjS8Nn2GejBCiF2RX",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -3988,11 +3986,17 @@
         "coverGatewayProbe": null
       },
       "verification": {
-        "status": "candidate",
-        "playbackConfirmed": false,
-        "note": "Mainnet token found, but browser image/audio playback test did not pass.",
+        "status": "playable",
+        "playbackConfirmed": true,
         "mainnetConfirmed": true,
-        "browserTest": "audio_playback_not_confirmed"
+        "metadataConfirmed": true,
+        "coverLoaded": true,
+        "audioLoaded": true,
+        "browser": "Chromium HTMLMediaElement",
+        "verifiedAt": "2026-12-29T20:18:28.795Z",
+        "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmUsn58FESPVjY85svRGC9Ju61AJERSkMHTkV2B2fE63AC",
+        "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmRnCdNGDGwvrBtFV18azaVtpRK31GDcgXfu4WHuXQhP4z",
+        "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
       }
     },
     {
@@ -4086,7 +4090,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:31:23.511Z",
+        "verifiedAt": "2026-12-29T20:18:54.530Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmfWXWPRiUZkLK1tDcoX9ELBrN4zhxW1XvpN1uYdWqaypL",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmRZ8GjNX5zsPJFq7f4ck7KaTKFMzpaVJ9UVHhVY6C3G7n",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -4134,7 +4138,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:31:35.727Z",
+        "verifiedAt": "2026-12-29T20:19:05.299Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmXs2JyBJwHvePpWknq8T5hbzX8gqfD8dj62zoMaKfiasi",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmVJKRWjZuhiF2MH9PJBZyeeusmbL1GJHXsfAfwJnk7J6m",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -4182,7 +4186,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:31:49.599Z",
+        "verifiedAt": "2026-12-29T20:19:19.265Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmXfn1ddTCmWf6VMsfLJybfzehh1ntnmbK9yZkCzBgwJA9",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmVfGEw8jqw3nTAyaGkvXhSDQVGr146dxZhEVnAyQQujAs",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -4230,7 +4234,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:32:01.077Z",
+        "verifiedAt": "2026-12-29T20:19:29.686Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmQxJCpf7QHA2zkt5DfM3L4NHcbwaL7VBoYmy8MP2gWH1t",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmagsgriaDGNWn8Zt9XwtBvDfoTLJUQiaJAnHWhUTUGeZi",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -4278,7 +4282,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:32:11.456Z",
+        "verifiedAt": "2026-12-29T20:19:41.490Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmPTyZWmLL7fvopGPTF9b4NHvdmitzAvKKr2u2JnYSSHt1",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmPupM9z5KxiArDioJhPGkEjuqtbtyx2gKnhW6esijsLs9",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -4326,7 +4330,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:32:22.761Z",
+        "verifiedAt": "2026-12-29T20:19:53.491Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmUd6NhNWBiro3beKfYsE1bziicEf5TEJxJVfpmM12WnCy",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmQnszbAXFNF5TinZTU6Svo7VRjEKUohAjuywZVoiprkri",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -4374,7 +4378,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:32:33.509Z",
+        "verifiedAt": "2026-12-29T20:20:07.990Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmQr1xrEfsaWGHgqZDDVLYS9xofxbZp3uF5BK86pz9jQtC",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmPCcC1sSBy6igsiNDGeS4AdJgfRoeykKQbVFWazKTj7nE",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -4513,7 +4517,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:33:10.811Z",
+        "verifiedAt": "2026-12-29T20:20:44.855Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmbmtXKBAG36hQ2ZuD9zkNxRHtbfRg9UqkQ7i36Hu5tREd",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmPCcC1sSBy6igsiNDGeS4AdJgfRoeykKQbVFWazKTj7nE",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -4561,7 +4565,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:33:20.425Z",
+        "verifiedAt": "2026-12-29T20:20:58.736Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmRpwDXDRL3nQxpNJ3yxr8igyCDhwWa75HdhXQrqrtMySS",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmfVNRvEgAT54heDF59e79VnuQ1oGVYwm4aTW8uP3PJR65",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -4609,7 +4613,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:33:35.942Z",
+        "verifiedAt": "2026-12-29T20:21:10.114Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmTwUqtCwaAWwcsyrCTkRmPQz8C7ksxpJdEmKA2Jzp8pqo",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmRpkiMJ7wJ1KGevrUBnNzqNTreLEM2SJmodHixqgafz81",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -4657,7 +4661,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:33:46.388Z",
+        "verifiedAt": "2026-12-29T20:21:22.531Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmXC4i7dXYqNY6dPPKFCaG1MHNe3X7EUC3DvEgP8cXLgeZ",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmaXcntWRMNMiwFSAhtXJWtroztmEMiTTpYy6d8zNNJGf9",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -4705,7 +4709,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:33:58.224Z",
+        "verifiedAt": "2026-12-29T20:21:35.964Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmUDQ6tDf6xdX6mBtPYJMqW6hD9FeLwLM4iRQ75SdVwohC",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmbzxKLaG4iccUGUGrXhvwMrSkphiyuUjh93w8udzPgFbK",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -4753,7 +4757,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:34:09.214Z",
+        "verifiedAt": "2026-12-29T20:21:47.520Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmTt8RBbw4VELW4Y8mDNfqMMVMScixLDSddAQfVvUqRjQV",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmTe2R8ysBrMGvfFVNHUQkQzTZnaZeCVu49HLuczibemgR",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -4885,7 +4889,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:34:48.609Z",
+        "verifiedAt": "2026-12-29T20:22:23.043Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/QmQ3og7tUjrG7SjrakpHkfTHbafnDRB6EkBAfEwBecxMTY",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmVGrsLaYxNnDQpKAvQAw1i2Yun3sfHRstzuvfFvkzRNxD",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -4933,7 +4937,7 @@
         "coverLoaded": true,
         "audioLoaded": true,
         "browser": "Chromium HTMLMediaElement",
-        "verifiedAt": "2026-12-29T07:34:58.083Z",
+        "verifiedAt": "2026-12-29T20:22:34.658Z",
         "verifiedAudioSource": "https://gateway.pinata.cloud/ipfs/Qmf2eLRj8GaueRaBiSXFSWHwqWAGNbUSpyZoBz57N93qVS",
         "verifiedCoverSource": "https://gateway.pinata.cloud/ipfs/QmWedm8uLHL8jL9svThQ7FMUE3Ly8Y4xrrkbwRG7Hi7PUg",
         "note": "Tezos mainnet FA2 provenance confirmed; cover loaded; browser audio entered playing state and playback time advanced."
@@ -8825,6 +8829,46 @@
         "note": "Mainnet token found, but browser image/audio playback test did not pass.",
         "mainnetConfirmed": true,
         "browserTest": "cover_not_loaded"
+      }
+    },
+    {
+      "id": "KT1SnE2xvCTEJ5dipHVy2nUJETaes5Ujz94U:5",
+      "contract": "KT1SnE2xvCTEJ5dipHVy2nUJETaes5Ujz94U",
+      "tokenId": "5",
+      "title": "「Se dice de mí」- Dúo Dø ft. Shamisenist JACK",
+      "artist": "tz1ghkMqseGPqA6utVCeaym7gEXRsT7pw8yE, tz2TZRhAzpp4PtnV4WxAJiMMJwA9SyLqsvWu",
+      "collection": "Tezos mainnet FA2 metadata",
+      "platform": "tezos",
+      "tokenUrl": "https://tzkt.io/KT1SnE2xvCTEJ5dipHVy2nUJETaes5Ujz94U/tokens/5",
+      "audioUri": "ipfs://bafybeibfbe32syupzohlcwq3ibw7hicov54slzmpopxt7vksaobkovihuy",
+      "audioSources": [
+        "https://ipfs.io/ipfs/bafybeibfbe32syupzohlcwq3ibw7hicov54slzmpopxt7vksaobkovihuy",
+        "https://dweb.link/ipfs/bafybeibfbe32syupzohlcwq3ibw7hicov54slzmpopxt7vksaobkovihuy",
+        "https://gateway.pinata.cloud/ipfs/bafybeibfbe32syupzohlcwq3ibw7hicov54slzmpopxt7vksaobkovihuy",
+        "https://cloudflare-ipfs.com/ipfs/bafybeibfbe32syupzohlcwq3ibw7hicov54slzmpopxt7vksaobkovihuy"
+      ],
+      "coverUri": "ipfs://bafybeiefjju56nshmesappiahgldeidnldc74pyxk774mnirbre22eifw4",
+      "uploaderAvatarUri": "",
+      "coverSources": [
+        "https://ipfs.io/ipfs/bafybeiefjju56nshmesappiahgldeidnldc74pyxk774mnirbre22eifw4",
+        "https://dweb.link/ipfs/bafybeiefjju56nshmesappiahgldeidnldc74pyxk774mnirbre22eifw4",
+        "https://gateway.pinata.cloud/ipfs/bafybeiefjju56nshmesappiahgldeidnldc74pyxk774mnirbre22eifw4",
+        "https://cloudflare-ipfs.com/ipfs/bafybeiefjju56nshmesappiahgldeidnldc74pyxk774mnirbre22eifw4",
+        "https://ipfs.io/ipfs/bafybeidntyaz2qjgxek5inb5vd6fhzridckxet4ututpo4jcu2vfttftdi",
+        "https://dweb.link/ipfs/bafybeidntyaz2qjgxek5inb5vd6fhzridckxet4ututpo4jcu2vfttftdi",
+        "https://gateway.pinata.cloud/ipfs/bafybeidntyaz2qjgxek5inb5vd6fhzridckxet4ututpo4jcu2vfttftdi",
+        "https://cloudflare-ipfs.com/ipfs/bafybeidntyaz2qjgxek5inb5vd6fhzridckxet4ututpo4jcu2vfttftdi"
+      ],
+      "sourcePoolId": "tezos_mainnet_fa2_metadata",
+      "discovery": {
+        "scannedAt": "2026-12-29T20:01:46.865Z",
+        "audioGatewayProbe": null,
+        "coverGatewayProbe": null
+      },
+      "verification": {
+        "status": "candidate",
+        "playbackConfirmed": false,
+        "note": "HTTP probes are diagnostic only; browser playback must be confirmed in RAW before admission."
       }
     },
     {
@@ -15105,7 +15149,7 @@
     }
   ],
   "verificationRun": {
-    "verifiedAt": "2026-12-29T07:35:34.215Z",
+    "verifiedAt": "2026-12-29T20:22:34.715Z",
     "method": "TzKT mainnet FA2 provenance + Chromium image load + HTMLMediaElement playing event and advancing currentTime",
     "testedCount": 300,
     "playableCount": 90,
